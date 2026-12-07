@@ -95,7 +95,7 @@ const AppContent = () => {
       >
         <Navbar />
         <AnimatePresence mode="wait">
-          <Suspense fallback={<div className="min-h-screen bg-background flex items-center justify-center"><div className="w-8 h-8 border-2 border-gold/20 border-t-gold rounded-full animate-spin"></div></div>}>
+          <Suspense fallback={<div className="min-h-screen bg-cream flex items-center justify-center"><div className="w-8 h-8 border-2 border-mist border-t-slate rounded-full animate-spin"></div></div>}>
             <Routes location={location} key={location.pathname}>
               <Route path="/" element={<Home />} />
               <Route path="/practice-areas" element={<PracticeAreas />} />

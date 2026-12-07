@@ -158,7 +158,7 @@ const Contact = () => {
   };
 
   const inputBaseClass =
-    'w-full bg-surface border-b border-gold/30 px-4 py-4 text-parchment focus:outline-none focus:border-gold focus:bg-background transition-all duration-300 rounded-none font-body shadow-sm';
+    'w-full bg-sand border-b border-mist px-4 py-4 text-ink focus:outline-none focus:border-slate focus:bg-cream transition-all duration-300 rounded-none font-body shadow-sm';
   const errorClass = 'text-red-400 text-[12px] font-mono mt-2 block';
 
   return (
@@ -167,7 +167,7 @@ const Contact = () => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className="bg-background text-parchment min-h-screen"
+      className="bg-cream text-ink min-h-screen"
     >
       <SEOHead
         title="Contact Us — MRINJOY Partners"
@@ -178,12 +178,12 @@ const Contact = () => {
       <Section className="min-h-[90vh] flex flex-col justify-center relative !pt-40 !pb-24 overflow-hidden">
         {/* Abstract Background Elements */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <svg className="absolute top-0 right-[10%] w-[600px] h-[600px] opacity-[0.03] text-parchment" viewBox="0 0 100 100" fill="none">
+          <svg className="absolute top-0 right-[10%] w-[600px] h-[600px] opacity-[0.03] text-ink" viewBox="0 0 100 100" fill="none">
             <rect x="20" y="20" width="60" height="60" stroke="currentColor" strokeWidth="0.2" transform="rotate(45 50 50)" />
             <rect x="30" y="30" width="40" height="40" stroke="currentColor" strokeWidth="0.2" transform="rotate(45 50 50)" />
             <line x1="50" y1="0" x2="50" y2="100" stroke="currentColor" strokeWidth="0.2" />
           </svg>
-          <div className="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-gold/20 to-transparent"></div>
+          <div className="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-mist/20 to-transparent"></div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 relative z-10">
@@ -191,16 +191,16 @@ const Contact = () => {
           {/* Left Column: Contact Info */}
           <motion.div variants={stagger} initial="hidden" animate="show" className="space-y-16">
             <div>
-              <span className="label text-gold block mb-6 text-[11px] font-mono uppercase tracking-[0.15em]">CONTACT</span>
+              <span className="label text-slate block mb-6 text-[11px] font-mono uppercase tracking-[0.15em]">CONTACT</span>
               <motion.h1 
                 variants={fadeUp}
                 className="font-bold tracking-tight leading-[1.1] mb-8 font-display text-[56px] md:text-[72px]"
               >
-                Get in <span className="text-gold italic font-normal">Touch.</span>
+                Get in <span className="text-slate italic font-normal">Touch.</span>
               </motion.h1>
               <motion.p 
                 variants={fadeUp}
-                className="text-muted text-[18px] md:text-[20px] font-body leading-[1.8] max-w-[45ch]"
+                className="text-slate text-[18px] md:text-[20px] font-body leading-[1.8] max-w-[45ch]"
               >
                 Whether you need immediate infringement enforcement or long-term portfolio strategy, our team is ready to secure your assets.
               </motion.p>
@@ -208,23 +208,23 @@ const Contact = () => {
 
             <motion.div variants={fadeUp} className="space-y-10">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-                <div className="relative pl-8 border-l border-gold/30">
-                  <span className="absolute -left-[5px] top-1 w-2 h-2 rounded-full bg-gold"></span>
-                  <span className="font-mono text-[11px] text-muted uppercase tracking-[0.2em] block mb-3">Contact Details</span>
-                  <p className="font-body text-[16px] text-parchment mb-2">+91 89106 40567</p>
-                  <ProtectedMailto email="mrinjoypartners@gmail.com" className="font-body text-[16px] text-gold hover:text-parchment transition-colors mb-2 block" />
-                  <ProtectedMailto email="anirbaandsarkar@gmail.com" className="font-body text-[16px] text-gold hover:text-parchment transition-colors block" />
+                <div className="relative pl-8 border-l border-mist">
+                  <span className="absolute -left-[5px] top-1 w-2 h-2 rounded-full bg-slate"></span>
+                  <span className="font-mono text-[11px] text-slate uppercase tracking-[0.2em] block mb-3">Contact Details</span>
+                  <p className="font-body text-[16px] text-ink mb-2">+91 89106 40567</p>
+                  <ProtectedMailto email="mrinjoypartners@gmail.com" className="font-body text-[16px] text-slate hover:text-ink transition-colors mb-2 block" />
+                  <ProtectedMailto email="anirbaandsarkar@gmail.com" className="font-body text-[16px] text-slate hover:text-ink transition-colors block" />
                 </div>
 
-                <div className="relative pl-8 border-l border-gold/30">
-                  <span className="absolute -left-[5px] top-1 w-2 h-2 rounded-full bg-gold"></span>
-                  <span className="font-mono text-[11px] text-muted uppercase tracking-[0.2em] block mb-3">Working Hours</span>
-                  <p className="font-body text-[16px] text-parchment">Mon–Fri, 10AM–6PM IST</p>
+                <div className="relative pl-8 border-l border-mist">
+                  <span className="absolute -left-[5px] top-1 w-2 h-2 rounded-full bg-slate"></span>
+                  <span className="font-mono text-[11px] text-slate uppercase tracking-[0.2em] block mb-3">Working Hours</span>
+                  <p className="font-body text-[16px] text-ink">Mon–Fri, 10AM–6PM IST</p>
                 </div>
               </div>
 
               <div className="flex gap-4 pt-4">
-                <a href="#" className="w-12 h-12 border border-gold/30 flex items-center justify-center text-gold hover:bg-gold hover:text-[#111111] hover:border-gold transition-all duration-300 rounded-full">
+                <a href="#" className="w-12 h-12 border border-mist flex items-center justify-center text-slate hover:bg-slate hover:text-[#2B2D42] hover:border-slate transition-all duration-300 rounded-full">
                   <Linkedin size={18} />
                 </a>
               </div>
@@ -238,8 +238,8 @@ const Contact = () => {
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
             className="relative"
           >
-            <div className="liquid-glass p-10 md:p-14 border border-gold/20 relative overflow-hidden group">
-              <div className="absolute top-0 right-0 w-40 h-40 bg-gold/10 rounded-full blur-3xl group-focus-within:bg-gold/20 transition-colors duration-500 pointer-events-none"></div>
+            <div className="liquid-glass p-10 md:p-14 border border-mist relative overflow-hidden group">
+              <div className="absolute top-0 right-0 w-40 h-40 bg-mist/10 rounded-full blur-3xl group-focus-within:bg-mist/20 transition-colors duration-500 pointer-events-none"></div>
 
               {/* Success State */}
               {formState === 'success' && (
@@ -249,11 +249,11 @@ const Contact = () => {
                   transition={{ duration: 0.5 }}
                   className="flex flex-col items-center justify-center text-center py-16 relative z-10"
                 >
-                  <div className="w-16 h-16 rounded-full bg-gold/20 flex items-center justify-center mb-6">
-                    <CheckCircle size={32} className="text-gold" />
+                  <div className="w-16 h-16 rounded-full bg-mist/20 flex items-center justify-center mb-6">
+                    <CheckCircle size={32} className="text-slate" />
                   </div>
-                  <h3 className="font-display text-[24px] text-parchment mb-4">Thank You</h3>
-                  <p className="text-muted text-[15px] font-body leading-relaxed max-w-[40ch] mb-8">
+                  <h3 className="font-display text-[24px] text-ink mb-4">Thank You</h3>
+                  <p className="text-slate text-[15px] font-body leading-relaxed max-w-[40ch] mb-8">
                     Thank you. Your inquiry has been prepared successfully.
                   </p>
                   <button
@@ -276,8 +276,8 @@ const Contact = () => {
                   <div className="w-16 h-16 rounded-full bg-red-500/20 flex items-center justify-center mb-6">
                     <AlertCircle size={32} className="text-red-400" />
                   </div>
-                  <h3 className="font-display text-[24px] text-parchment mb-4">Something Went Wrong</h3>
-                  <p className="text-muted text-[15px] font-body leading-relaxed max-w-[40ch] mb-8">
+                  <h3 className="font-display text-[24px] text-ink mb-4">Something Went Wrong</h3>
+                  <p className="text-slate text-[15px] font-body leading-relaxed max-w-[40ch] mb-8">
                     Something went wrong. Please try again or contact us directly.
                   </p>
                   <button
@@ -312,7 +312,7 @@ const Contact = () => {
                   </div>
 
                   <div>
-                    <label htmlFor="contact-name" className="block font-mono text-[11px] text-gold uppercase tracking-[0.2em] mb-3">
+                    <label htmlFor="contact-name" className="block font-mono text-[11px] text-slate uppercase tracking-[0.2em] mb-3">
                       Full Name <span className="text-red-400">*</span>
                     </label>
                     <input
@@ -332,7 +332,7 @@ const Contact = () => {
                   
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div>
-                      <label htmlFor="contact-email" className="block font-mono text-[11px] text-gold uppercase tracking-[0.2em] mb-3">
+                      <label htmlFor="contact-email" className="block font-mono text-[11px] text-slate uppercase tracking-[0.2em] mb-3">
                         Email Address <span className="text-red-400">*</span>
                       </label>
                       <input
@@ -350,7 +350,7 @@ const Contact = () => {
                       {errors.email && <span id="error-email" className={errorClass} role="alert">{errors.email}</span>}
                     </div>
                     <div>
-                      <label htmlFor="contact-phone" className="block font-mono text-[11px] text-gold uppercase tracking-[0.2em] mb-3">
+                      <label htmlFor="contact-phone" className="block font-mono text-[11px] text-slate uppercase tracking-[0.2em] mb-3">
                         Phone (Optional)
                       </label>
                       <input
@@ -365,7 +365,7 @@ const Contact = () => {
                   </div>
 
                   <div>
-                    <label htmlFor="contact-subject" className="block font-mono text-[11px] text-gold uppercase tracking-[0.2em] mb-3">
+                    <label htmlFor="contact-subject" className="block font-mono text-[11px] text-slate uppercase tracking-[0.2em] mb-3">
                       Subject <span className="text-red-400">*</span>
                     </label>
                     <select
@@ -388,7 +388,7 @@ const Contact = () => {
                   </div>
 
                   <div>
-                    <label htmlFor="contact-message" className="block font-mono text-[11px] text-gold uppercase tracking-[0.2em] mb-3">
+                    <label htmlFor="contact-message" className="block font-mono text-[11px] text-slate uppercase tracking-[0.2em] mb-3">
                       Message <span className="text-red-400">*</span>
                     </label>
                     <textarea
@@ -405,14 +405,14 @@ const Contact = () => {
                       maxLength={MSG_MAX_LENGTH}
                       className={`${inputBaseClass} resize-none ${errors.message ? 'border-red-400' : ''}`}
                     ></textarea>
-                    <span id="message-hint" className="text-[11px] text-muted/60 font-mono mt-2 block">
+                    <span id="message-hint" className="text-[11px] text-slate/60 font-mono mt-2 block">
                       {formData.message.length}/{MSG_MAX_LENGTH} characters (minimum {MSG_MIN_LENGTH})
                     </span>
                     {errors.message && <span id="error-message" className={errorClass} role="alert">{errors.message}</span>}
                   </div>
 
                   {/* Consent Checkbox */}
-                  <div className="border-t border-gold/10 pt-6">
+                  <div className="border-t border-mist pt-6">
                     <label htmlFor="contact-consent" className="flex items-start gap-4 cursor-pointer group">
                       <div className="relative flex-shrink-0 mt-1">
                         <input
@@ -427,15 +427,15 @@ const Contact = () => {
                           aria-describedby={errors.consent ? 'error-consent' : undefined}
                           className="peer sr-only"
                         />
-                        <div className={`w-5 h-5 border ${errors.consent ? 'border-red-400' : 'border-gold/40'} bg-surface peer-checked:bg-gold peer-checked:border-gold transition-all duration-300 flex items-center justify-center peer-focus-visible:ring-2 peer-focus-visible:ring-gold/50 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background`}>
+                        <div className={`w-5 h-5 border ${errors.consent ? 'border-red-400' : 'border-mist'} bg-sand peer-checked:bg-slate peer-checked:border-slate transition-all duration-300 flex items-center justify-center peer-focus-visible:ring-2 peer-focus-visible:ring-slate/50 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-cream`}>
                           {formData.consent && (
-                            <svg width="12" height="10" viewBox="0 0 12 10" fill="none" className="text-[#111111]">
+                            <svg width="12" height="10" viewBox="0 0 12 10" fill="none" className="text-[#2B2D42]">
                               <path d="M1 5L4.5 8.5L11 1.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                             </svg>
                           )}
                         </div>
                       </div>
-                      <span className="text-[13px] text-muted font-body leading-relaxed group-hover:text-parchment/80 transition-colors">
+                      <span className="text-[13px] text-slate font-body leading-relaxed group-hover:text-ink/80 transition-colors">
                         I consent to MRINJOY Partners using my information to respond to my inquiry. <span className="text-red-400">*</span>
                       </span>
                     </label>
@@ -467,7 +467,7 @@ const Contact = () => {
                   </button>
 
                   {/* Data Collection Notice */}
-                  <p className="text-[12px] text-muted/60 font-body text-center leading-relaxed pt-2">
+                  <p className="text-[12px] text-slate/60 font-body text-center leading-relaxed pt-2">
                     Your information is collected solely for responding to your inquiry and providing requested services.
                   </p>
                 </form>

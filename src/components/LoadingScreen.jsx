@@ -43,7 +43,7 @@ const LoadingScreen = ({ onComplete }) => {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             >
-              <Logo variant="icon" size={52} className="text-main" />
+              <Logo variant="icon" size={52} className="text-ink" />
             </motion.div>
 
             {/* Text reveal */}
@@ -57,10 +57,10 @@ const LoadingScreen = ({ onComplete }) => {
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             >
               <div className="flex flex-col leading-none whitespace-nowrap">
-                <span className="font-display font-semibold text-[20px] tracking-tight leading-none text-main">
+                <span className="font-display font-semibold text-[20px] tracking-tight leading-none text-ink">
                   MRINJOY
                 </span>
-                <span className="font-body text-[10px] tracking-[0.2em] uppercase text-muted leading-none mt-1">
+                <span className="font-body text-[10px] tracking-[0.2em] uppercase text-slate leading-none mt-1">
                   PARTNERS
                 </span>
               </div>

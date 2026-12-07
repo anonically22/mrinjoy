@@ -90,13 +90,13 @@ const Navbar = () => {
                 >
                   <Link
                     to={link.href}
-                    className={`flex items-center gap-1 font-body text-xs uppercase tracking-widest transition-colors duration-300 relative ${atBottom ? 'text-white hover:text-gold' : 'text-parchment hover:text-gold'}`}
+                    className={`flex items-center gap-1 font-body text-xs uppercase tracking-widest transition-colors duration-300 relative ${atBottom ? 'text-white hover:text-slate' : 'text-ink hover:text-slate'}`}
                   >
                     {link.label}
                     {isServices && (
                       <ChevronDown 
                         size={12} 
-                        className={`transition-transform duration-300 ${desktopServicesOpen ? 'rotate-180 text-gold' : (atBottom ? 'text-white/60' : 'text-gold/60')}`} 
+                        className={`transition-transform duration-300 ${desktopServicesOpen ? 'rotate-180 text-slate' : (atBottom ? 'text-white/60' : 'text-slate')}`} 
                       />
                     )}
 
@@ -104,7 +104,7 @@ const Navbar = () => {
                     {isActive && (
                       <motion.span
                         layoutId="activeUnderline"
-                        className="absolute bottom-[-6px] left-0 right-0 h-[1.5px] bg-gold"
+                        className="absolute bottom-[-6px] left-0 right-0 h-[1.5px] bg-slate"
                         transition={{ duration: 0.3 }}
                       />
                     )}
@@ -119,7 +119,7 @@ const Navbar = () => {
                           animate={{ opacity: 1, y: 0, scale: 1 }}
                           exit={{ opacity: 0, y: 10, scale: 0.95 }}
                           transition={{ duration: 0.2, ease: 'easeOut' }}
-                          className="absolute left-1/2 -translate-x-1/2 top-full mt-4 w-64 bg-[#0A0A0A]/95 backdrop-blur-md border border-gold/10 p-3 rounded-2xl shadow-xl"
+                          className="absolute left-1/2 -translate-x-1/2 top-full mt-4 w-64 bg-[#555879]/95 backdrop-blur-md border border-mist p-3 rounded-2xl shadow-xl"
                         >
                           <div className="flex flex-col gap-1">
                             {link.dropdown.map((subLink) => {
@@ -129,7 +129,7 @@ const Navbar = () => {
                                   key={subLink.label}
                                   to={subLink.href}
                                   className={`px-4 py-2.5 text-xs font-mono tracking-wide transition-all rounded-xl ${
-                                    isSubActive ? 'text-gold bg-black/5' : 'text-muted hover:text-gold hover:bg-black/5'
+                                    isSubActive ? 'text-slate bg-black/5' : 'text-slate hover:text-slate hover:bg-black/5'
                                   }`}
                                 >
                                   {subLink.label}
@@ -161,7 +161,7 @@ const Navbar = () => {
 
             {/* Mobile hamburger menu toggle */}
             <button
-              className={`md:hidden p-2 transition-colors cursor-pointer ${atBottom ? 'text-white hover:text-gold' : 'text-parchment hover:text-gold'}`}
+              className={`md:hidden p-2 transition-colors cursor-pointer ${atBottom ? 'text-white hover:text-slate' : 'text-ink hover:text-slate'}`}
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
             >
@@ -179,15 +179,15 @@ const Navbar = () => {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-            className="fixed top-0 right-0 w-full md:w-[400px] h-full z-[100] bg-background border-l border-gold/20 shadow-2xl flex flex-col"
+            className="fixed top-0 right-0 w-full md:w-[400px] h-full z-[100] bg-cream border-l border-mist shadow-2xl flex flex-col"
           >
             {/* Header */}
-            <div className="px-6 h-20 flex items-center justify-between border-b border-gold/10">
+            <div className="px-6 h-20 flex items-center justify-between border-b border-mist">
               <Logo variant="horizontal" size={24} />
               <button
                 onClick={() => setMobileOpen(false)}
                 aria-label="Close menu"
-                className="p-2 text-parchment hover:text-gold transition-colors cursor-pointer"
+                className="p-2 text-ink hover:text-slate transition-colors cursor-pointer"
               >
                 <X size={22} strokeWidth={1.5} />
               </button>
@@ -202,7 +202,7 @@ const Navbar = () => {
                 return (
                   <div key={link.label} className="flex flex-col">
                     <div 
-                      className="flex items-center justify-between py-2 border-b border-gold/5 cursor-pointer"
+                      className="flex items-center justify-between py-2 border-b border-mist cursor-pointer"
                       onClick={() => {
                         if (isServices) {
                           setMobileServicesOpen(!mobileServicesOpen);
@@ -215,7 +215,7 @@ const Navbar = () => {
                         to={isServices ? '#' : link.href}
                         onClick={(e) => isServices && e.preventDefault()}
                         className={`text-xl font-display font-medium transition-colors ${
-                          isActive || (isServices && location.pathname.startsWith('/practice-areas')) ? 'text-gold' : 'text-parchment hover:text-gold'
+                          isActive || (isServices && location.pathname.startsWith('/practice-areas')) ? 'text-slate' : 'text-ink hover:text-slate'
                         }`}
                       >
                         {link.label}
@@ -223,13 +223,13 @@ const Navbar = () => {
                       {isServices && (
                         <ChevronDown 
                           size={18} 
-                          className={`transition-transform duration-300 text-gold/60 ${mobileServicesOpen ? 'rotate-180 text-gold' : ''}`} 
+                          className={`transition-transform duration-300 text-slate ${mobileServicesOpen ? 'rotate-180 text-slate' : ''}`} 
                         />
                       )}
                     </div>
 
                     {isServices && mobileServicesOpen && (
-                      <div className="pl-4 mt-2 flex flex-col gap-3 border-l border-gold/15">
+                      <div className="pl-4 mt-2 flex flex-col gap-3 border-l border-mist">
                         {link.dropdown.map((subLink) => {
                           const isSubActive = location.pathname === subLink.href;
                           return (
@@ -238,7 +238,7 @@ const Navbar = () => {
                               to={subLink.href}
                               onClick={() => setMobileOpen(false)}
                               className={`text-sm py-1 font-mono transition-colors ${
-                                isSubActive ? 'text-gold' : 'text-muted hover:text-gold'
+                                isSubActive ? 'text-slate' : 'text-slate hover:text-slate'
                               }`}
                             >
                               {subLink.label}
@@ -253,7 +253,7 @@ const Navbar = () => {
             </div>
 
             {/* Bottom CTA in Drawer */}
-            <div className="p-8 border-t border-gold/10">
+            <div className="p-8 border-t border-mist">
               <Link
                 to="/contact"
                 className="btn-primary w-full py-4 justify-center text-xs tracking-widest font-mono uppercase"

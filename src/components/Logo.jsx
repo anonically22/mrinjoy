@@ -1,8 +1,8 @@
 import React from 'react';
 
 const Monogram = ({ size = 48, className = "", inverted = false }) => {
-  const mainColor = inverted ? '#FFFFFF' : 'currentColor';
-  const accentColor = 'var(--color-gold)'; // Use CSS variable for gold
+  const mainColor = inverted ? '#F4EBD3' : 'currentColor';
+  const accentColor = 'var(--color-mist)'; // Use CSS variable for gold
 
   return (
     <svg 
@@ -59,10 +59,10 @@ const LogoText = ({ horizontal, inverted, hideText }) => (
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
         className={`flex flex-col ${horizontal ? 'items-start justify-center' : 'items-center mt-3'} whitespace-nowrap`}
       >
-        <span className={`font-display font-semibold text-[1.2em] tracking-widest leading-none ${inverted ? 'text-white' : 'text-main'}`}>
+        <span className={`font-display font-semibold text-[1.2em] tracking-widest leading-none ${inverted ? 'text-white' : 'text-ink'}`}>
           MRINJOY
         </span>
-        <span className={`font-mono text-[0.6em] tracking-[0.6em] uppercase leading-none mt-1.5 ${inverted ? 'text-gold' : 'text-accent'}`}>
+        <span className={`font-mono text-[0.6em] tracking-[0.6em] uppercase leading-none mt-1.5 ${inverted ? 'text-slate' : 'text-slate'}`}>
           PARTNERS
         </span>
       </motion.div>
@@ -79,7 +79,7 @@ export const Logo = ({ variant = 'primary', size = 48, className = "", inverted 
     return (
       <div className={`flex items-center ${className}`}>
         <Monogram size={size} className="" inverted={inverted} />
-        {!hideText && <div className="w-px h-8 bg-gold/20 ml-4" />}
+        {!hideText && <div className="w-px h-8 bg-mist/20 ml-4" />}
         <LogoText horizontal={true} inverted={inverted} hideText={hideText} />
       </div>
     );

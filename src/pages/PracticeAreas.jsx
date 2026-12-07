@@ -46,7 +46,7 @@ const PracticeAreas = () => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className="bg-background text-parchment min-h-screen"
+      className="bg-cream text-ink min-h-screen"
     >
       <SEOHead
         title="Practice Areas — Intellectual Property Law Firm"
@@ -55,29 +55,29 @@ const PracticeAreas = () => {
       />
 
       {/* Hero */}
-      <Section className="min-h-[60vh] flex flex-col justify-center relative !pt-32 !pb-24 border-b border-gold/20 overflow-hidden">
+      <Section className="min-h-[60vh] flex flex-col justify-center relative !pt-32 !pb-24 border-b border-mist overflow-hidden">
         {/* Abstract Background Elements */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <svg className="absolute -top-10 -right-10 w-[500px] h-[500px] opacity-[0.03] text-parchment" viewBox="0 0 100 100" fill="none">
+          <svg className="absolute -top-10 -right-10 w-[500px] h-[500px] opacity-[0.03] text-ink" viewBox="0 0 100 100" fill="none">
             <rect x="10" y="10" width="80" height="80" stroke="currentColor" strokeWidth="0.5" />
             <line x1="0" y1="50" x2="100" y2="50" stroke="currentColor" strokeWidth="0.5" />
           </svg>
-          <div className="absolute top-0 left-[30%] w-[1px] h-full bg-gradient-to-b from-transparent via-gold/10 to-transparent"></div>
+          <div className="absolute top-0 left-[30%] w-[1px] h-full bg-gradient-to-b from-transparent via-mist/10 to-transparent"></div>
         </div>
 
         <motion.div variants={stagger} initial="hidden" animate="show" className="max-w-4xl relative z-10 text-center mx-auto">
-          <span className="font-label text-gold tracking-[0.15em] text-[11px] uppercase block mb-6">OUR PRACTICE</span>
+          <span className="font-label text-slate tracking-[0.15em] text-[11px] uppercase block mb-6">OUR PRACTICE</span>
           <h1 className="font-bold tracking-tight leading-[1.1] mb-8 font-display text-[64px] md:text-[80px]">
-            Areas of <span className="text-gold italic font-normal">Expertise.</span>
+            Areas of <span className="text-slate italic font-normal">Expertise.</span>
           </h1>
-          <p className="max-w-[65ch] text-muted text-[18px] md:text-[20px] font-body leading-[1.8] mx-auto">
+          <p className="max-w-[65ch] text-slate text-[18px] md:text-[20px] font-body leading-[1.8] mx-auto">
             MRINJOY Partners offers expert counsel across all core sectors of IP law. We protect creative and industrial assets for startups, established corporations, and independent creators across India.
           </p>
         </motion.div>
       </Section>
 
       {/* Services List */}
-      <Section className="bg-background relative !py-32">
+      <Section className="bg-cream relative !py-32">
         <div className="max-w-5xl mx-auto">
           <motion.div 
             className="flex flex-col"
@@ -97,7 +97,7 @@ const PracticeAreas = () => {
               </motion.div>
             ))}
             {/* Bottom border for the last item since EditorialIndexRow only adds top border */}
-            <div className="border-t border-gold/20 w-full" />
+            <div className="border-t border-mist w-full" />
           </motion.div>
         </div>
       </Section>

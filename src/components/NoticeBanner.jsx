@@ -39,23 +39,23 @@ const NoticeBanner = () => {
           className="fixed bottom-6 left-6 right-6 md:left-auto md:right-8 md:bottom-8 md:w-[380px] z-50 liquid-glass p-6 shadow-2xl"
         >
           <div className="flex items-start justify-between mb-4">
-            <div className="flex items-center gap-3 text-parchment">
-              <Cookie className="text-gold" size={20} />
+            <div className="flex items-center gap-3 text-ink">
+              <Cookie className="text-slate" size={20} />
               <h3 className="font-display font-semibold text-[17px] tracking-tight">Site Notice</h3>
             </div>
             <button 
               onClick={handleDecline}
-              className="text-[#737373] hover:text-white transition-colors p-1 -mr-2 -mt-2"
+              className="text-[#555879] hover:text-white transition-colors p-1 -mr-2 -mt-2"
               aria-label="Close"
             >
               <X size={16} />
             </button>
           </div>
           
-          <p className="text-[#A3A3A3] text-[13px] leading-relaxed mb-6 font-body">
+          <p className="text-[#F4EBD3] text-[13px] leading-relaxed mb-6 font-body">
             We use essential cookies to make our site work. We'd also like to set optional cookies to help us improve it. By clicking "Accept All", you agree to our use of cookies.
             <br />
-            <Link to="/privacy-policy" className="text-gold hover:underline mt-2 inline-block">
+            <Link to="/privacy-policy" className="text-slate hover:underline mt-2 inline-block">
               Learn more in our Privacy Policy
             </Link>
           </p>

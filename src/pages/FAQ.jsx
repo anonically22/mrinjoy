@@ -49,17 +49,17 @@ const faqCategories = [
 ];
 
 const FAQItem = ({ faq, isOpen, onToggle }) => (
-  <div className="faq-item border-b border-gold/40 hover:border-gold transition-colors">
+  <div className="faq-item border-b border-mist hover:border-slate transition-colors">
     <button className="w-full flex items-center justify-between gap-8 py-8 text-left group" onClick={onToggle} aria-expanded={isOpen}>
-      <span className={`font-display text-[20px] transition-colors duration-300 ${isOpen ? 'text-gold' : 'text-parchment group-hover:text-gold'}`}>{faq.q}</span>
-      <div className={`faq-icon ${isOpen ? 'bg-gold text-[#FFFFFF] border-gold rotate-45 rounded-full' : 'bg-transparent text-gold border-gold/40 rounded-none group-hover:border-gold'}`}>
+      <span className={`font-display text-[20px] transition-colors duration-300 ${isOpen ? 'text-slate' : 'text-ink group-hover:text-slate'}`}>{faq.q}</span>
+      <div className={`faq-icon ${isOpen ? 'bg-slate text-[#F4EBD3] border-mist rotate-45 rounded-full' : 'bg-transparent text-slate border-mist rounded-none group-hover:border-slate'}`}>
         <ChevronDown size={18} strokeWidth={2} className={`transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
       </div>
     </button>
     <AnimatePresence initial={false}>
       {isOpen && (
         <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }} className="overflow-hidden">
-          <p className="pb-8 text-[15px] leading-relaxed text-muted font-body max-w-[65ch] pl-2">{faq.a}</p>
+          <p className="pb-8 text-[15px] leading-relaxed text-slate font-body max-w-[65ch] pl-2">{faq.a}</p>
         </motion.div>
       )}
     </AnimatePresence>
@@ -85,7 +85,7 @@ const FAQ = () => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className="bg-background text-parchment min-h-screen"
+      className="bg-cream text-ink min-h-screen"
     >
       <SEOHead
         title="FAQ — MRINJOY Partners"
@@ -94,24 +94,24 @@ const FAQ = () => {
         jsonLd={[generateFaqSchema(faqCategories.flatMap(c => c.questions))]}
       />
 
-      <Section className="min-h-[60vh] flex flex-col justify-center relative !pt-32 !pb-24 border-b border-gold/20 overflow-hidden">
+      <Section className="min-h-[60vh] flex flex-col justify-center relative !pt-32 !pb-24 border-b border-mist overflow-hidden">
         {/* Abstract Background Elements */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <svg className="absolute -top-10 -right-10 w-[500px] h-[500px] opacity-[0.03] text-parchment" viewBox="0 0 100 100" fill="none">
+          <svg className="absolute -top-10 -right-10 w-[500px] h-[500px] opacity-[0.03] text-ink" viewBox="0 0 100 100" fill="none">
             <circle cx="50" cy="50" r="40" stroke="currentColor" strokeWidth="0.5" />
             <line x1="50" y1="0" x2="50" y2="100" stroke="currentColor" strokeWidth="0.5" />
           </svg>
         </div>
 
         <div className="max-w-4xl mx-auto text-center relative z-10">
-          <span className="label text-gold block mb-6 text-[11px] font-mono uppercase tracking-[0.15em]">KNOWLEDGE BASE</span>
+          <span className="label text-slate block mb-6 text-[11px] font-mono uppercase tracking-[0.15em]">KNOWLEDGE BASE</span>
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="font-bold tracking-tight leading-[1.1] mb-12 font-display text-[64px] md:text-[80px]"
           >
-            Frequently <span className="text-gold italic font-normal">Asked.</span>
+            Frequently <span className="text-slate italic font-normal">Asked.</span>
           </motion.h1>
           
           <motion.div 
@@ -125,17 +125,17 @@ const FAQ = () => {
               placeholder="Search for answers..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full glass bg-transparent border-b border-gold/30 p-6 pl-14 text-parchment font-body text-[16px] rounded-none focus:outline-none focus:border-gold focus:bg-background transition-all shadow-sm"
+              className="w-full glass bg-transparent border-b border-mist p-6 pl-14 text-ink font-body text-[16px] rounded-none focus:outline-none focus:border-slate focus:bg-cream transition-all shadow-sm"
             />
-            <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-gold/60" size={20} />
+            <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-slate" size={20} />
           </motion.div>
         </div>
       </Section>
 
-      <Section className="!py-32 bg-background">
+      <Section className="!py-32 bg-cream">
         <div className="max-w-4xl mx-auto space-y-24">
           {filteredCategories.length === 0 ? (
-            <div className="text-center text-muted font-body text-[16px]">No questions found matching your search.</div>
+            <div className="text-center text-slate font-body text-[16px]">No questions found matching your search.</div>
           ) : (
             filteredCategories.map((category, catIndex) => (
               <motion.div 
@@ -144,15 +144,15 @@ const FAQ = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: catIndex * 0.1 }}
-                className="glass p-10 md:p-14 border border-gold/20"
+                className="glass p-10 md:p-14 border border-mist"
               >
                 <div className="flex items-center gap-4 mb-10">
-                  <span className="w-8 h-[1px] bg-gold"></span>
-                  <h3 className="font-display font-bold text-[32px] text-parchment">
+                  <span className="w-8 h-[1px] bg-slate"></span>
+                  <h3 className="font-display font-bold text-[32px] text-ink">
                     {category.category}
                   </h3>
                 </div>
-                <div className="border-t border-gold/40">
+                <div className="border-t border-mist">
                   {category.questions.map((faq, qIndex) => {
                     const uniqueId = `${catIndex}-${qIndex}`;
                     return (
