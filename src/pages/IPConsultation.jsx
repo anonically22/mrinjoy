@@ -6,20 +6,38 @@ const IPConsultation = () => {
       slug="ip-consultation"
       eyebrow="IP Consultation"
       headline="Strategic IP Consultation"
-      tagline="Get business-first IP audits, portfolio structuring, and licensing advisory."
-      covers={[
-        'IP Audits & Due Diligence',
-        'Strategic Portfolio Growth',
-        'Technology Licensing',
-        'Trade Secret Management'
+      tagline="Get business-first IP audits, portfolio structuring, growth strategy planning, and licensing advisory."
+      overview="Intellectual Property is not just a legal requirement; it's a critical business asset. Our consultation services bridge the gap between legal protection and business strategy. We help you identify hidden IP assets, audit existing portfolios for gaps, and develop monetization strategies that align with your commercial goals."
+      benefits={[
+        { title: 'Asset Identification', desc: 'Uncover hidden IP within your business processes and products.' },
+        { title: 'Risk Mitigation', desc: 'Identify potential infringement risks before launching new products.' },
+        { title: 'Portfolio Optimization', desc: 'Streamline your existing IP portfolio to reduce maintenance costs.' },
+        { title: 'Commercialization Strategy', desc: 'Develop licensing and franchising models to generate revenue.' }
       ]}
-      matters="A scattered IP approach wastes capital and leaves blind spots. Strategic consultation aligns your intellectual property protection directly with your business goals, maximizing valuation and minimizing risk."
-      approach={[
-        { title: 'Initial Assessment', desc: 'We evaluate your current business operations, assets, and market position to understand your IP needs.' },
-        { title: 'Gap Analysis & Audit', desc: 'We identify unprotected assets, potential infringement risks, and areas for strategic filings.' },
-        { title: 'Implementation Roadmap', desc: 'We deliver a phased, budget-conscious action plan for securing and commercializing your IP.' }
+      process={[
+        { title: 'Discovery Session', desc: 'An in-depth review of your business model, products, and existing IP.' },
+        { title: 'Comprehensive Audit', desc: 'We conduct a full IP audit to identify gaps, risks, and opportunities.' },
+        { title: 'Strategy Formulation', desc: 'Developing a customized IP roadmap aligned with your business objectives.' },
+        { title: 'Implementation Support', desc: 'Assistance with filing, enforcement, and negotiation of IP agreements.' }
       ]}
-      personas={['Startups Raising Capital', 'Corporate Legal Teams', 'Investors (Due Diligence)']}
+      timelineCost={{
+        timeline: 'Flexible Engagements',
+        cost: 'Hourly or Retainer Based'
+      }}
+      documents={[
+        'Existing IP Registration Certificates (if any)',
+        'Business Plan or Pitch Deck',
+        'Details of Key Products/Services',
+        'Current Contracts and NDAs'
+      ]}
+      faqs={[
+        { q: 'Do I need an IP consultation if I am just starting out?', a: 'Yes, early IP strategy prevents costly mistakes, such as adopting an infringing brand name or losing patent rights due to public disclosure.' },
+        { q: 'Can you help negotiate licensing agreements?', a: 'Absolutely. We draft, review, and negotiate IP licensing and assignment agreements to ensure your interests are protected.' }
+      ]}
+      relatedServices={[
+        { title: 'Trademark Registration', slug: 'trademark', desc: 'Register the brand assets identified during the audit.' },
+        { title: 'Patent Filing', slug: 'patent', desc: 'Secure patents for the technical innovations uncovered.' }
+      ]}
     />
   );
 };

@@ -177,30 +177,6 @@ const About = () => {
         </div>
       </Section>
 
-      {/* ── Section 5: Why Choose Us ── */}
-      <Section className="!py-0 relative z-10 border-t border-gold/20 bg-background">
-        <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-gold/20">
-          {[
-            { title: 'Business-First Strategy', desc: 'We don\'t practice law in a vacuum. Every legal action is aligned with your runway, valuation, and exit goals.' },
-            { title: 'Aggressive Enforcement', desc: 'We are known for our zero-tolerance approach to infringement and rapid cease & desist actions.' },
-            { title: 'End-to-End Handling', desc: 'From the first novelty search to the final grant and subsequent renewals, we handle the entire lifecycle.' },
-            { title: 'Transparent Communication', desc: 'No legal jargon. You receive clear, actionable updates on the status of your IP portfolio at all times.' }
-          ].map((d, i) => (
-            <motion.div 
-              key={i} 
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: i * 0.1 }}
-              className={`p-16 ${i > 1 ? 'lg:border-t border-gold/20' : ''} bg-transparent hover:bg-gold/5 transition-colors duration-500 group`}
-            >
-              <div className="w-[40px] h-[1px] bg-gold mb-8 group-hover:w-[60px] transition-all duration-500"></div>
-              <h3 className="font-display text-[24px] text-parchment mb-4 group-hover:text-gold transition-colors duration-300">{d.title}</h3>
-              <p className="text-muted text-[16px] font-body leading-[1.8] max-w-[45ch]">{d.desc}</p>
-            </motion.div>
-          ))}
-        </div>
-      </Section>
 
     </motion.main>
   );

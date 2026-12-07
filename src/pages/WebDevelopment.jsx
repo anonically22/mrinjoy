@@ -1,49 +1,44 @@
 import PracticeAreaLayout from '../layouts/PracticeAreaLayout';
-import SEOHead from '../seo/SEOHead';
-import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
 
 const WebDevelopment = () => {
   return (
-    <>
-      <SEOHead
-        title="Web Design & Development | MRINJOY Partners"
-        description="Premium web design, scalable development, and digital experiences engineered for law firms, businesses, and creators."
-        path="/web-development"
-      />
-      <PracticeAreaLayout
-        slug="web-development"
-        eyebrow="Web Design & Development"
-        headline="Digital Excellence & Web Engineering"
-        tagline="We build fast, secure, and visually stunning digital experiences that elevate your brand and drive results."
-        covers={[
-          'Custom Architecture & Engineering',
-          'Responsive UI/UX Design',
-          'Technical SEO Optimization',
-          'High Security Infrastructure'
-        ]}
-        matters="A strong digital presence is crucial in today's business landscape. Our web development team focuses on creating product-first minimalist designs, balancing deep engineering with thoughtful UI/UX to create websites that convert and perform flawlessly."
-        approach={[
-          { title: "Discovery & Strategy", desc: "We analyze your brand, target audience, and business goals to map out a complete digital strategy." },
-          { title: "UI/UX Design", desc: "Creating wireframes and high-fidelity mockups with a focus on modern, premium aesthetics." },
-          { title: "Development", desc: "Writing clean, scalable code using the latest frameworks like React and Next.js." },
-          { title: "Launch & Support", desc: "Rigorous testing followed by deployment and ongoing technical maintenance." }
-        ]}
-        personas={['Law Firms & Agencies', 'E-Commerce Brands', 'Tech Startups', 'Creators & Enterprises']}
-      />
-      {/* Developer Profile Link Section */}
-      <div className="bg-surface py-16 border-t border-gold/10 relative z-20">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-10 lg:px-16 text-center">
-          <h3 className="font-display text-[28px] text-parchment mb-4">Meet The Developer</h3>
-          <p className="text-muted text-[16px] font-body max-w-2xl mx-auto mb-8">
-            Our digital experiences are crafted by Anirbaan Sarkar (anonically22), a Computer Science graduate specializing in AI research and full-stack engineering.
-          </p>
-          <Link to="/developer" className="btn-outline inline-flex items-center">
-            VIEW DEVELOPER PROFILE <ArrowRight className="ml-2 w-4 h-4" />
-          </Link>
-        </div>
-      </div>
-    </>
+    <PracticeAreaLayout
+      slug="web-development"
+      eyebrow="Tech & Web Development"
+      headline="Web Design & Digital Solutions"
+      tagline="Custom tech solutions, high-performance websites, and digital product development."
+      overview="In today's digital economy, your website is your digital storefront and your most important brand asset. We build high-performance, secure, and aesthetically striking web applications that convert visitors into clients. Our technical solutions are built with a deep understanding of digital IP and data compliance."
+      benefits={[
+        { title: 'Brand Credibility', desc: 'A premium, custom-designed website establishes immediate trust with your audience.' },
+        { title: 'Performance & SEO', desc: 'Blazing fast load times and technical SEO foundations to drive organic traffic.' },
+        { title: 'Security & Compliance', desc: 'Built-in security measures and compliance with data privacy regulations.' },
+        { title: 'Scalable Architecture', desc: 'Modern tech stacks that grow with your business without technical debt.' }
+      ]}
+      process={[
+        { title: 'Discovery & Strategy', desc: 'Understanding your business goals, target audience, and functional requirements.' },
+        { title: 'UI/UX Design', desc: 'Creating wireframes and high-fidelity mockups for your approval.' },
+        { title: 'Development', desc: 'Writing clean, optimized code using modern frameworks.' },
+        { title: 'Testing & Launch', desc: 'Rigorous QA testing across devices before deploying to production.' }
+      ]}
+      timelineCost={{
+        timeline: '4–8 Weeks',
+        cost: 'From ₹40,000'
+      }}
+      documents={[
+        'Brand Guidelines (Logo, Colors, Fonts)',
+        'Website Content & Copy',
+        'High-Resolution Imagery',
+        'Domain Access Credentials'
+      ]}
+      faqs={[
+        { q: 'Do you provide ongoing maintenance?', a: 'Yes, we offer ongoing maintenance and support retainers to keep your site secure and up-to-date.' },
+        { q: 'Is the website optimized for mobile?', a: 'Absolutely. All our websites are built with a mobile-first approach, ensuring flawless performance across all devices.' }
+      ]}
+      relatedServices={[
+        { title: 'Copyright Registration', slug: 'copyright', desc: 'Protect the source code and digital assets of your new website.' },
+        { title: 'IP Consultation', slug: 'ip-consultation', desc: 'Ensure your digital product complies with IP and privacy laws.' }
+      ]}
+    />
   );
 };
 

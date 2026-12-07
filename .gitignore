@@ -31,3 +31,6 @@ dist-ssr
 .env.production.local
 
 checklist.md
+design.md
+ui.md  
+v2

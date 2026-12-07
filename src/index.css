@@ -8,7 +8,7 @@
   --color-gold: #C9A96E;
   --color-muted: #6B7280;
 
-  --font-display: "Montserrat", sans-serif;
+  --font-display: '"Cormorant Garamond"', serif;
   --font-body: "Montserrat", sans-serif;
   --font-mono: "IBM Plex Mono", monospace;
   --font-script: "Petit Formal Script", cursive;
@@ -47,7 +47,7 @@
 
     --footer-border: #E5E0D8;
 
-    --font-heading: 'Montserrat', sans-serif;
+    --font-heading: '"Cormorant Garamond"', serif;
     --font-body: 'Montserrat', sans-serif;
     --font-script: 'Petit Formal Script', cursive;
 

@@ -53,7 +53,7 @@ const Navbar = () => {
 
   return (
     <>
-      <div className="fixed top-4 left-0 w-full z-50 flex justify-center px-4 pointer-events-none">
+      <div className="fixed top-4 left-0 w-full z-[90] flex justify-center px-4 pointer-events-none">
         <nav
           className={`pointer-events-auto flex items-center justify-between transition-all duration-500 ${
             scrolled 

@@ -14,9 +14,10 @@ export default {
         muted: '#6B6B6B',
       },
       fontFamily: {
-        display: ['Playfair Display', 'serif'],
-        body: ['Inter', 'sans-serif'],
-        mono: ['Space Mono', 'monospace'],
+        display: ['"Cormorant Garamond"', 'serif'],
+        body: ['Montserrat', 'sans-serif'],
+        mono: ['IBM Plex Mono', 'monospace'],
+        label: ['IBM Plex Mono', 'monospace'],
       },
       spacing: {
         'section-y': '120px',

@@ -54,13 +54,25 @@ const Footer = () => {
               {[
                 { label: 'About Us', href: '/about' },
                 { label: 'Process', href: '/process' },
+                { label: 'Work', href: 'https://work.mrinjoypartners.in/', external: true },
                 { label: 'FAQ', href: '/faq' },
                 { label: 'Contact', href: '/contact' },
               ].map((link) => (
                 <li key={link.label}>
-                  <Link to={link.href} className="text-[13px] text-[#E5E5E5] hover:text-gold transition-colors duration-300">
-                    {link.label}
-                  </Link>
+                  {link.external ? (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[13px] text-[#E5E5E5] hover:text-gold transition-colors duration-300"
+                    >
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link to={link.href} className="text-[13px] text-[#E5E5E5] hover:text-gold transition-colors duration-300">
+                      {link.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>

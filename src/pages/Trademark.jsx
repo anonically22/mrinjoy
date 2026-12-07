@@ -7,26 +7,37 @@ const Trademark = () => {
       eyebrow="Trademark Registration & Brand Protection"
       headline="Trademark Registration & Brand Protection"
       tagline="Protect your brand identity, logos, and slogans from unauthorized use and active infringement."
-      covers={[
-        'Comprehensive TM Search',
-        'Filing across multiple classes',
-        'Responding to Objections',
-        'Opposition handling & Renewals',
-        'Infringement Monitoring',
-        'Cease & Desist Actions',
-        'Domain Name Disputes',
-        'Anti-Counterfeiting'
+      overview="Your brand name is your most valuable asset. Registering a trademark gives you the exclusive legal right to use it nationwide. If you don't actively police your intellectual property, it dilutes over time. Aggressive brand protection maintains the exclusivity and premium value of your brand."
+      benefits={[
+        { title: 'Exclusive Legal Rights', desc: 'Secure the sole right to operate under your brand name across India.' },
+        { title: 'Prevent Copycats', desc: 'Stop competitors from using confusingly similar names and logos.' },
+        { title: 'Asset Valuation', desc: 'Registered trademarks are intangible assets that increase your company valuation.' },
+        { title: 'Franchise & Licensing', desc: 'Legally license your brand to others and generate royalty revenue.' }
       ]}
-      matters="Your brand name is your most valuable asset. Registering a trademark gives you the exclusive legal right to use it nationwide. If you don't actively police your intellectual property, it dilutes over time. Aggressive brand protection maintains the exclusivity and premium value of your brand."
-      approach={[
-        { title: 'Conflict Search', desc: 'We conduct exhaustive searches across the IP India database to ensure your mark is unique and available.' },
-        { title: 'Application & Prosecution', desc: 'We draft and file robust applications, handling any registry objections or examination reports swiftly.' },
-        { title: 'Registration & Maintenance', desc: 'Upon grant, we monitor for infringement and ensure timely renewals to maintain your rights indefinitely.' },
-        { title: 'Market Monitoring', desc: 'We continuously scan digital marketplaces, registries, and physical markets for unauthorized use of your IP.' },
-        { title: 'Notice & Takedown', desc: 'Upon finding infringement, we issue strong legal notices and coordinate with platforms for immediate takedowns.' },
-        { title: 'Litigation Strategy', desc: 'When necessary, we initiate legal proceedings for injunctions and damages against serial infringers.' }
+      process={[
+        { title: 'Comprehensive TM Search', desc: 'We conduct exhaustive searches across the IP India database to ensure your mark is unique and available.' },
+        { title: 'Application Filing', desc: 'We draft and file robust applications under the correct classes.' },
+        { title: 'Examination & Objection', desc: 'Handling any registry objections or examination reports swiftly with legal arguments.' },
+        { title: 'Registration & Protection', desc: 'Upon grant, we monitor for infringement and ensure timely renewals.' }
       ]}
-      personas={['Startups & Founders', 'E-commerce Brands', 'Agencies & Creators', 'Established Franchises', 'Consumer Goods Brands', 'High-Profile Creators']}
+      timelineCost={{
+        timeline: '18–24 Months',
+        cost: 'From ₹15,000'
+      }}
+      documents={[
+        'Logo or Brand Name',
+        'Applicant ID Proof',
+        'Incorporation Certificate (for companies)',
+        'MSME / Start-up Certificate (for fee reduction)'
+      ]}
+      faqs={[
+        { q: 'How long is a trademark valid in India?', a: 'A registered trademark is valid for 10 years from the date of filing. It can be renewed indefinitely for subsequent 10-year periods.' },
+        { q: 'Can I use the TM and ® symbols?', a: 'You can use the TM symbol immediately after filing the application. The ® symbol can only be used after the trademark is successfully registered.' }
+      ]}
+      relatedServices={[
+        { title: 'Copyright Registration', slug: 'copyright', desc: 'Protect creative expressions — including software code, writing, and digital artwork.' },
+        { title: 'Patent Filing', slug: 'patent', desc: 'Secure exclusive legal rights for your technology inventions and industrial processes.' }
+      ]}
     />
   );
 };

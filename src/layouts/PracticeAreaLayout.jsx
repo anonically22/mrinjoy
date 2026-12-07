@@ -1,24 +1,30 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronDown } from 'lucide-react';
 import Section from '../components/Section';
 import SEOHead from '../seo/SEOHead';
 import { SITE_URL, breadcrumbSchema } from '../seo/seoConfig';
+import EditorialIndexRow from '../components/EditorialIndexRow';
+import { useState } from 'react';
+import { AnimatePresence } from 'framer-motion';
 
 const stagger = { hidden: { opacity: 0 }, show: { opacity: 1, transition: { staggerChildren: 0.1 } } };
-const fadeUp = { hidden: { opacity: 0, y: 30 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } } };
 
 const PracticeAreaLayout = ({ 
   slug,
   eyebrow,
   headline,
   tagline,
-  covers,
-  matters,
-  approach,
-  personas 
+  overview,
+  benefits,
+  process,
+  timelineCost,
+  documents,
+  faqs,
+  relatedServices = []
 }) => {
   const servicePath = `/${slug}`;
+  const [openFaq, setOpenFaq] = useState(null);
   
   const breadcrumbs = breadcrumbSchema([
     { name: 'Home', url: SITE_URL },
@@ -57,22 +63,15 @@ const PracticeAreaLayout = ({
 
       {/* Hero Section */}
       <Section className="min-h-[70vh] flex flex-col justify-center relative !pt-40 !pb-24 overflow-hidden border-b border-gold/20">
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <svg className="absolute -top-[10%] right-[10%] w-[600px] h-[600px] opacity-[0.03] text-parchment" viewBox="0 0 100 100" fill="none">
-            <polygon points="50,15 90,85 10,85" stroke="currentColor" strokeWidth="0.2" fill="none" />
-            <circle cx="50" cy="60" r="20" stroke="currentColor" strokeWidth="0.2" />
-          </svg>
-        </div>
-
         <div className="mb-16 relative z-10">
           <Link to="/practice-areas" className="inline-flex items-center gap-2 label text-xs uppercase tracking-[0.2em] text-gold hover:text-parchment transition-colors font-mono">
             <ArrowLeft size={14} />
-            Practice Areas
+            Services
           </Link>
         </div>
         
         <div className="max-w-4xl relative z-10">
-          <span className="label text-gold block mb-6 text-[11px] font-mono uppercase tracking-[0.15em]">{eyebrow}</span>
+          <span className="font-label text-gold block mb-6 text-[11px] uppercase tracking-[0.15em]">{eyebrow}</span>
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -85,42 +84,55 @@ const PracticeAreaLayout = ({
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
-            className="text-muted text-[18px] md:text-[22px] font-body leading-[1.8] max-w-[55ch]"
+            className="text-muted text-[18px] md:text-[22px] font-body leading-[1.8] max-w-[55ch] mb-10"
           >
             {tagline}
           </motion.p>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
+          >
+            <Link to="/contact" className="btn-primary group !px-8 !py-4 text-[12px]">
+              GET STARTED <ArrowRight className="ml-2 btn-arrow" size={16} />
+            </Link>
+          </motion.div>
         </div>
       </Section>
 
       {/* Main Content */}
       <Section className="!py-32 bg-surface relative">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 relative z-10">
+        <div className="max-w-4xl mx-auto space-y-32">
           
-          <div className="lg:col-span-8 space-y-32">
-            {/* Why it matters */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-            >
-              <span className="label text-gold block mb-8 text-[11px] font-mono uppercase tracking-[0.15em]">Why It Matters</span>
-              <blockquote className="font-display italic text-[36px] md:text-[44px] leading-[1.3] text-parchment border-l-2 border-gold pl-8 md:pl-12 relative">
-                <span className="absolute -top-10 -left-6 text-gold/20 text-[100px] font-serif leading-none hidden md:block">"</span>
-                {matters}
-              </blockquote>
+          {/* Overview text */}
+          {overview && (
+            <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+              <span className="font-label text-gold block mb-8 text-[11px] uppercase tracking-[0.15em]">Overview</span>
+              <p className="text-[20px] md:text-[24px] font-body text-parchment leading-[1.8]">{overview}</p>
             </motion.div>
+          )}
 
-            {/* Our Approach */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-            >
-              <span className="label text-gold block mb-12 text-[11px] font-mono uppercase tracking-[0.15em]">Our Approach</span>
+          {/* Benefits / Why it matters */}
+          {benefits && (
+            <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+              <span className="font-label text-gold block mb-8 text-[11px] uppercase tracking-[0.15em]">Why It Matters</span>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+                {benefits.map((benefit, i) => (
+                  <div key={i}>
+                    <h3 className="font-display text-[24px] text-parchment mb-4">{benefit.title}</h3>
+                    <p className="text-muted text-[16px] font-body leading-[1.8]">{benefit.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          )}
+
+          {/* Process (numbered) */}
+          {process && (
+            <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+              <span className="font-label text-gold block mb-12 text-[11px] uppercase tracking-[0.15em]">Our Process</span>
               <div className="space-y-12">
-                {approach.map((step, i) => (
+                {process.map((step, i) => (
                   <div key={i} className="flex items-start gap-8 md:gap-12 border-t border-gold/20 pt-10 group hover:border-gold/60 transition-colors duration-500">
                     <span className="font-mono font-bold text-[48px] text-gold/30 leading-none group-hover:text-gold transition-colors duration-500">0{i + 1}</span>
                     <div>
@@ -131,48 +143,112 @@ const PracticeAreaLayout = ({
                 ))}
               </div>
             </motion.div>
-          </div>
+          )}
 
-          <div className="lg:col-span-4 space-y-16">
-            {/* What it covers (Glass Sidebar) */}
-            <motion.div 
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="glass p-10 md:p-12 border border-gold/20 relative overflow-hidden group hover:border-gold/50 transition-colors duration-500"
-            >
-              <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-full blur-2xl group-hover:bg-gold/15 transition-colors duration-500"></div>
-              <span className="label text-gold block mb-8 text-[11px] font-mono uppercase tracking-[0.15em] relative z-10">What It Covers</span>
-              <ul className="space-y-6 relative z-10">
-                {covers.map((item, i) => (
-                  <li key={i} className="flex items-start gap-4 border-l-2 border-gold/40 group-hover:border-gold pl-6 py-1 transition-colors duration-300">
-                    <span className="font-display text-[20px] text-parchment">{item}</span>
-                  </li>
-                ))}
-              </ul>
+          {/* Timeline & Cost */}
+          {timelineCost && (
+            <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+              <span className="font-label text-gold block mb-8 text-[11px] uppercase tracking-[0.15em]">Timeline & Cost</span>
+              <div className="glass p-10 md:p-14 border border-gold/20">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+                  <div>
+                    <h4 className="font-label text-muted text-[11px] uppercase tracking-[0.15em] mb-4">Estimated Timeline</h4>
+                    <p className="font-display text-[28px] text-parchment">{timelineCost.timeline}</p>
+                  </div>
+                  <div>
+                    <h4 className="font-label text-muted text-[11px] uppercase tracking-[0.15em] mb-4">Pricing</h4>
+                    <p className="font-display text-[28px] text-parchment">{timelineCost.cost}</p>
+                  </div>
+                </div>
+              </div>
             </motion.div>
+          )}
 
-            {/* Who it's for */}
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-            >
-              <span className="label text-gold block mb-6 text-[11px] font-mono uppercase tracking-[0.15em]">Who It's For</span>
+          {/* Required Documents */}
+          {documents && (
+            <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+              <span className="font-label text-gold block mb-8 text-[11px] uppercase tracking-[0.15em]">Required Documents</span>
               <ul className="space-y-4">
-                {personas.map((persona, i) => (
-                  <li key={i} className="flex items-center gap-4 group">
-                    <div className="w-2 h-2 bg-gold/40 group-hover:bg-gold rounded-full transition-colors duration-300" />
-                    <span className="font-body text-[16px] text-muted group-hover:text-parchment transition-colors duration-300">{persona}</span>
+                {documents.map((doc, i) => (
+                  <li key={i} className="flex items-center gap-4 text-[18px] text-parchment font-body border-b border-gold/10 pb-4">
+                    <div className="w-1.5 h-1.5 bg-gold rounded-full" />
+                    {doc}
                   </li>
                 ))}
               </ul>
             </motion.div>
-          </div>
+          )}
+
+          {/* FAQ */}
+          {faqs && (
+            <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+              <span className="font-label text-gold block mb-8 text-[11px] uppercase tracking-[0.15em]">FAQ</span>
+              <div className="border-t border-gold/20">
+                {faqs.map((faq, i) => (
+                  <div key={i} className="faq-item border-b border-gold/20 group hover:border-gold/60 transition-colors duration-500 w-full text-left">
+                    <button className="w-full flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-12 py-8 cursor-pointer" onClick={() => setOpenFaq(openFaq === i ? null : i)}>
+                      <div className="flex-shrink-0 w-8">
+                        <span className="font-mono text-[13px] text-muted group-hover:text-gold transition-colors duration-500">
+                          {(i + 1).toString().padStart(2, '0')}
+                        </span>
+                      </div>
+                      <div className="flex-1 w-full text-left flex flex-col">
+                        <div className="flex items-center justify-between w-full">
+                          <h3 className={`font-display text-[19px] md:text-[20px] mb-2 transition-colors duration-300 ${openFaq === i ? 'text-gold' : 'text-parchment group-hover:text-gold'}`}>
+                            {faq.q}
+                          </h3>
+                          <div className={`flex-shrink-0 ml-4 transition-transform duration-500 ${openFaq === i ? 'rotate-90' : 'group-hover:translate-x-1'}`}>
+                            <ArrowRight size={18} className={openFaq === i ? 'text-gold' : 'text-muted group-hover:text-gold'} />
+                          </div>
+                        </div>
+                        <AnimatePresence initial={false}>
+                          {openFaq === i && (
+                            <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }} className="overflow-hidden">
+                              <p className="pt-2 pb-2 text-[15px] leading-relaxed text-muted font-body max-w-[65ch]">{faq.a}</p>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          )}
+
+          {/* CTA */}
+          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center bg-background p-16 border border-gold/20">
+            <span className="font-label text-gold block mb-6 text-[11px] uppercase tracking-[0.15em]">READY TO START?</span>
+            <h2 className="font-display font-bold text-[36px] mb-8 text-parchment">Secure Your {eyebrow}</h2>
+            <Link to="/contact" className="btn-primary !px-10 !py-5 text-[13px]">
+              SCHEDULE A FREE CONSULTATION <ArrowRight className="ml-2 btn-arrow" size={18} />
+            </Link>
+          </motion.div>
+          
         </div>
       </Section>
+
+      {/* Related Services */}
+      {relatedServices.length > 0 && (
+        <Section className="bg-background !py-24 border-t border-gold/20">
+          <div className="max-w-5xl mx-auto">
+            <span className="font-label text-gold block mb-12 text-[11px] uppercase tracking-[0.15em]">Related Services</span>
+            <div className="flex flex-col">
+              {relatedServices.map((svc, i) => (
+                <EditorialIndexRow
+                  key={i}
+                  number={(i + 1).toString().padStart(2, '0')}
+                  title={svc.title}
+                  description={svc.desc}
+                  to={`/${svc.slug}`}
+                />
+              ))}
+              <div className="border-t border-gold/20 w-full" />
+            </div>
+          </div>
+        </Section>
+      )}
+
     </motion.main>
   );
 };
