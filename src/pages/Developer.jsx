@@ -1,19 +1,18 @@
-import { motion } from 'framer-motion';
-import { ArrowRight, Mail, ExternalLink, Github, Linkedin } from 'lucide-react';
+import { motion as Motion, useReducedMotion } from 'framer-motion';
+import { Mail, ExternalLink, Github } from 'lucide-react';
 import Section from '../components/Section';
 import SEOHead from '../seo/SEOHead';
 import ProtectedMailto from '../components/ProtectedMailto';
 
-const stagger = { hidden: { opacity: 0 }, show: { opacity: 1, transition: { staggerChildren: 0.1 } } };
-const fadeUp = { hidden: { opacity: 0, y: 30 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } } };
-
 const Developer = () => {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
-    <motion.main
-      initial={{ opacity: 0 }}
+    <Motion.main
+      initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: shouldReduceMotion ? 0 : 0.25 }}
       className="bg-cream text-ink min-h-screen relative font-body"
     >
       <SEOHead
@@ -22,153 +21,125 @@ const Developer = () => {
         path="/developer"
       />
 
-      {/* Hero Section */}
-      <Section className="!pt-40 !pb-24 relative z-10">
+      <Section className="!pt-36 !pb-20 relative z-10">
         <div className="max-w-4xl mx-auto text-center">
-          <span className="font-mono text-[11px] text-slate uppercase tracking-[0.2em] block mb-6">
-            SITE CREDITS & DEVELOPER
-          </span>
-          
-          <motion.div variants={stagger} initial="hidden" animate="show" className="mb-12">
-            <motion.h2 
-              variants={fadeUp}
-              className="font-display text-[24px] md:text-[32px] text-slate mb-4"
-            >
-              Designed & Developed by
-            </motion.h2>
-            <motion.h1 
-              variants={fadeUp}
-              className="font-display font-bold text-[56px] md:text-[80px] leading-[1.1] mb-6 text-ink"
-            >
+          <span className="label block mb-6">Site Credits &amp; Developer</span>
+
+          <div className="mb-10">
+            <h2 className="font-display font-normal text-[24px] md:text-[32px] text-slate mb-3">
+              Designed &amp; Developed by
+            </h2>
+            <h1 className="font-display font-normal text-[clamp(48px,7vw,84px)] leading-[1.05] mb-6 text-ink">
               Anirbaan Sarkar.
-            </motion.h1>
-            
-            <motion.p 
-              variants={fadeUp}
-              className="font-mono text-[13px] text-slate uppercase tracking-[0.15em] mb-10"
-            >
-              Computer Science • AI Research • Product Engineering
-            </motion.p>
-          </motion.div>
-          
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
-            className="flex flex-wrap justify-center gap-6"
-          >
-            <a href="https://anirbaansarkar.vercel.app" target="_blank" rel="noopener noreferrer" className="btn-primary !px-8 flex items-center">
+            </h1>
+
+            <p className="font-body text-[15px] font-medium text-slate mb-8">
+              Computer Science · AI Research · Product Engineering
+            </p>
+          </div>
+
+          <div className="flex flex-wrap justify-center gap-4">
+            <a href="https://anirbaansarkar.vercel.app" target="_blank" rel="noopener noreferrer" className="btn-primary">
               Formal Portfolio <ExternalLink className="ml-2 w-4 h-4" />
             </a>
-            <a href="https://anonical.vercel.app" target="_blank" rel="noopener noreferrer" className="btn-outline !px-8 flex items-center bg-white/5 border-mist">
+            <a href="https://anonical.vercel.app" target="_blank" rel="noopener noreferrer" className="btn-outline">
               Web Design Studio (anonically22) <ExternalLink className="ml-2 w-4 h-4" />
             </a>
-          </motion.div>
+          </div>
         </div>
       </Section>
 
-      {/* Main Profile Grid */}
       <Section className="!py-24 bg-sand border-y border-mist">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24">
-          
-          {/* Left Column: Bio & Skills */}
-          <div className="lg:col-span-7 space-y-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
+          <div className="lg:col-span-7 space-y-12">
             <div>
-              <span className="font-mono text-[11px] text-slate uppercase tracking-[0.2em] block mb-6">About</span>
-              <div className="space-y-6 text-[16px] leading-[1.8] text-slate">
+              <span className="label block mb-6">About</span>
+              <div className="space-y-5 text-[17px] leading-[1.65] text-slate">
                 <p>
-                  I am a Computer Science graduate (B.Tech, Techno India University) with a strong foundation in Machine Learning, Algorithms, and Cloud Computing. I specialize in building "product-first minimalist" digital experiences, balancing deep engineering with thoughtful UI/UX design.
+                  I am a Computer Science graduate (B.Tech, Techno India University) with a strong foundation in Machine Learning, Algorithms, and Cloud Computing. I specialize in building &ldquo;product-first minimalist&rdquo; digital experiences, balancing deep engineering with thoughtful UI/UX design.
                 </p>
                 <p>
-                  My professional background spans full-stack engineering, AI/ML research (including published work in cryptographic security), and direct experience as an IP Intern at the Office of the Controller General of Patents, Designs & Trade Marks (O/o CGPDTM). This unique intersection of technology and law allows me to build secure, scalable systems with intellectual property frameworks in mind.
+                  My professional background spans full-stack engineering, AI/ML research (including published work in cryptographic security), and direct experience as an IP Intern at the Office of the Controller General of Patents, Designs &amp; Trade Marks (O/o CGPDTM). This unique intersection of technology and law allows me to build secure, scalable systems with intellectual property frameworks in mind.
                 </p>
                 <p>
-                  I operate a creative digital identity, <strong className="text-ink font-medium font-script text-xl align-middle mx-1">anonically22</strong>, for experimental web design, while pursuing formal software engineering and applied AI research under my own name.
+                  I operate a creative digital identity, <span className="text-ink font-medium mx-1">anonically22</span>, for experimental web design, while pursuing formal software engineering and applied AI research under my own name.
                 </p>
               </div>
             </div>
 
             <div>
-              <span className="font-mono text-[11px] text-slate uppercase tracking-[0.2em] block mb-6">Technical Skills</span>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-6 gap-x-4">
+              <span className="label block mb-6">Technical Skills</span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-6 gap-x-6">
                 <div>
-                  <h4 className="font-semibold text-ink mb-3 font-display">Languages</h4>
-                  <p className="text-[14px] text-slate leading-relaxed">Python, Java, C++, JavaScript, SQL</p>
+                  <h4 className="font-display font-normal text-[20px] text-ink mb-2">Languages</h4>
+                  <p className="text-[16px] text-slate leading-[1.6]">Python, Java, C++, JavaScript, SQL</p>
                 </div>
                 <div>
-                  <h4 className="font-semibold text-ink mb-3 font-display">Frameworks</h4>
-                  <p className="text-[14px] text-slate leading-relaxed">React, Node.js, TensorFlow, Pandas, Framer Motion, Vite</p>
+                  <h4 className="font-display font-normal text-[20px] text-ink mb-2">Frameworks</h4>
+                  <p className="text-[16px] text-slate leading-[1.6]">React, Node.js, TensorFlow, Pandas, Framer Motion, Vite</p>
                 </div>
                 <div>
-                  <h4 className="font-semibold text-ink mb-3 font-display">Infrastructure</h4>
-                  <p className="text-[14px] text-slate leading-relaxed">Git, AWS, PostgreSQL, Supabase, Vercel</p>
+                  <h4 className="font-display font-normal text-[20px] text-ink mb-2">Infrastructure</h4>
+                  <p className="text-[16px] text-slate leading-[1.6]">Git, AWS, PostgreSQL, Supabase, Vercel</p>
                 </div>
                 <div>
-                  <h4 className="font-semibold text-ink mb-3 font-display">Domains</h4>
-                  <p className="text-[14px] text-slate leading-relaxed">Machine Learning, Full-Stack Dev, Cryptography</p>
+                  <h4 className="font-display font-normal text-[20px] text-ink mb-2">Domains</h4>
+                  <p className="text-[16px] text-slate leading-[1.6]">Machine Learning, Full-Stack Dev, Cryptography</p>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Experience & Connect */}
-          <div className="lg:col-span-5 space-y-16">
-            
-            {/* Experience timeline */}
+          <div className="lg:col-span-5 space-y-12">
             <div>
-              <span className="font-mono text-[11px] text-slate uppercase tracking-[0.2em] block mb-6">Experience</span>
+              <span className="label block mb-6">Experience</span>
               <div className="space-y-8">
                 <div className="relative pl-6 border-l border-mist">
-                  <span className="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate"></span>
-                  <h4 className="font-bold text-ink text-[16px] font-display">IP Intern</h4>
-                  <p className="text-[14px] text-slate font-mono mb-2">O/o CGPDTM, Kolkata</p>
-                  <p className="text-[14px] text-slate">Hands-on exposure to IPR law, patent classification, and trademark analysis. Produced academic research on IP filings.</p>
+                  <h4 className="font-display font-normal text-[20px] text-ink">IP Intern</h4>
+                  <p className="text-[15px] text-slate font-medium mb-2">O/o CGPDTM, Kolkata</p>
+                  <p className="text-[16px] text-slate leading-[1.6]">
+                    Hands-on exposure to IPR law, patent classification, and trademark analysis. Produced academic research on IP filings.
+                  </p>
                 </div>
                 <div className="relative pl-6 border-l border-mist">
-                  <span className="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-mist/50"></span>
-                  <h4 className="font-bold text-ink text-[16px] font-display">AI/ML Research Intern</h4>
-                  <p className="text-[14px] text-slate font-mono mb-2">Leonard Corporate Solutions</p>
-                  <p className="text-[14px] text-slate">Developed and evaluated ML models end-to-end. Collaborated on applied AI research and data engineering.</p>
+                  <h4 className="font-display font-normal text-[20px] text-ink">AI/ML Research Intern</h4>
+                  <p className="text-[15px] text-slate font-medium mb-2">Leonard Corporate Solutions</p>
+                  <p className="text-[16px] text-slate leading-[1.6]">
+                    Developed and evaluated ML models end-to-end. Collaborated on applied AI research and data engineering.
+                  </p>
                 </div>
               </div>
             </div>
 
-            {/* Connect block */}
-            <div className="bg-cream rounded-[2px] p-8 border border-mist">
-              <span className="font-mono text-[11px] text-slate uppercase tracking-[0.2em] block mb-6">Connect</span>
-              <div className="flex flex-col gap-5">
-                <ProtectedMailto email="anirbaandsarkar@gmail.com" className="flex items-center gap-4 group">
-                  <Mail className="w-5 h-5 text-slate group-hover:text-slate transition-colors" />
-                  <span className="text-[14px] text-slate group-hover:text-ink transition-colors font-mono">
+            <div className="bg-cream border-t border-mist rounded-[2px] p-8">
+              <span className="label block mb-6">Connect</span>
+              <div className="flex flex-col gap-4">
+                <ProtectedMailto email="anirbaandsarkar@gmail.com" className="flex items-center gap-3 group">
+                  <Mail className="w-5 h-5 text-slate group-hover:text-ink transition-colors" />
+                  <span className="text-[16px] text-slate group-hover:text-ink transition-colors">
                     anirbaandsarkar@gmail.com
                   </span>
                 </ProtectedMailto>
-                <a href="https://github.com/anonically22" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 group">
-                  <Github className="w-5 h-5 text-slate group-hover:text-slate transition-colors" />
-                  <span className="text-[14px] text-slate group-hover:text-ink transition-colors font-mono">
+                <a href="https://github.com/anonically22" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 group">
+                  <Github className="w-5 h-5 text-slate group-hover:text-ink transition-colors" />
+                  <span className="text-[16px] text-slate group-hover:text-ink transition-colors">
                     github.com/anonically22
                   </span>
                 </a>
               </div>
             </div>
-
           </div>
         </div>
       </Section>
 
-      <Section className="!py-16 bg-cream">
-        <motion.div 
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="pt-8 border-t border-mist text-center"
-        >
-          <p className="font-mono text-[10px] text-slate/60 uppercase tracking-widest max-w-3xl mx-auto leading-relaxed">
+      <Section className="!py-14 bg-cream">
+        <div className="pt-8 border-t border-mist text-center">
+          <p className="font-body text-[14px] text-slate max-w-3xl mx-auto leading-relaxed">
             Website designed and developed by Anirbaan Sarkar (anonically22) for MRINJOY Partners. All branding, content, and intellectual property belong to MRINJOY Partners.
           </p>
-        </motion.div>
+        </div>
       </Section>
-    </motion.main>
+    </Motion.main>
   );
 };
 

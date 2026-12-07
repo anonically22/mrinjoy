@@ -1,14 +1,11 @@
-import { motion } from 'framer-motion';
+import { motion as Motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, MapPin } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 import Section from '../components/Section';
 import SEOHead from '../seo/SEOHead';
 import { SITE_URL, breadcrumbSchema } from '../seo/seoConfig';
 
-const stagger = { hidden: { opacity: 0 }, show: { opacity: 1, transition: { staggerChildren: 0.1 } } };
-const fadeUp = { hidden: { opacity: 0, y: 30 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } } };
-
-const LocationServiceLayout = ({ 
+const LocationServiceLayout = ({
   slug,
   serviceName,
   locationName,
@@ -17,7 +14,8 @@ const LocationServiceLayout = ({
   description,
 }) => {
   const servicePath = `/${slug}`;
-  
+  const shouldReduceMotion = useReducedMotion();
+
   const breadcrumbs = breadcrumbSchema([
     { name: 'Home', url: SITE_URL },
     { name: 'Locations', url: `${SITE_URL}/locations` },
@@ -39,11 +37,11 @@ const LocationServiceLayout = ({
   };
 
   return (
-    <motion.main
-      initial={{ opacity: 0 }}
+    <Motion.main
+      initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: shouldReduceMotion ? 0 : 0.25 }}
       className="bg-cream min-h-screen text-ink"
     >
       <SEOHead
@@ -53,74 +51,43 @@ const LocationServiceLayout = ({
         jsonLd={[breadcrumbs, serviceSchema]}
       />
 
-      {/* Hero Section */}
-      <Section className="min-h-[70vh] flex flex-col justify-center relative !pt-40 !pb-24 overflow-hidden border-b border-mist">
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <svg className="absolute -top-[10%] right-[10%] w-[600px] h-[600px] opacity-[0.03] text-ink" viewBox="0 0 100 100" fill="none">
-             <circle cx="50" cy="50" r="45" stroke="currentColor" strokeWidth="0.2" fill="none" />
-             <circle cx="50" cy="50" r="30" stroke="currentColor" strokeWidth="0.2" />
-          </svg>
-        </div>
-        
-        <div className="max-w-4xl relative z-10">
-          <span className="inline-flex items-center gap-2 label text-slate mb-6 text-[11px] font-mono uppercase tracking-[0.15em]">
+      <Section className="min-h-[60vh] flex flex-col justify-center relative !pt-36 !pb-20 border-b border-mist">
+        <div className="max-w-4xl">
+          <span className="inline-flex items-center gap-2 label mb-6">
             <MapPin size={14} /> Local Expertise
           </span>
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="font-bold tracking-tight leading-[1.1] mb-8 font-display text-[56px] md:text-[80px] whitespace-pre-line"
-          >
-            {serviceName} in <span className="text-slate italic">{locationName}</span>
-          </motion.h1>
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
-            className="text-slate text-[18px] md:text-[22px] font-body leading-[1.8] max-w-[55ch]"
-          >
-            {tagline}
-          </motion.p>
-          
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="mt-12"
-          >
-             <Link to="/contact" className="btn-primary">
-                Book a Local Consultation
-             </Link>
-          </motion.div>
+          <h1 className="font-display font-normal text-[clamp(44px,6vw,84px)] leading-[1.05] tracking-tight mb-8 text-ink whitespace-pre-line">
+            {serviceName} in {locationName}
+          </h1>
+          <p className="text-slate text-[18px] md:text-[20px] font-body leading-[1.6] max-w-[55ch] mb-10">{tagline}</p>
+          <Link to="/contact" className="btn-primary">
+            Book a Local Consultation
+          </Link>
         </div>
       </Section>
 
-      {/* Main Content */}
-      <Section className="!py-32 bg-sand relative">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 relative z-10">
-          <div className="lg:col-span-8 space-y-32">
-            <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
-              <span className="label text-slate block mb-8 text-[11px] font-mono uppercase tracking-[0.15em]">Overview</span>
-              <p className="text-slate text-[16px] font-body leading-[1.8]">{description}</p>
-            </motion.div>
+      <Section className="!py-24 bg-sand">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+          <div className="lg:col-span-7">
+            <span className="label block mb-6">Overview</span>
+            <p className="text-slate text-[17px] font-body leading-[1.65]">{description}</p>
           </div>
 
-          <div className="lg:col-span-4 space-y-16">
-            <motion.div className="bg-cream rounded-[2px] p-10 border border-mist relative overflow-hidden group hover:border-slate/50 transition-colors duration-500">
-              <span className="label text-slate block mb-8 text-[11px] font-mono uppercase tracking-[0.15em] relative z-10">Key Benefits in {locationName}</span>
-              <ul className="space-y-6 relative z-10">
+          <div className="lg:col-span-5">
+            <div className="bg-cream border-t border-mist rounded-[2px] p-8 md:p-10">
+              <span className="label block mb-6">Key Benefits in {locationName}</span>
+              <ul className="space-y-4">
                 {benefits.map((item, i) => (
-                  <li key={i} className="flex items-start gap-4 border-l-2 border-mist group-hover:border-slate pl-6 py-1 transition-colors duration-300">
-                    <span className="font-display text-[20px] text-ink">{item}</span>
+                  <li key={i} className="flex items-start gap-4 border-l-2 border-mist pl-5 py-1">
+                    <span className="font-display font-normal text-[20px] text-ink">{item}</span>
                   </li>
                 ))}
               </ul>
-            </motion.div>
+            </div>
           </div>
         </div>
       </Section>
-    </motion.main>
+    </Motion.main>
   );
 };
 

@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown, Search } from 'lucide-react';
+import { motion as Motion, useReducedMotion } from 'framer-motion';
+import { Search } from 'lucide-react';
 import Section from '../components/Section';
 import SEOHead from '../seo/SEOHead';
 import { generateFaqSchema } from '../seo/seoConfig';
+import FAQItem from '../components/FAQItem';
 
 const faqCategories = [
   {
@@ -14,8 +15,8 @@ const faqCategories = [
       { q: 'What is the difference between TM and ® symbols?', a: 'TM denotes that an application is pending or you are claiming rights to an unregistered mark. ® can only be used legally once the trademark is officially registered by the registry.' },
       { q: 'How long is a trademark valid for?', a: 'A trademark is valid for 10 years from the date of application. It can be renewed indefinitely for successive 10-year periods.' },
       { q: 'Do I need to file in multiple classes?', a: 'If your business provides goods or services that span across multiple NICE classification categories, filing in all relevant classes provides maximum protection.' },
-      { q: 'What happens if someone infringes my registered trademark?', a: 'Registration grants you the statutory right to sue for infringement. You can seek an injunction, claim damages, and even demand the destruction of infringing goods.' }
-    ]
+      { q: 'What happens if someone infringes my registered trademark?', a: 'Registration grants you the statutory right to sue for infringement. You can seek an injunction, claim damages, and even demand the destruction of infringing goods.' },
+    ],
   },
   {
     category: 'Patent FAQs',
@@ -24,8 +25,8 @@ const faqCategories = [
       { q: 'What is the difference between a provisional and complete specification?', a: 'A provisional specification secures an early priority date when your invention is still in development. A complete specification contains full details and claims and must be filed within 12 months.' },
       { q: 'Can a software algorithm be patented in India?', a: 'Per Section 3(k) of the Indian Patents Act, algorithms "per se" are not patentable. However, software in combination with hardware that provides a "technical effect" may be patentable.' },
       { q: 'How long does patent registration take?', a: 'Standard examination takes 2 to 4 years. However, expedited examination is available for startups and female applicants, reducing the timeline to under 1 year in some cases.' },
-      { q: 'Is my Indian patent valid worldwide?', a: 'No. Patents are territorial. To get international protection, you must file under the Patent Cooperation Treaty (PCT) or apply directly to individual countries within 12 months.' }
-    ]
+      { q: 'Is my Indian patent valid worldwide?', a: 'No. Patents are territorial. To get international protection, you must file under the Patent Cooperation Treaty (PCT) or apply directly to individual countries within 12 months.' },
+    ],
   },
   {
     category: 'Copyright FAQs',
@@ -33,145 +34,107 @@ const faqCategories = [
       { q: 'What is the difference between a trademark and a copyright?', a: 'Trademarks protect brand identifiers (logos, names). Copyrights protect the expression of an idea, such as literary works, software source code, music, and art.' },
       { q: 'Do I have to register my copyright?', a: 'Copyright is inherent upon creation. However, statutory registration provides prima facie evidence of ownership in court and is required to claim statutory damages in litigation.' },
       { q: 'Can I copyright a business idea?', a: 'No. Copyright protects the "expression" of the idea (e.g., the written business plan or source code), not the idea or concept itself.' },
-      { q: 'How long does copyright protection last?', a: 'In India, copyright for literary, dramatic, musical, and artistic works generally lasts for the lifetime of the author plus 60 years.' }
-    ]
+      { q: 'How long does copyright protection last?', a: 'In India, copyright for literary, dramatic, musical, and artistic works generally lasts for the lifetime of the author plus 60 years.' },
+    ],
   },
   {
     category: 'General IP FAQs',
     questions: [
       { q: 'Why do startups need IP protection?', a: 'IP protection creates an asset out of an idea, prevents competitors from stealing your market share, and is a critical factor for investors during funding due diligence.' },
-      { q: 'What is an IP Audit?', a: 'An IP audit is a systematic review of a company\'s IP assets, related risks, and opportunities. It ensures all IP is legally protected and identifies gaps in ownership.' },
+      { q: 'What is an IP Audit?', a: "An IP audit is a systematic review of a company's IP assets, related risks, and opportunities. It ensures all IP is legally protected and identifies gaps in ownership." },
       { q: 'Can a founder own IP instead of the company?', a: 'Yes, but investors usually require the IP to be assigned to the company. Without formal assignment agreements, the company may face legal hurdles later.' },
       { q: 'How much does IP registration cost?', a: 'Costs vary significantly depending on the type of IP, the complexity of the filing, and government fees (which are lower for recognized MSMEs and startups).' },
-      { q: 'What is an NDA and is it enough?', a: 'A Non-Disclosure Agreement (NDA) protects trade secrets temporarily. However, it does not prevent reverse engineering. Formal IP registration is required for absolute protection.' }
-    ]
-  }
+      { q: 'What is an NDA and is it enough?', a: 'A Non-Disclosure Agreement (NDA) protects trade secrets temporarily. However, it does not prevent reverse engineering. Formal IP registration is required for absolute protection.' },
+    ],
+  },
 ];
-
-const FAQItem = ({ faq, isOpen, onToggle }) => (
-  <div className="faq-item border-b border-mist hover:border-slate transition-colors">
-    <button className="w-full flex items-center justify-between gap-8 py-8 text-left group" onClick={onToggle} aria-expanded={isOpen}>
-      <span className={`font-display text-[20px] transition-colors duration-300 ${isOpen ? 'text-slate' : 'text-ink group-hover:text-slate'}`}>{faq.q}</span>
-      <div className={`faq-icon ${isOpen ? 'bg-slate text-[#F4EBD3] border-mist rotate-45 rounded-full' : 'bg-transparent text-slate border-mist rounded-none group-hover:border-slate'}`}>
-        <ChevronDown size={18} strokeWidth={2} className={`transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
-      </div>
-    </button>
-    <AnimatePresence initial={false}>
-      {isOpen && (
-        <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }} className="overflow-hidden">
-          <p className="pb-8 text-[15px] leading-relaxed text-slate font-body max-w-[65ch] pl-2">{faq.a}</p>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  </div>
-);
 
 const FAQ = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [openId, setOpenId] = useState(null);
+  const shouldReduceMotion = useReducedMotion();
 
-  // Filter categories and questions based on search term
-  const filteredCategories = faqCategories.map(cat => ({
-    ...cat,
-    questions: cat.questions.filter(q => 
-      q.q.toLowerCase().includes(searchTerm.toLowerCase()) || 
-      q.a.toLowerCase().includes(searchTerm.toLowerCase())
-    )
-  })).filter(cat => cat.questions.length > 0);
+  const filteredCategories = faqCategories
+    .map((cat) => ({
+      ...cat,
+      questions: cat.questions.filter(
+        (q) =>
+          q.q.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          q.a.toLowerCase().includes(searchTerm.toLowerCase())
+      ),
+    }))
+    .filter((cat) => cat.questions.length > 0);
 
   return (
-    <motion.main
-      initial={{ opacity: 0 }}
+    <Motion.main
+      initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: shouldReduceMotion ? 0 : 0.25 }}
       className="bg-cream text-ink min-h-screen"
     >
       <SEOHead
         title="FAQ — MRINJOY Partners"
         description="Frequently Asked Questions about Trademark, Patent, Copyright, and General IP laws in India."
         path="/faq"
-        jsonLd={[generateFaqSchema(faqCategories.flatMap(c => c.questions))]}
+        jsonLd={[generateFaqSchema(faqCategories.flatMap((c) => c.questions))]}
       />
 
-      <Section className="min-h-[60vh] flex flex-col justify-center relative !pt-32 !pb-24 border-b border-mist overflow-hidden">
-        {/* Abstract Background Elements */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <svg className="absolute -top-10 -right-10 w-[500px] h-[500px] opacity-[0.03] text-ink" viewBox="0 0 100 100" fill="none">
-            <circle cx="50" cy="50" r="40" stroke="currentColor" strokeWidth="0.5" />
-            <line x1="50" y1="0" x2="50" y2="100" stroke="currentColor" strokeWidth="0.5" />
-          </svg>
-        </div>
+      <Section className="min-h-[55vh] flex flex-col justify-center relative !pt-36 !pb-20 border-b border-mist">
+        <div className="max-w-4xl mx-auto text-center">
+          <span className="label block mb-6">Knowledge Base</span>
+          <h1 className="font-display font-normal text-[clamp(48px,7vw,96px)] leading-[1.05] tracking-tight mb-10 text-ink">
+            Frequently Asked.
+          </h1>
 
-        <div className="max-w-4xl mx-auto text-center relative z-10">
-          <span className="label text-slate block mb-6 text-[11px] font-mono uppercase tracking-[0.15em]">KNOWLEDGE BASE</span>
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="font-bold tracking-tight leading-[1.1] mb-12 font-display text-[64px] md:text-[80px]"
-          >
-            Frequently <span className="text-slate italic font-normal">Asked.</span>
-          </motion.h1>
-          
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
-            className="relative max-w-2xl mx-auto"
-          >
-            <input 
-              type="text" 
+          <div className="relative max-w-2xl mx-auto">
+            <input
+              type="text"
               placeholder="Search for answers..."
+              aria-label="Search frequently asked questions"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-cream rounded-[2px] bg-transparent border-b border-mist p-6 pl-14 text-ink font-body text-[16px] rounded-none focus:outline-none focus:border-slate focus:bg-cream transition-all "
+              className="w-full bg-sand border border-mist p-5 pl-14 text-ink font-body text-[17px] rounded-[2px] focus:outline-none focus:border-slate transition-colors"
             />
             <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-slate" size={20} />
-          </motion.div>
+          </div>
         </div>
       </Section>
 
-      <Section className="!py-32 bg-cream">
-        <div className="max-w-4xl mx-auto space-y-24">
+      <Section className="!py-24 bg-cream">
+        <div className="max-w-4xl mx-auto space-y-16">
           {filteredCategories.length === 0 ? (
-            <div className="text-center text-slate font-body text-[16px]">No questions found matching your search.</div>
+            <div className="text-center text-slate font-body text-[17px]">No questions found matching your search.</div>
           ) : (
             filteredCategories.map((category, catIndex) => (
-              <motion.div 
-                key={catIndex}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: catIndex * 0.1 }}
-                className="bg-cream rounded-[2px] p-10 md:p-14 border border-mist"
-              >
-                <div className="flex items-center gap-4 mb-10">
-                  <span className="w-8 h-[1px] bg-slate"></span>
-                  <h3 className="font-display font-bold text-[32px] text-ink">
+              <div key={catIndex} className="bg-sand border-t border-mist rounded-[2px] p-8 md:p-12">
+                <div className="flex items-center gap-4 mb-8">
+                  <span className="w-8 h-px bg-mist" />
+                  <h2 className="font-display font-normal text-[28px] md:text-[32px] text-ink">
                     {category.category}
-                  </h3>
+                  </h2>
                 </div>
-                <div className="border-t border-mist">
+                <div>
                   {category.questions.map((faq, qIndex) => {
                     const uniqueId = `${catIndex}-${qIndex}`;
                     return (
-                      <FAQItem 
-                        key={qIndex} 
-                        faq={faq} 
-                        isOpen={openId === uniqueId} 
-                        onToggle={() => setOpenId(openId === uniqueId ? null : uniqueId)} 
+                      <FAQItem
+                        key={qIndex}
+                        faq={faq}
+                        index={qIndex}
+                        isOpen={openId === uniqueId}
+                        onToggle={() => setOpenId(openId === uniqueId ? null : uniqueId)}
                       />
                     );
                   })}
+                  <div className="border-t border-mist w-full" />
                 </div>
-              </motion.div>
+              </div>
             ))
           )}
         </div>
       </Section>
-
-    </motion.main>
+    </Motion.main>
   );
 };
 

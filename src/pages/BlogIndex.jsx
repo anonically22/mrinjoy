@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion as Motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Calendar, Clock, ChevronRight } from 'lucide-react';
 import Section from '../components/Section';
@@ -6,21 +6,20 @@ import SEOHead from '../seo/SEOHead';
 import { blogPosts } from '../data/blogPosts';
 import { SITE_URL, breadcrumbSchema } from '../seo/seoConfig';
 
-const stagger = { hidden: { opacity: 0 }, show: { opacity: 1, transition: { staggerChildren: 0.1 } } };
-const fadeUp = { hidden: { opacity: 0, y: 30 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } } };
-
 const BlogIndex = () => {
+  const shouldReduceMotion = useReducedMotion();
+
   const breadcrumbs = breadcrumbSchema([
     { name: 'Home', url: SITE_URL },
     { name: 'IP Insights Blog', url: `${SITE_URL}/blog` },
   ]);
 
   return (
-    <motion.main
-      initial={{ opacity: 0 }}
+    <Motion.main
+      initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: shouldReduceMotion ? 0 : 0.25 }}
       className="bg-cream min-h-screen text-ink"
     >
       <SEOHead
@@ -30,69 +29,52 @@ const BlogIndex = () => {
         jsonLd={[breadcrumbs]}
       />
 
-      <Section className="min-h-[50vh] flex flex-col justify-end relative !pt-40 !pb-24 overflow-hidden border-b border-mist">
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <svg className="absolute -top-[10%] right-[10%] w-[600px] h-[600px] opacity-[0.03] text-ink" viewBox="0 0 100 100" fill="none">
-             <polygon points="50,15 90,85 10,85" stroke="currentColor" strokeWidth="0.2" fill="none" />
-          </svg>
-        </div>
-        
-        <div className="max-w-4xl relative z-10">
-          <span className="label text-slate block mb-6 text-[11px] font-mono uppercase tracking-[0.15em]">IP INSIGHTS</span>
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="font-bold tracking-tight leading-[1.1] mb-8 font-display text-[56px] md:text-[80px]"
-          >
-            Legal Strategy. <span className="text-slate italic">Distilled.</span>
-          </motion.h1>
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1 }}
-            className="text-slate text-[18px] md:text-[22px] font-body leading-[1.8] max-w-[55ch]"
-          >
+      <Section className="min-h-[50vh] flex flex-col justify-end relative !pt-36 !pb-20 border-b border-mist">
+        <div className="max-w-4xl">
+          <span className="label block mb-6">IP Insights</span>
+          <h1 className="font-display font-normal text-[clamp(48px,7vw,96px)] leading-[1.05] tracking-tight mb-8 text-ink">
+            Legal Strategy. <span className="italic">Distilled.</span>
+          </h1>
+          <p className="text-slate text-[18px] md:text-[20px] font-body leading-[1.6] max-w-[55ch]">
             Insights and updates on Trademark Registration, Patent Prosecution, and IP Litigation across India.
-          </motion.p>
+          </p>
         </div>
       </Section>
 
-      <Section className="!py-24 bg-sand relative">
-        <motion.div 
-          className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 relative z-10"
-          variants={stagger}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-100px" }}
-        >
+      <Section className="!py-24 bg-sand">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {blogPosts.map((post) => (
-            <motion.div key={post.id} variants={fadeUp} className="group">
-              <Link to={`/blog/${post.slug}`} className="block h-full bg-cream rounded-[2px] p-8 md:p-10 border border-mist hover:border-slate/50 transition-all duration-500 hover:-translate-y-2  relative overflow-hidden">
-                                
-                <div className="flex items-center gap-4 text-slate font-mono text-[11px] uppercase tracking-widest mb-6 relative z-10">
-                  <span className="flex items-center gap-2"><Calendar size={12} /> {post.publishDate}</span>
-                  <span className="w-1 h-1 bg-mist/40 rounded-full"></span>
-                  <span className="flex items-center gap-2"><Clock size={12} /> {post.readingTime}</span>
-                </div>
-                
-                <h2 className="font-display text-[26px] md:text-[32px] text-ink leading-[1.2] mb-6 group-hover:text-slate transition-colors duration-300 relative z-10">
-                  {post.title}
-                </h2>
-                
-                <p className="text-slate text-[15px] font-body leading-[1.8] mb-8 relative z-10 line-clamp-3">
-                  {post.excerpt}
-                </p>
-                
-                <div className="flex items-center gap-2 text-[13px] font-body text-slate mt-auto group-hover:translate-x-2 transition-transform duration-500 relative z-10">
-                  Read Article <ChevronRight size={14} />
-                </div>
-              </Link>
-            </motion.div>
+            <Link
+              key={post.id}
+              to={`/blog/${post.slug}`}
+              className="group block h-full bg-cream border-t border-mist rounded-[2px] p-8 md:p-10 hover:border-slate transition-colors duration-200"
+            >
+              <div className="flex items-center gap-4 text-slate font-body text-[14px] mb-5">
+                <span className="flex items-center gap-2">
+                  <Calendar size={14} /> {post.publishDate}
+                </span>
+                <span>·</span>
+                <span className="flex items-center gap-2">
+                  <Clock size={14} /> {post.readingTime}
+                </span>
+              </div>
+
+              <h2 className="font-display font-normal text-[28px] md:text-[32px] text-ink leading-[1.2] mb-4 group-hover:text-slate transition-colors duration-200">
+                {post.title}
+              </h2>
+
+              <p className="text-slate text-[17px] font-body leading-[1.6] mb-6 line-clamp-3">
+                {post.excerpt}
+              </p>
+
+              <div className="flex items-center gap-2 text-[14px] font-medium font-body text-ink">
+                Read Article <ChevronRight size={14} />
+              </div>
+            </Link>
           ))}
-        </motion.div>
+        </div>
       </Section>
-    </motion.main>
+    </Motion.main>
   );
 };
 

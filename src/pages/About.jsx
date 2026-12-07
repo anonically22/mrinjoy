@@ -1,19 +1,16 @@
-import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { motion as Motion, useReducedMotion } from 'framer-motion';
 import Section from '../components/Section';
 import SEOHead from '../seo/SEOHead';
 
-const stagger = { hidden: { opacity: 0 }, show: { opacity: 1, transition: { staggerChildren: 0.1 } } };
-const fadeUp = { hidden: { opacity: 0, y: 30 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } } };
-
 const About = () => {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
-    <motion.main
-      initial={{ opacity: 0 }}
+    <Motion.main
+      initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: shouldReduceMotion ? 0 : 0.25 }}
       className="bg-cream text-ink min-h-screen"
     >
       <SEOHead
@@ -23,160 +20,116 @@ const About = () => {
       />
 
       {/* ── Section 1: Hero ── */}
-      <Section className="min-h-[85vh] flex flex-col justify-center relative !pt-32 !pb-24 overflow-hidden">
-        {/* Abstract Background Elements */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <svg className="absolute -top-20 -right-20 w-[800px] h-[800px] opacity-[0.02] text-ink" viewBox="0 0 100 100" fill="none">
-            <circle cx="50" cy="50" r="45" stroke="currentColor" strokeWidth="0.2" />
-            <circle cx="50" cy="50" r="35" stroke="currentColor" strokeWidth="0.2" />
-            <circle cx="50" cy="50" r="25" stroke="currentColor" strokeWidth="0.2" />
-            <line x1="0" y1="50" x2="100" y2="50" stroke="currentColor" strokeWidth="0.2" />
-            <line x1="50" y1="0" x2="50" y2="100" stroke="currentColor" strokeWidth="0.2" />
-          </svg>
-          <div className="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-mist/20 to-transparent"></div>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 relative z-10">
-          <motion.div className="lg:col-span-8" variants={stagger} initial="hidden" animate="show">
-            <span className="label text-slate block mb-6 text-[11px] font-mono uppercase tracking-[0.15em]">ABOUT MRINJOY PARTNERS</span>
-            <motion.h1 
-              variants={fadeUp}
-              className="font-bold tracking-tight leading-[1.1] mb-10 font-display text-[64px] md:text-[80px]"
-            >
-              Who We <span className="text-slate italic font-normal">Are.</span>
-            </motion.h1>
-            <motion.p 
-              variants={fadeUp}
-              className="text-slate text-[18px] md:text-[20px] font-body leading-[1.8] max-w-[55ch]"
-            >
-              Founded in 2022, MRINJOY Partners was established with a singular focus: to provide aggressive, business-first intellectual property protection for India's rapidly growing ecosystem of startups, creators, and enterprises.
-            </motion.p>
-          </motion.div>
+      <Section className="min-h-[65vh] flex flex-col justify-center relative !pt-36 !pb-20 border-b border-mist">
+        <div className="max-w-4xl">
+          <span className="label block mb-6">About MRINJOY Partners</span>
+          <h1 className="font-display font-normal text-[clamp(48px,7vw,96px)] leading-[1.05] tracking-tight mb-8 text-ink">
+            Who We Are.
+          </h1>
+          <p className="text-slate text-[18px] md:text-[20px] font-body leading-[1.6] max-w-[55ch]">
+            Founded in 2022, MRINJOY Partners was established with a singular focus: to provide aggressive, business-first intellectual property protection for India&apos;s rapidly growing ecosystem of startups, creators, and enterprises.
+          </p>
         </div>
       </Section>
 
-      {/* ── Section 2: Mission (Asymmetrical Layout) ── */}
-      <Section className="!py-32 bg-sand relative">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 items-center">
-          <motion.div 
-            className="lg:col-span-6 relative"
-            initial={{ opacity: 0, x: -30 }} 
-            whileInView={{ opacity: 1, x: 0 }} 
-            viewport={{ once: true }} 
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <span className="label text-slate block mb-8 text-[11px] font-mono uppercase tracking-[0.15em]">OUR MISSION</span>
-            <blockquote className="font-display italic text-[36px] md:text-[48px] leading-[1.1] text-ink relative z-10">
-              <span className="absolute -top-10 -left-8 text-slate text-[120px] font-serif leading-none hidden md:block">"</span>
-              To make world-class intellectual property protection accessible, strategic, and uncompromising.
+      {/* ── Section 2: Mission ── */}
+      <Section className="!py-24 md:!py-32 bg-sand border-b border-mist">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
+          <div className="lg:col-span-6">
+            <span className="label block mb-6">Our Mission</span>
+            <blockquote className="font-display italic font-normal text-[32px] md:text-[44px] leading-[1.15] text-ink">
+              &ldquo;To make world-class intellectual property protection accessible, strategic, and uncompromising.&rdquo;
             </blockquote>
-          </motion.div>
-          
-          <motion.div 
-            className="lg:col-span-6"
-            initial={{ opacity: 0, x: 30 }} 
-            whileInView={{ opacity: 1, x: 0 }} 
-            viewport={{ once: true }} 
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
-          >
-            <div className="bg-cream rounded-[2px] p-10 md:p-12 relative overflow-hidden group hover:border-slate/40 transition-colors duration-500">
-                            <div className="space-y-6 text-slate text-[16px] leading-[1.8] font-body relative z-10">
-                <p>
-                  The traditional legal landscape is often fragmented and opaque. Our mission is to bridge the gap between complex IP laws and practical business needs. We don't just file paperwork; we build impenetrable moats around your commercial assets.
-                </p>
-                <p>
-                  From prosecuting intricate software patents to enforcing global trademark rights, we act as a formidable shield for your innovation.
-                </p>
-              </div>
+          </div>
+
+          <div className="lg:col-span-6">
+            <div className="bg-cream border-t border-mist rounded-[2px] p-8 md:p-12 space-y-6 text-slate text-[17px] leading-[1.65] font-body">
+              <p>
+                The traditional legal landscape is often fragmented and opaque. Our mission is to bridge the gap between complex IP laws and practical business needs. We don&apos;t just file paperwork; we build impenetrable moats around your commercial assets.
+              </p>
+              <p>
+                From prosecuting intricate software patents to enforcing global trademark rights, we act as a formidable shield for your innovation.
+              </p>
             </div>
-          </motion.div>
+          </div>
         </div>
       </Section>
 
       {/* ── Section 3: Values ── */}
-      <Section className="!py-32 bg-cream relative overflow-hidden">
-        <div className="mb-16 text-center md:text-left">
-          <span className="label text-slate block mb-4 text-[11px] font-mono uppercase tracking-[0.15em]">CORE PRINCIPLES</span>
-          <h2 className="font-bold tracking-tight leading-none font-display text-[48px] md:text-[56px]">
+      <Section className="!py-24 md:!py-32 bg-cream">
+        <div className="mb-14">
+          <span className="label block mb-4">Core Principles</span>
+          <h2 className="font-display font-normal text-[clamp(32px,4vw,52px)] leading-[1.1] text-ink">
             Our Values
           </h2>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
-            { title: 'Integrity', desc: 'Total transparency in counsel, billing, and likelihood of success. We never advise filings that don\'t serve your commercial goals.' },
-            { title: 'Expertise', desc: 'Deep, specialized knowledge of IP law. We focus exclusively on intellectual property so we can be absolute masters of our domain.' },
-            { title: 'Innovation', desc: 'We utilize modern tech to streamline our processes, delivering faster turnarounds and more accurate prior art searches.' }
+            {
+              title: 'Integrity',
+              desc: "Total transparency in counsel, billing, and likelihood of success. We never advise filings that don't serve your commercial goals.",
+            },
+            {
+              title: 'Expertise',
+              desc: 'Deep, specialized knowledge of IP law. We focus exclusively on intellectual property so we can be absolute masters of our domain.',
+            },
+            {
+              title: 'Innovation',
+              desc: 'We utilize modern tech to streamline our processes, delivering faster turnarounds and more accurate prior art searches.',
+            },
           ].map((v, i) => (
-            <motion.div 
-              key={i} 
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: i * 0.15 }}
-              className="flex flex-col bg-sand border border-mist p-12 rounded-none relative overflow-hidden group hover:-translate-y-2 hover:border-slate  transition-all duration-500"
-            >
-              <div className="absolute top-0 right-0 w-12 h-12 border-t-2 border-r-2 border-transparent group-hover:border-slate transition-colors duration-500"></div>
-              <span className="font-mono font-bold text-[48px] text-slate mb-8 block leading-none group-hover:text-slate transition-colors duration-500">0{i + 1}</span>
-              <h3 className="font-display font-bold text-[26px] text-ink mb-4">{v.title}</h3>
-              <p className="text-slate text-[15px] font-body leading-[1.8] group-hover:text-ink/80 transition-colors duration-500">{v.desc}</p>
-            </motion.div>
+            <div key={i} className="editorial-card flex flex-col">
+              <span className="font-body text-[14px] font-medium text-slate mb-6 block">0{i + 1}</span>
+              <h3 className="font-display font-normal text-[26px] text-ink mb-4">{v.title}</h3>
+              <p className="text-slate text-[17px] font-body leading-[1.6]">{v.desc}</p>
+            </div>
           ))}
         </div>
       </Section>
 
       {/* ── Section 4: Developer & IP Background ── */}
-      <Section className="!py-32 bg-sand relative overflow-hidden border-t border-mist">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 items-center">
-          <motion.div 
-            className="lg:col-span-5"
-            initial={{ opacity: 0, x: -30 }} 
-            whileInView={{ opacity: 1, x: 0 }} 
-            viewport={{ once: true }} 
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <span className="label text-slate block mb-8 text-[11px] font-mono uppercase tracking-[0.15em]">DEVELOPMENT & IP</span>
-            <h2 className="font-bold tracking-tight leading-none font-display text-[42px] md:text-[48px] mb-8 text-ink">
-              Engineering meets <span className="text-slate italic">Legal Acumen.</span>
+      <Section className="!py-24 md:!py-32 bg-sand border-t border-mist">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
+          <div className="lg:col-span-5">
+            <span className="label block mb-6">Development &amp; IP</span>
+            <h2 className="font-display font-normal text-[clamp(32px,4vw,48px)] leading-[1.1] mb-6 text-ink">
+              Engineering meets <span className="italic">Legal Acumen.</span>
             </h2>
-            <p className="text-slate text-[16px] font-body leading-[1.8] mb-8">
+            <p className="text-slate text-[17px] font-body leading-[1.6] mb-8">
               At MRINJOY Partners, our digital presence is crafted by an engineer with firsthand experience inside the Indian Intellectual Property Office. This unique blend ensures our systems are as legally sound as they are technologically advanced.
             </p>
-            <ul className="space-y-4 mb-10">
-              {['Former IP Intern at O/o CGPDTM, Kolkata', 'Exposure to IPR Law & Trademark Analysis', 'Published Researcher on IPR Fundamentals', 'Full-Stack Dev & Machine Learning Engineer'].map((item, idx) => (
-                <li key={idx} className="flex items-center gap-4 text-[15px] font-body text-ink/90">
-                  <span className="w-1.5 h-1.5 bg-slate rounded-full"></span>
-                  {item}
+            <ul className="space-y-3">
+              {[
+                'Former IP Intern at O/o CGPDTM, Kolkata',
+                'Exposure to IPR Law & Trademark Analysis',
+                'Published Researcher on IPR Fundamentals',
+                'Full-Stack Dev & Machine Learning Engineer',
+              ].map((item, idx) => (
+                <li key={idx} className="flex items-center gap-3 text-[16px] font-body text-ink">
+                  <span className="w-1.5 h-1.5 bg-slate rounded-[2px] shrink-0" />
+                  <span>{item}</span>
                 </li>
               ))}
             </ul>
-          </motion.div>
-          <motion.div 
-            className="lg:col-span-7"
-            initial={{ opacity: 0, x: 30 }} 
-            whileInView={{ opacity: 1, x: 0 }} 
-            viewport={{ once: true }} 
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
-          >
-            <div className="bg-cream rounded-[2px] p-12 relative overflow-hidden group hover:border-slate/50 transition-colors duration-500">
-                            <div className="flex flex-col gap-2 relative z-10">
-                <span className="font-display text-[32px] text-ink">Anirbaan Sarkar</span>
-                <span className="font-mono text-slate text-[12px] uppercase tracking-widest mb-6">Developer & IP Researcher</span>
-                <p className="text-slate text-[15px] leading-[1.8] font-body max-w-[50ch] mb-8 border-l-2 border-mist pl-6">
-                  "Building secure, product-first platforms with a deep understanding of the intellectual property frameworks that protect them."
-                </p>
-                <div className="flex items-center gap-6 mt-4">
-                  <a href="/developer" className="btn-primary !px-6 !py-3">
-                    View Portfolio
-                  </a>
-                </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <div className="bg-cream border-t border-mist rounded-[2px] p-8 md:p-12 flex flex-col gap-3">
+              <span className="font-display font-normal text-[32px] text-ink">Anirbaan Sarkar</span>
+              <span className="label block mb-4">Developer &amp; IP Researcher</span>
+              <p className="text-slate text-[17px] leading-[1.6] font-body max-w-[50ch] mb-6 border-l-2 border-mist pl-6">
+                &ldquo;Building secure, product-first platforms with a deep understanding of the intellectual property frameworks that protect them.&rdquo;
+              </p>
+              <div>
+                <a href="/developer" className="btn-primary">
+                  View Portfolio
+                </a>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </Section>
-
-
-    </motion.main>
+    </Motion.main>
   );
 };
 

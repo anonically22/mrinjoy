@@ -1,88 +1,75 @@
 import { useState, useRef } from 'react';
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
-import { ChevronDown } from 'lucide-react';
+import { motion as Motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import Section from '../components/Section';
 import SEOHead from '../seo/SEOHead';
-
-const stagger = { hidden: { opacity: 0 }, show: { opacity: 1, transition: { staggerChildren: 0.1 } } };
-const fadeUp = { hidden: { opacity: 0, y: 30 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } } };
+import FAQItem from '../components/FAQItem';
 
 const steps = [
   {
     title: 'Initial Consultation',
     desc: 'We begin with a deep dive into your business model, identifying existing intellectual assets and unprotected vulnerabilities.',
-    timeline: '1–2 Days'
+    timeline: '1–2 Days',
   },
   {
     title: 'IP Audit & Strategy',
     desc: 'Our team conducts comprehensive prior art, trademark, and novelty searches to assess viability and formulate a robust filing strategy.',
-    timeline: '1–2 Weeks'
+    timeline: '1–2 Weeks',
   },
   {
     title: 'Documentation & Filing',
     desc: 'We draft precise technical specifications, coordinate required NOCs, and submit error-free applications to the respective registries.',
-    timeline: '1–3 Weeks'
+    timeline: '1–3 Weeks',
   },
   {
     title: 'Examination & Response',
     desc: 'We monitor registry feedback, rapidly respond to examination reports, and represent you in hearings to overcome objections.',
-    timeline: '6–18 Months'
+    timeline: '6–18 Months',
   },
   {
     title: 'Registration & Protection',
     desc: 'Upon securing the grant or registration certificate, we help you leverage your new monopoly rights for business growth.',
-    timeline: 'Varies by IP Type'
+    timeline: 'Varies by IP Type',
   },
   {
     title: 'Ongoing Monitoring',
     desc: 'We actively scan the market for potential infringers and manage your renewal schedules to ensure perpetual protection.',
-    timeline: 'Continuous'
-  }
+    timeline: 'Continuous',
+  },
 ];
 
 const faqs = [
-  { q: 'Will I be kept updated during the long waiting periods?', a: 'Yes. We maintain a proactive communication policy. You will receive automated status updates whenever there is a shift in your application status at the registry.' },
-  { q: 'What happens if my application faces an objection?', a: 'Objections are common. Our attorneys are highly experienced in drafting strong legal replies and attending hearings to defend your claims and overcome registry rejections.' },
-  { q: 'Do you offer expedited filing?', a: 'Yes. For certain categories like patents (specifically for startups or female applicants), the Indian Patent Office allows expedited examination which we can facilitate.' }
+  {
+    q: 'Will I be kept updated during the long waiting periods?',
+    a: 'Yes. We maintain a proactive communication policy. You will receive automated status updates whenever there is a shift in your application status at the registry.',
+  },
+  {
+    q: 'What happens if my application faces an objection?',
+    a: 'Objections are common. Our attorneys are highly experienced in drafting strong legal replies and attending hearings to defend your claims and overcome registry rejections.',
+  },
+  {
+    q: 'Do you offer expedited filing?',
+    a: 'Yes. For certain categories like patents (specifically for startups or female applicants), the Indian Patent Office allows expedited examination which we can facilitate.',
+  },
 ];
-
-/* ─── FAQ Item ─── */
-const FAQItem = ({ faq, index, isOpen, onToggle }) => (
-  <div className="faq-item border-b border-mist hover:border-slate transition-colors">
-    <button className="w-full flex items-center justify-between gap-8 py-8 text-left group" onClick={() => onToggle(index)} aria-expanded={isOpen}>
-      <span className={`font-display text-[20px] transition-colors duration-300 ${isOpen ? 'text-slate' : 'text-ink group-hover:text-slate'}`}>{faq.q}</span>
-      <div className={`faq-icon ${isOpen ? 'bg-slate text-[#F4EBD3] border-mist rotate-45 rounded-full' : 'bg-transparent text-slate border-mist rounded-none group-hover:border-slate'}`}>
-        <ChevronDown size={18} strokeWidth={2} className={`transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
-      </div>
-    </button>
-    <AnimatePresence initial={false}>
-      {isOpen && (
-        <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }} className="overflow-hidden">
-          <p className="pb-8 text-[15px] leading-relaxed text-slate font-body max-w-[65ch] pl-2">{faq.a}</p>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  </div>
-);
 
 const Process = () => {
   const [openFaq, setOpenFaq] = useState(null);
-  const toggleFaq = (i) => setOpenFaq(p => p === i ? null : i);
+  const toggleFaq = (i) => setOpenFaq((p) => (p === i ? null : i));
+  const shouldReduceMotion = useReducedMotion();
 
-  // Vertical timeline scroll setup
   const processRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: processRef,
-    offset: ["start 70%", "end 30%"]
+    offset: ['start 70%', 'end 30%'],
   });
-  const lineHeight = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
+  const lineHeight = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
 
   return (
-    <motion.main
-      initial={{ opacity: 0 }}
+    <Motion.main
+      initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: shouldReduceMotion ? 0 : 0.25 }}
       className="bg-cream text-ink min-h-screen"
     >
       <SEOHead
@@ -91,100 +78,78 @@ const Process = () => {
         path="/process"
       />
 
-      <Section className="min-h-[70vh] flex flex-col justify-center relative !pt-32 !pb-24 overflow-hidden border-b border-mist">
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <svg className="absolute -bottom-20 -left-20 w-[600px] h-[600px] opacity-[0.03] text-ink" viewBox="0 0 100 100" fill="none">
-            <rect x="25" y="25" width="50" height="50" stroke="currentColor" strokeWidth="0.2" />
-            <line x1="0" y1="0" x2="100" y2="100" stroke="currentColor" strokeWidth="0.2" />
-            <line x1="100" y1="0" x2="0" y2="100" stroke="currentColor" strokeWidth="0.2" />
-          </svg>
-        </div>
-
-        <div className="max-w-4xl relative z-10">
-          <span className="label text-slate block mb-6 text-[11px] font-mono uppercase tracking-[0.15em]">METHODOLOGY</span>
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="font-bold tracking-tight leading-[1.1] mb-8 font-display text-[64px] md:text-[80px]"
-          >
-            How We <span className="text-slate italic font-normal">Work.</span>
-          </motion.h1>
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
-            className="text-slate text-[18px] md:text-[20px] font-body leading-[1.8] max-w-[55ch]"
-          >
+      <Section className="min-h-[60vh] flex flex-col justify-center relative !pt-36 !pb-20 border-b border-mist">
+        <div className="max-w-4xl">
+          <span className="label block mb-6">Methodology</span>
+          <h1 className="font-display font-normal text-[clamp(48px,7vw,96px)] leading-[1.05] tracking-tight mb-8 text-ink">
+            How We Work.
+          </h1>
+          <p className="text-slate text-[18px] md:text-[20px] font-body leading-[1.6] max-w-[55ch]">
             A transparent, rigorous, and highly systematic approach to intellectual property protection.
-          </motion.p>
+          </p>
         </div>
       </Section>
 
       {/* ── Timeline ── */}
-      <Section className="!py-32 bg-sand relative">
+      <Section className="!py-24 md:!py-32 bg-sand relative">
         <div ref={processRef} className="max-w-5xl mx-auto relative">
-          
-          {/* Central Vertical Line (Desktop & Mobile) */}
-          <div className="absolute top-[40px] bottom-[40px] left-[40px] lg:left-1/2 lg:-translate-x-1/2 w-[1px] bg-border-ui">
-            <motion.div className="w-full bg-slate origin-top" style={{ scaleY: lineHeight }} />
+          <div className="absolute top-[40px] bottom-[40px] left-[24px] lg:left-1/2 lg:-translate-x-1/2 w-[1px] bg-mist">
+            <Motion.div className="w-full bg-slate origin-top" style={{ scaleY: shouldReduceMotion ? 1 : lineHeight }} />
           </div>
 
-          <div className="space-y-16 lg:space-y-32 relative z-10">
+          <div className="space-y-12 lg:space-y-24 relative z-10">
             {steps.map((step, i) => (
-              <motion.div 
-                key={i} 
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                className={`flex flex-col lg:flex-row items-start lg:items-center gap-8 lg:gap-0 ${i % 2 !== 0 ? 'lg:flex-row-reverse' : ''}`}
+              <div
+                key={i}
+                className={`flex flex-col lg:flex-row items-start lg:items-center gap-6 lg:gap-0 ${
+                  i % 2 !== 0 ? 'lg:flex-row-reverse' : ''
+                }`}
               >
-                {/* Step Content */}
-                <div className={`lg:w-1/2 pl-24 lg:pl-0 ${i % 2 !== 0 ? 'lg:pl-16' : 'lg:pr-16 lg:text-right'}`}>
-                  <div className={`bg-cream rounded-[2px] p-8 md:p-10 border border-mist group hover:border-slate/50 transition-colors duration-500 relative overflow-hidden`}>
-                    <div className="absolute inset-0 opacity-0 group-hover:opacity-10 bg-[radial-gradient(circle_at_center,_var(--accent),_transparent_70%)] transition-opacity duration-500 pointer-events-none"></div>
-                    <span className="font-mono font-bold text-[64px] text-slate leading-none block mb-6 group-hover:text-slate transition-colors duration-500">0{i + 1}</span>
-                    <h3 className="font-display font-bold text-[26px] text-ink mb-4">{step.title}</h3>
-                    <p className="text-slate text-[15px] font-body leading-relaxed mb-6">{step.desc}</p>
-                    <div className="inline-flex border border-mist px-4 py-2 bg-cream">
-                      <span className="font-mono text-[11px] uppercase tracking-[0.15em] text-slate">Timeline: {step.timeline}</span>
+                <div className={`lg:w-1/2 pl-16 lg:pl-0 ${i % 2 !== 0 ? 'lg:pl-16' : 'lg:pr-16 lg:text-right'}`}>
+                  <div className="bg-cream border-t border-mist rounded-[2px] p-8">
+                    <span className="font-display font-normal text-[36px] text-slate leading-none block mb-4">
+                      0{i + 1}
+                    </span>
+                    <h3 className="font-display font-normal text-[24px] text-ink mb-3">{step.title}</h3>
+                    <p className="text-slate text-[17px] font-body leading-[1.6] mb-5">{step.desc}</p>
+                    <div className="inline-flex border border-mist px-3 py-1.5 bg-sand rounded-[2px]">
+                      <span className="font-body text-[14px] font-medium text-ink">
+                        Timeline: {step.timeline}
+                      </span>
                     </div>
                   </div>
                 </div>
 
-                {/* Center Node */}
-                <div className="absolute left-[40px] lg:left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-sand border-2 border-mist flex items-center justify-center  z-20">
-                  <div className="w-3 h-3 bg-slate rounded-full"></div>
+                <div className="absolute left-[24px] lg:left-1/2 -translate-x-1/2 w-10 h-10 rounded-[2px] bg-cream border border-mist flex items-center justify-center z-20">
+                  <div className="w-2.5 h-2.5 bg-slate rounded-[2px]" />
                 </div>
-
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
       </Section>
 
       {/* ── FAQ Block ── */}
-      <Section className="!py-32 bg-cream">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-20">
+      <Section className="!py-24 md:!py-32 bg-cream border-t border-mist">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <span className="label text-slate block mb-6 text-[11px] font-mono uppercase tracking-[0.15em]">WHAT TO EXPECT</span>
-            <h2 className="font-bold tracking-tight leading-[1.1] mb-6 font-display text-[48px]">
+            <span className="label block mb-6">What to Expect</span>
+            <h2 className="font-display font-normal text-[clamp(32px,4vw,52px)] leading-[1.1] mb-6 text-ink">
               Process FAQs
             </h2>
-            <p className="text-slate text-[16px] font-body leading-relaxed max-w-[40ch]">
+            <p className="text-slate text-[17px] font-body leading-[1.6] max-w-[40ch]">
               Common questions about our timelines, examination reports, and registry communications.
             </p>
           </div>
-          <div className="lg:col-span-7 border-t border-mist">
+          <div className="lg:col-span-7">
             {faqs.map((faq, i) => (
-              <FAQItem key={i} faq={faq} index={i} isOpen={openFaq === i} onToggle={toggleFaq} />
+              <FAQItem key={i} faq={faq} index={i} isOpen={openFaq === i} onToggle={() => toggleFaq(i)} />
             ))}
+            <div className="border-t border-mist w-full" />
           </div>
         </div>
       </Section>
-
-    </motion.main>
+    </Motion.main>
   );
 };
 

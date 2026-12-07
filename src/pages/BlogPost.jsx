@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useParams, Navigate, Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion as Motion, useReducedMotion } from 'framer-motion';
 import { Calendar, Clock, User, ArrowLeft } from 'lucide-react';
 import Section from '../components/Section';
 import SEOHead from '../seo/SEOHead';
@@ -9,8 +9,9 @@ import { SITE_URL, breadcrumbSchema, organizationSchema } from '../seo/seoConfig
 
 const BlogPost = () => {
   const { slug } = useParams();
-  
-  const post = useMemo(() => blogPosts.find(p => p.slug === slug), [slug]);
+  const shouldReduceMotion = useReducedMotion();
+
+  const post = useMemo(() => blogPosts.find((p) => p.slug === slug), [slug]);
 
   if (!post) {
     return <Navigate to="/blog" replace />;
@@ -31,71 +32,72 @@ const BlogPost = () => {
     description: post.excerpt,
     author: {
       '@type': 'Organization',
-      name: post.author
+      name: post.author,
     },
     publisher: organizationSchema,
     datePublished: post.publishDate,
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id:': articleUrl
-    }
+      '@id': articleUrl,
+    },
   };
 
   return (
-    <motion.main
-      initial={{ opacity: 0 }}
+    <Motion.main
+      initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: shouldReduceMotion ? 0 : 0.25 }}
       className="bg-cream min-h-screen text-ink"
     >
-      <SEOHead
-        title={`${post.title} | MRINJOY Partners`}
-        description={post.excerpt}
-        path={`/blog/${post.slug}`}
-        jsonLd={[breadcrumbs, articleSchema]}
-      />
+      <SEOHead title={`${post.title} | MRINJOY Partners`} description={post.excerpt} path={`/blog/${post.slug}`} jsonLd={[breadcrumbs, articleSchema]} />
 
-      <Section className="!pt-40 !pb-12 border-b border-mist">
+      <Section className="!pt-36 !pb-12 border-b border-mist">
         <div className="max-w-3xl mx-auto">
-          <Link to="/blog" className="inline-flex items-center gap-2 label text-xs uppercase tracking-[0.2em] text-slate hover:text-ink transition-colors font-mono mb-12">
+          <Link to="/blog" className="inline-flex items-center gap-2 label hover:text-ink transition-colors mb-10">
             <ArrowLeft size={14} /> Back to Insights
           </Link>
 
-          <div className="flex items-center gap-4 text-slate font-mono text-[11px] uppercase tracking-widest mb-8">
-            <span className="flex items-center gap-2"><Calendar size={12} /> {post.publishDate}</span>
-            <span className="w-1 h-1 bg-mist/40 rounded-full"></span>
-            <span className="flex items-center gap-2"><Clock size={12} /> {post.readingTime}</span>
-            <span className="w-1 h-1 bg-mist/40 rounded-full"></span>
-            <span className="flex items-center gap-2"><User size={12} /> {post.author}</span>
+          <div className="flex flex-wrap items-center gap-4 text-slate font-body text-[14px] mb-6">
+            <span className="flex items-center gap-2">
+              <Calendar size={14} /> {post.publishDate}
+            </span>
+            <span>·</span>
+            <span className="flex items-center gap-2">
+              <Clock size={14} /> {post.readingTime}
+            </span>
+            <span>·</span>
+            <span className="flex items-center gap-2">
+              <User size={14} /> {post.author}
+            </span>
           </div>
 
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="font-bold tracking-tight leading-[1.1] mb-12 font-display text-[42px] md:text-[56px]"
-          >
+          <h1 className="font-display font-normal text-[clamp(36px,5vw,56px)] leading-[1.1] tracking-tight mb-8 text-ink">
             {post.title}
-          </motion.h1>
+          </h1>
         </div>
       </Section>
 
       <Section className="!py-16 bg-sand">
         <div className="max-w-3xl mx-auto">
-          {/* Article Content Rendered */}
-          <div 
-            className="prose prose-invert  max-w-none font-body text-slate leading-[1.8] text-[17px]
-              prose-headings:font-display prose-headings:text-ink prose-headings:font-normal prose-h2:text-[32px] prose-h2:mt-16 prose-h2:mb-8
-              prose-p:mb-8 prose-li:mb-2 prose-ul:mb-8 prose-ol:mb-8
-              prose-strong:text-ink prose-strong:font-semibold
-              prose-blockquote:border-l-2 prose-blockquote:border-mist prose-blockquote:pl-6 prose-blockquote:italic prose-blockquote:text-ink/80"
-            dangerouslySetInnerHTML={{ __html: post.content.replace(/\n/g, '<br />').replace(/## (.*?)<br \/>/g, '<h2>$1</h2>').replace(/> "(.*?)"/g, '<blockquote>"$1"</blockquote>') }}
+          <div
+            className="prose max-w-none font-body text-slate leading-[1.7] text-[17px]
+              prose-headings:font-display prose-headings:text-ink prose-headings:font-normal prose-h2:text-[32px] prose-h2:mt-12 prose-h2:mb-6
+              prose-p:mb-6 prose-li:mb-2 prose-ul:mb-6 prose-ol:mb-6
+              prose-strong:text-ink prose-strong:font-medium
+              prose-blockquote:border-l-2 prose-blockquote:border-mist prose-blockquote:pl-6 prose-blockquote:italic prose-blockquote:text-ink"
+            dangerouslySetInnerHTML={{
+              __html: post.content
+                .replace(/\n/g, '<br />')
+                .replace(/## (.*?)<br \/>/g, '<h2>$1</h2>')
+                .replace(/> "(.*?)"/g, '<blockquote>"$1"</blockquote>'),
+            }}
           />
 
-          <div className="mt-24 pt-12 border-t border-mist flex items-center justify-between">
-            <div className="flex gap-2">
-              {post.tags.map(tag => (
-                <span key={tag} className="px-3 py-1 bg-mist/10 text-slate font-mono text-[11px] uppercase tracking-wider">
+          <div className="mt-16 pt-10 border-t border-mist flex items-center justify-between">
+            <div className="flex flex-wrap gap-2">
+              {post.tags.map((tag) => (
+                <span key={tag} className="px-3 py-1 bg-cream border border-mist rounded-[2px] text-slate font-body text-[14px]">
                   {tag}
                 </span>
               ))}
@@ -103,7 +105,7 @@ const BlogPost = () => {
           </div>
         </div>
       </Section>
-    </motion.main>
+    </Motion.main>
   );
 };
 

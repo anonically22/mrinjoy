@@ -1,51 +1,50 @@
-import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { motion as Motion, useReducedMotion } from 'framer-motion';
 import Section from '../components/Section';
 import SEOHead from '../seo/SEOHead';
 import EditorialIndexRow from '../components/EditorialIndexRow';
 
 const services = [
-  { 
-    title: 'Trademark Registration', 
-    slug: 'trademark', 
-    desc: 'Register and protect your brand name, logo, and commercial identity. Prevent unauthorized infringement across all classes in India.' 
+  {
+    title: 'Trademark Registration',
+    slug: 'trademark',
+    desc: 'Register and protect your brand name, logo, and commercial identity. Prevent unauthorized infringement across all classes in India.',
   },
-  { 
-    title: 'Patent Filing', 
-    slug: 'patent', 
-    desc: 'Secure exclusive legal rights for your inventions and technical innovations. Full support from prior art search to grant prosecution.' 
+  {
+    title: 'Patent Filing',
+    slug: 'patent',
+    desc: 'Secure exclusive legal rights for your inventions and technical innovations. Full support from prior art search to grant prosecution.',
   },
-  { 
-    title: 'Copyright Registration', 
-    slug: 'copyright', 
-    desc: 'Safeguard original creative works including software source code, digital assets, literary texts, music, and designs.' 
+  {
+    title: 'Copyright Registration',
+    slug: 'copyright',
+    desc: 'Safeguard original creative works including software source code, digital assets, literary texts, music, and designs.',
   },
-  { 
-    title: 'Design Protection', 
-    slug: 'design', 
-    desc: 'Defend the unique visual appearance, shape, and aesthetic elements of your products with industrial design rights.' 
+  {
+    title: 'Design Protection',
+    slug: 'design',
+    desc: 'Defend the unique visual appearance, shape, and aesthetic elements of your products with industrial design rights.',
   },
-  { 
-    title: 'Brand Protection', 
-    slug: 'brand', 
-    desc: 'Active digital and physical market monitoring, anti-counterfeiting strategies, and decisive cease and desist enforcement.' 
+  {
+    title: 'Brand Protection',
+    slug: 'brand',
+    desc: 'Active digital and physical market monitoring, anti-counterfeiting strategies, and decisive cease and desist enforcement.',
   },
-  { 
-    title: 'IP Consultation', 
-    slug: 'ip-consultation', 
-    desc: 'Get business-first IP audits, portfolio structuring, growth strategy planning, and licensing advisory.' 
+  {
+    title: 'IP Consultation',
+    slug: 'ip-consultation',
+    desc: 'Get business-first IP audits, portfolio structuring, growth strategy planning, and licensing advisory.',
   },
 ];
 
-const stagger = { hidden: { opacity: 0 }, show: { opacity: 1, transition: { staggerChildren: 0.1 } } };
-
 const PracticeAreas = () => {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
-    <motion.main
-      initial={{ opacity: 0 }}
+    <Motion.main
+      initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: shouldReduceMotion ? 0 : 0.25 }}
       className="bg-cream text-ink min-h-screen"
     >
       <SEOHead
@@ -54,54 +53,35 @@ const PracticeAreas = () => {
         path="/practice-areas"
       />
 
-      {/* Hero */}
-      <Section className="min-h-[60vh] flex flex-col justify-center relative !pt-32 !pb-24 border-b border-mist overflow-hidden">
-        {/* Abstract Background Elements */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <svg className="absolute -top-10 -right-10 w-[500px] h-[500px] opacity-[0.03] text-ink" viewBox="0 0 100 100" fill="none">
-            <rect x="10" y="10" width="80" height="80" stroke="currentColor" strokeWidth="0.5" />
-            <line x1="0" y1="50" x2="100" y2="50" stroke="currentColor" strokeWidth="0.5" />
-          </svg>
-          <div className="absolute top-0 left-[30%] w-[1px] h-full bg-gradient-to-b from-transparent via-mist/10 to-transparent"></div>
-        </div>
-
-        <motion.div variants={stagger} initial="hidden" animate="show" className="max-w-4xl relative z-10 text-center mx-auto">
-          <span className="font-label text-slate tracking-[0.15em] text-[11px] uppercase block mb-6">OUR PRACTICE</span>
-          <h1 className="font-bold tracking-tight leading-[1.1] mb-8 font-display text-[64px] md:text-[80px]">
-            Areas of <span className="text-slate italic font-normal">Expertise.</span>
+      <Section className="min-h-[55vh] flex flex-col justify-center relative !pt-36 !pb-20 border-b border-mist">
+        <div className="max-w-4xl mx-auto text-center">
+          <span className="label block mb-6">Our Practice</span>
+          <h1 className="font-display font-normal text-[clamp(48px,7vw,96px)] leading-[1.05] tracking-tight mb-8 text-ink">
+            Areas of Expertise.
           </h1>
-          <p className="max-w-[65ch] text-slate text-[18px] md:text-[20px] font-body leading-[1.8] mx-auto">
+          <p className="max-w-[60ch] text-slate text-[18px] md:text-[20px] font-body leading-[1.6] mx-auto">
             MRINJOY Partners offers expert counsel across all core sectors of IP law. We protect creative and industrial assets for startups, established corporations, and independent creators across India.
           </p>
-        </motion.div>
-      </Section>
-
-      {/* Services List */}
-      <Section className="bg-cream relative !py-32">
-        <div className="max-w-5xl mx-auto">
-          <motion.div 
-            className="flex flex-col"
-            variants={stagger}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-          >
-            {services.map((svc, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.1 }}>
-                <EditorialIndexRow
-                  number={(i + 1).toString().padStart(2, '0')}
-                  title={svc.title}
-                  description={svc.desc}
-                  to={`/${svc.slug}`}
-                />
-              </motion.div>
-            ))}
-            {/* Bottom border for the last item since EditorialIndexRow only adds top border */}
-            <div className="border-t border-mist w-full" />
-          </motion.div>
         </div>
       </Section>
-    </motion.main>
+
+      <Section className="bg-cream !py-24">
+        <div className="max-w-5xl mx-auto">
+          <div className="flex flex-col">
+            {services.map((svc, i) => (
+              <EditorialIndexRow
+                key={svc.slug}
+                number={(i + 1).toString().padStart(2, '0')}
+                title={svc.title}
+                description={svc.desc}
+                to={`/${svc.slug}`}
+              />
+            ))}
+            <div className="border-t border-mist w-full" />
+          </div>
+        </div>
+      </Section>
+    </Motion.main>
   );
 };
 
