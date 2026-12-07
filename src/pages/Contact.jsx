@@ -158,7 +158,7 @@ const Contact = () => {
   };
 
   const inputBaseClass =
-    'w-full bg-sand border-b border-mist px-4 py-4 text-ink focus:outline-none focus:border-slate focus:bg-cream transition-all duration-300 rounded-none font-body shadow-sm';
+    'w-full bg-sand border-b border-mist px-4 py-4 text-ink focus:outline-none focus:border-slate focus:bg-cream transition-all duration-300 rounded-none font-body ';
   const errorClass = 'text-red-400 text-[12px] font-mono mt-2 block';
 
   return (
@@ -238,9 +238,8 @@ const Contact = () => {
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
             className="relative"
           >
-            <div className="liquid-glass p-10 md:p-14 border border-mist relative overflow-hidden group">
-              <div className="absolute top-0 right-0 w-40 h-40 bg-mist/10 rounded-full blur-3xl group-focus-within:bg-mist/20 transition-colors duration-500 pointer-events-none"></div>
-
+            <div className="bg-sand rounded-[2px] p-10 md:p-14 border border-mist relative overflow-hidden group">
+              
               {/* Success State */}
               {formState === 'success' && (
                 <motion.div

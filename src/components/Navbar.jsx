@@ -58,8 +58,8 @@ const Navbar = () => {
           className={`pointer-events-auto flex items-center justify-between transition-all duration-500 ${
             scrolled 
               ? atBottom 
-                ? 'glass-dark py-2.5 px-6 w-[95%] max-w-[1000px] rounded-full'
-                : 'glass-dock py-2.5 px-6 w-[95%] max-w-[1000px]' 
+                ? 'bg-slate border-b border-mist py-2.5 px-6 w-[95%] max-w-[1000px] rounded-full'
+                : 'bg-cream border-b border-mist py-2.5 px-6 w-[95%] max-w-[1000px]' 
               : 'bg-transparent border-transparent py-5 px-6 w-full max-w-[1400px] rounded-full'
           }`}
         >
@@ -119,7 +119,7 @@ const Navbar = () => {
                           animate={{ opacity: 1, y: 0, scale: 1 }}
                           exit={{ opacity: 0, y: 10, scale: 0.95 }}
                           transition={{ duration: 0.2, ease: 'easeOut' }}
-                          className="absolute left-1/2 -translate-x-1/2 top-full mt-4 w-64 bg-[#555879]/95 backdrop-blur-md border border-mist p-3 rounded-2xl shadow-xl"
+                          className="absolute left-1/2 -translate-x-1/2 top-full mt-4 w-64 bg-[#555879]/95  border border-mist p-3 rounded-2xl "
                         >
                           <div className="flex flex-col gap-1">
                             {link.dropdown.map((subLink) => {
@@ -179,7 +179,7 @@ const Navbar = () => {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-            className="fixed top-0 right-0 w-full md:w-[400px] h-full z-[100] bg-cream border-l border-mist shadow-2xl flex flex-col"
+            className="fixed top-0 right-0 w-full md:w-[400px] h-full z-[100] bg-cream border-l border-mist  flex flex-col"
           >
             {/* Header */}
             <div className="px-6 h-20 flex items-center justify-between border-b border-mist">

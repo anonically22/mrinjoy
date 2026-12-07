@@ -47,10 +47,9 @@ const LegalPrivacy = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
-          className="glass p-10 md:p-14 border border-mist relative overflow-hidden"
+          className="bg-cream rounded-[2px] p-10 md:p-14 border border-mist relative overflow-hidden"
         >
-          <div className="absolute top-0 right-0 w-40 h-40 bg-mist/5 rounded-full blur-3xl pointer-events-none"></div>
-
+          
           <div className="space-y-10 text-slate text-[15px] leading-[1.8] font-body relative z-10 max-w-[75ch]">
             <p className="text-ink/70 text-[14px] font-mono uppercase tracking-wider">
               Effective Date: June 23, 2026
@@ -181,7 +180,7 @@ const LegalPrivacy = () => {
               <p className="mb-4">
                 If you have any questions or concerns about this Privacy Policy or our data practices, please contact us:
               </p>
-              <div className="glass p-6 border border-mist space-y-2">
+              <div className="bg-cream rounded-[2px] p-6 border border-mist space-y-2">
                 <p className="text-ink font-display">MRINJOY Partners</p>
                 <p>Email:{' '}
                   <ProtectedMailto email="anirbaan703@gmail.com" className="text-slate hover:underline" />

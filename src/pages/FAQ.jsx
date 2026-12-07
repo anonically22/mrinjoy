@@ -125,7 +125,7 @@ const FAQ = () => {
               placeholder="Search for answers..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full glass bg-transparent border-b border-mist p-6 pl-14 text-ink font-body text-[16px] rounded-none focus:outline-none focus:border-slate focus:bg-cream transition-all shadow-sm"
+              className="w-full bg-cream rounded-[2px] bg-transparent border-b border-mist p-6 pl-14 text-ink font-body text-[16px] rounded-none focus:outline-none focus:border-slate focus:bg-cream transition-all "
             />
             <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-slate" size={20} />
           </motion.div>
@@ -144,7 +144,7 @@ const FAQ = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: catIndex * 0.1 }}
-                className="glass p-10 md:p-14 border border-mist"
+                className="bg-cream rounded-[2px] p-10 md:p-14 border border-mist"
               >
                 <div className="flex items-center gap-4 mb-10">
                   <span className="w-8 h-[1px] bg-slate"></span>

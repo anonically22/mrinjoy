@@ -134,7 +134,7 @@ const Developer = () => {
             </div>
 
             {/* Connect block */}
-            <div className="glass p-8 border border-mist">
+            <div className="bg-cream rounded-[2px] p-8 border border-mist">
               <span className="font-mono text-[11px] text-slate uppercase tracking-[0.2em] block mb-6">Connect</span>
               <div className="flex flex-col gap-5">
                 <ProtectedMailto email="anirbaandsarkar@gmail.com" className="flex items-center gap-4 group">

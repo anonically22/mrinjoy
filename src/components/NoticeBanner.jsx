@@ -36,7 +36,7 @@ const NoticeBanner = () => {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 20, scale: 0.95 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed bottom-6 left-6 right-6 md:left-auto md:right-8 md:bottom-8 md:w-[380px] z-50 liquid-glass p-6 shadow-2xl"
+          className="fixed bottom-6 left-6 right-6 md:left-auto md:right-8 md:bottom-8 md:w-[380px] z-50 bg-sand rounded-[2px] p-6 "
         >
           <div className="flex items-start justify-between mb-4">
             <div className="flex items-center gap-3 text-ink">

@@ -149,7 +149,7 @@ const PracticeAreaLayout = ({
           {timelineCost && (
             <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
               <span className="font-label text-slate block mb-8 text-[11px] uppercase tracking-[0.15em]">Timeline & Cost</span>
-              <div className="glass p-10 md:p-14 border border-mist">
+              <div className="bg-cream rounded-[2px] p-10 md:p-14 border border-mist">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
                   <div>
                     <h4 className="font-label text-slate text-[11px] uppercase tracking-[0.15em] mb-4">Estimated Timeline</h4>

@@ -302,9 +302,8 @@ const Home = () => {
             viewport={{ once: true }} 
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
           >
-            <div className="glass p-10 md:p-14 border border-mist relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-mist/5 rounded-full blur-2xl"></div>
-              <div className="flex flex-col gap-6 relative z-10">
+            <div className="bg-cream rounded-[2px] p-10 md:p-14 border border-mist relative overflow-hidden">
+                            <div className="flex flex-col gap-6 relative z-10">
                 {['Patent Strategy', 'Trademark Protection', 'Copyright Enforcement', 'IP Litigation'].map((w, i) => (
                   <div key={i} className="flex items-center gap-4 group cursor-default">
                     <span className="w-8 h-[1px] bg-mist/50 group-hover:w-12 transition-all duration-500"></span>
@@ -354,7 +353,7 @@ const Home = () => {
                 transition={{ duration: 0.6, delay: i * 0.15 }}
                 className="flex flex-row md:flex-col items-start gap-6 md:gap-0"
               >
-                <div className="flex-shrink-0 w-12 h-12 md:mb-8 rounded-full bg-sand border-2 border-mist flex items-center justify-center font-mono text-[16px] text-slate font-bold z-10 shadow-[0_0_15px_rgba(152, 161, 188, 0.2)]">
+                <div className="flex-shrink-0 w-12 h-12 md:mb-8 rounded-full bg-sand border-2 border-mist flex items-center justify-center font-mono text-[16px] text-slate font-bold z-10 ">
                   {s.num}
                 </div>
                 <div>

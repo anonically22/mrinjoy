@@ -79,9 +79,8 @@ const About = () => {
             viewport={{ once: true }} 
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
           >
-            <div className="glass p-10 md:p-12 relative overflow-hidden group hover:border-slate/40 transition-colors duration-500">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-mist/5 rounded-full blur-2xl group-hover:bg-mist/10 transition-colors duration-500"></div>
-              <div className="space-y-6 text-slate text-[16px] leading-[1.8] font-body relative z-10">
+            <div className="bg-cream rounded-[2px] p-10 md:p-12 relative overflow-hidden group hover:border-slate/40 transition-colors duration-500">
+                            <div className="space-y-6 text-slate text-[16px] leading-[1.8] font-body relative z-10">
                 <p>
                   The traditional legal landscape is often fragmented and opaque. Our mission is to bridge the gap between complex IP laws and practical business needs. We don't just file paperwork; we build impenetrable moats around your commercial assets.
                 </p>
@@ -114,7 +113,7 @@ const About = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: i * 0.15 }}
-              className="flex flex-col bg-sand border border-mist p-12 rounded-none relative overflow-hidden group hover:-translate-y-2 hover:border-slate hover:shadow-[0_20px_40px_rgba(0,0,0,0.06)] transition-all duration-500"
+              className="flex flex-col bg-sand border border-mist p-12 rounded-none relative overflow-hidden group hover:-translate-y-2 hover:border-slate  transition-all duration-500"
             >
               <div className="absolute top-0 right-0 w-12 h-12 border-t-2 border-r-2 border-transparent group-hover:border-slate transition-colors duration-500"></div>
               <span className="font-mono font-bold text-[48px] text-slate mb-8 block leading-none group-hover:text-slate transition-colors duration-500">0{i + 1}</span>
@@ -158,9 +157,8 @@ const About = () => {
             viewport={{ once: true }} 
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
           >
-            <div className="glass p-12 relative overflow-hidden group hover:border-slate/50 transition-colors duration-500">
-              <div className="absolute top-0 right-0 w-40 h-40 bg-mist/5 rounded-full blur-3xl group-hover:bg-mist/15 transition-colors duration-500"></div>
-              <div className="flex flex-col gap-2 relative z-10">
+            <div className="bg-cream rounded-[2px] p-12 relative overflow-hidden group hover:border-slate/50 transition-colors duration-500">
+                            <div className="flex flex-col gap-2 relative z-10">
                 <span className="font-display text-[32px] text-ink">Anirbaan Sarkar</span>
                 <span className="font-mono text-slate text-[12px] uppercase tracking-widest mb-6">Developer & IP Researcher</span>
                 <p className="text-slate text-[15px] leading-[1.8] font-body max-w-[50ch] mb-8 border-l-2 border-mist pl-6">

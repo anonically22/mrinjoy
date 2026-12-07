@@ -107,7 +107,7 @@ const LocationServiceLayout = ({
           </div>
 
           <div className="lg:col-span-4 space-y-16">
-            <motion.div className="glass p-10 border border-mist relative overflow-hidden group hover:border-slate/50 transition-colors duration-500">
+            <motion.div className="bg-cream rounded-[2px] p-10 border border-mist relative overflow-hidden group hover:border-slate/50 transition-colors duration-500">
               <span className="label text-slate block mb-8 text-[11px] font-mono uppercase tracking-[0.15em] relative z-10">Key Benefits in {locationName}</span>
               <ul className="space-y-6 relative z-10">
                 {benefits.map((item, i) => (

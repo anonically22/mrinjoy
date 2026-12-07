@@ -142,7 +142,7 @@ const Process = () => {
               >
                 {/* Step Content */}
                 <div className={`lg:w-1/2 pl-24 lg:pl-0 ${i % 2 !== 0 ? 'lg:pl-16' : 'lg:pr-16 lg:text-right'}`}>
-                  <div className={`glass p-8 md:p-10 border border-mist group hover:border-slate/50 transition-colors duration-500 relative overflow-hidden`}>
+                  <div className={`bg-cream rounded-[2px] p-8 md:p-10 border border-mist group hover:border-slate/50 transition-colors duration-500 relative overflow-hidden`}>
                     <div className="absolute inset-0 opacity-0 group-hover:opacity-10 bg-[radial-gradient(circle_at_center,_var(--accent),_transparent_70%)] transition-opacity duration-500 pointer-events-none"></div>
                     <span className="font-mono font-bold text-[64px] text-slate leading-none block mb-6 group-hover:text-slate transition-colors duration-500">0{i + 1}</span>
                     <h3 className="font-display font-bold text-[26px] text-ink mb-4">{step.title}</h3>
@@ -154,7 +154,7 @@ const Process = () => {
                 </div>
 
                 {/* Center Node */}
-                <div className="absolute left-[40px] lg:left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-sand border-2 border-mist flex items-center justify-center shadow-[0_0_15px_rgba(152, 161, 188, 0.2)] z-20">
+                <div className="absolute left-[40px] lg:left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-sand border-2 border-mist flex items-center justify-center  z-20">
                   <div className="w-3 h-3 bg-slate rounded-full"></div>
                 </div>
 

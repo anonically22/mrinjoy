@@ -35,14 +35,14 @@ const DisclaimerGate = ({ onAccept }) => {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.4 }}
           className="fixed inset-0 z-[200] flex items-center justify-center"
-          style={{ background: 'rgba(244, 235, 211, 0.96)', backdropFilter: 'blur(20px)' }}
+          style={{ background: 'rgba(244, 235, 211, 0.96)' }}
         >
           <motion.div
             initial={{ opacity: 0, y: 30, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
-            className="w-full max-w-[640px] mx-6 p-10 bg-sand shadow-2xl rounded-none border border-mist"
+            className="w-full max-w-[640px] mx-6 p-10 bg-sand  rounded-none border border-mist"
           >
             {/* Logo */}
             <div className="flex justify-center mb-10">

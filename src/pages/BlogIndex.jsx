@@ -68,9 +68,8 @@ const BlogIndex = () => {
         >
           {blogPosts.map((post) => (
             <motion.div key={post.id} variants={fadeUp} className="group">
-              <Link to={`/blog/${post.slug}`} className="block h-full glass p-8 md:p-10 border border-mist hover:border-slate/50 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.06)] relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-mist/5 rounded-full blur-2xl group-hover:bg-mist/15 transition-colors duration-500"></div>
-                
+              <Link to={`/blog/${post.slug}`} className="block h-full bg-cream rounded-[2px] p-8 md:p-10 border border-mist hover:border-slate/50 transition-all duration-500 hover:-translate-y-2  relative overflow-hidden">
+                                
                 <div className="flex items-center gap-4 text-slate font-mono text-[11px] uppercase tracking-widest mb-6 relative z-10">
                   <span className="flex items-center gap-2"><Calendar size={12} /> {post.publishDate}</span>
                   <span className="w-1 h-1 bg-mist/40 rounded-full"></span>
