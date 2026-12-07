@@ -88,7 +88,7 @@ const PracticeAreaLayout = ({
 
           {benefits && (
             <div>
-              <span className="label block mb-8">Why It Matters</span>
+              <span className="label block mb-8">Why it matters</span>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
                 {benefits.map((benefit, i) => (
                   <div key={i} className="border-t border-mist pt-6">
@@ -102,7 +102,7 @@ const PracticeAreaLayout = ({
 
           {process && (
             <div>
-              <span className="label block mb-10">Our Process</span>
+              <span className="label block mb-10">Our process</span>
               <div>
                 {process.map((step, i) => (
                   <div
@@ -125,11 +125,11 @@ const PracticeAreaLayout = ({
 
           {timelineCost && (
             <div>
-              <span className="label block mb-6">Timeline & Cost</span>
+              <span className="label block mb-6">Timeline and cost</span>
               <div className="bg-cream border-t border-mist rounded-[2px] p-8 md:p-12">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
                   <div>
-                    <h4 className="label mb-3">Estimated Timeline</h4>
+                    <h4 className="label mb-3">Estimated timeline</h4>
                     <p className="font-display font-normal text-[28px] text-ink">{timelineCost.timeline}</p>
                   </div>
                   <div>
@@ -143,7 +143,7 @@ const PracticeAreaLayout = ({
 
           {documents && (
             <div>
-              <span className="label block mb-6">Required Documents</span>
+              <span className="label block mb-6">Required documents</span>
               <ul>
                 {documents.map((doc, i) => (
                   <li key={i} className="flex items-center gap-4 text-[17px] text-ink font-body border-t border-mist py-4 last:border-b">
@@ -188,7 +188,7 @@ const PracticeAreaLayout = ({
       {relatedServices.length > 0 && (
         <Section className="bg-cream !py-24 border-t border-mist">
           <div className="max-w-5xl mx-auto">
-            <span className="label block mb-10">Related Services</span>
+            <span className="label block mb-10">Related practice areas</span>
             <div className="flex flex-col">
               {relatedServices.map((svc, i) => (
                 <EditorialIndexRow

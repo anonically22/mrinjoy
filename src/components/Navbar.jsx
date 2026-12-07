@@ -141,7 +141,7 @@ const Navbar = () => {
           {/* Right: Desktop CTA */}
           <div className="flex-none flex items-center justify-end gap-4">
             <Link to="/contact" className="hidden md:inline-flex btn-primary !py-3 !px-5 !text-[14px]">
-              Inquire Now
+              Contact us
             </Link>
 
             <button
@@ -237,7 +237,7 @@ const Navbar = () => {
 
             <div className="p-8 border-t border-mist">
               <Link to="/contact" className="btn-primary w-full py-4 justify-center" onClick={closeMenu}>
-                Inquire Now <ArrowRight size={14} className="ml-2 inline" />
+                Contact us <ArrowRight size={14} className="ml-2 inline" />
               </Link>
             </div>
           </Motion.div>

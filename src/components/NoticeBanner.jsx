@@ -59,7 +59,7 @@ const NoticeBanner = () => {
 
           <div className="flex flex-col sm:flex-row gap-3">
             <button type="button" onClick={handleAccept} className="flex-1 btn-primary !py-2.5 !px-4">
-              Accept All
+              Accept
             </button>
             <button type="button" onClick={handleDecline} className="flex-1 btn-outline !py-2.5 !px-4">
               Decline

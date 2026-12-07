@@ -160,7 +160,7 @@ const Home = () => {
         <div className="mb-14 flex flex-col items-start gap-4">
           <span className="label block">Services</span>
           <h2 className="font-display font-normal text-[clamp(32px,4vw,52px)] leading-[1.1] text-ink">
-            What We Protect
+            Areas of practice
           </h2>
         </div>
 
@@ -178,11 +178,11 @@ const Home = () => {
         </div>
       </Section>
 
-      {/* ── WHY CHOOSE US ── */}
+      {/* ── WHY CHOOSE US / OUR APPROACH ── */}
       <Section id="why-choose-us" className="bg-sand border-y border-mist">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <div className="lg:col-span-7">
-            <span className="label block mb-6">Why Choose Us</span>
+            <span className="label block mb-6">Our approach</span>
             <h2 className="font-display font-normal text-[clamp(32px,4vw,52px)] leading-[1.1] mb-8 text-ink">
               Built for Innovators. Trusted by Businesses.
             </h2>
@@ -232,9 +232,9 @@ const Home = () => {
       {/* ── PROCESS SECTION ── */}
       <Section id="process" className="bg-cream overflow-hidden">
         <div className="mb-20 flex flex-col items-start gap-4">
-          <span className="label block">Our Process</span>
+          <span className="label block">Methodology</span>
           <h2 className="font-display font-normal text-[clamp(32px,4vw,52px)] leading-[1.1] text-ink">
-            How We Work
+            Our process
           </h2>
         </div>
 

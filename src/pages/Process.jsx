@@ -82,7 +82,7 @@ const Process = () => {
         <div className="max-w-4xl">
           <span className="label block mb-6">Methodology</span>
           <h1 className="font-display font-normal text-[clamp(48px,7vw,96px)] leading-[1.05] tracking-tight mb-8 text-ink">
-            How We Work.
+            Our process.
           </h1>
           <p className="text-slate text-[18px] md:text-[20px] font-body leading-[1.6] max-w-[55ch]">
             A transparent, rigorous, and highly systematic approach to intellectual property protection.
