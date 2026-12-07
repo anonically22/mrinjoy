@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion as Motion, useReducedMotion } from 'framer-motion';
 
 const Section = ({
   children,
@@ -10,30 +10,28 @@ const Section = ({
   fullWidth = false,
   style = {},
 }) => {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
-    <motion.section
+    <Motion.section
       id={id}
-      initial={{ opacity: 0, y: 30 }}
+      initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+      viewport={{ once: true, margin: '-40px' }}
+      transition={{ duration: shouldReduceMotion ? 0 : 0.35, ease: [0.4, 0, 0.2, 1] }}
       className={`
-        w-full py-[120px] px-6 md:px-12 lg:px-16
-        ${borderTop ? 'border-t-ui' : ''}
-        ${borderBottom ? 'border-b-ui' : ''}
+        w-full py-[100px] md:py-[120px] px-6 md:px-12 lg:px-16
+        ${borderTop ? 'border-t border-mist' : ''}
+        ${borderBottom ? 'border-b border-mist' : ''}
         ${className}
       `}
       style={{
-        backgroundColor: bg || 'var(--bg-primary)',
+        ...(bg ? { backgroundColor: bg } : {}),
         ...style,
       }}
     >
-      {fullWidth ? children : (
-        <div className="max-w-[1400px] mx-auto">
-          {children}
-        </div>
-      )}
-    </motion.section>
+      {fullWidth ? children : <div className="max-w-[1400px] mx-auto">{children}</div>}
+    </Motion.section>
   );
 };
 

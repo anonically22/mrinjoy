@@ -9,11 +9,8 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-[#555879] text-[#F4EBD3] relative pt-20 overflow-hidden font-body flex flex-col">
-
-
-      <div className="max-w-[1400px] mx-auto px-6 md:px-10 lg:px-16 w-full relative z-10 flex flex-col justify-between flex-1">
-        
+    <footer className="bg-slate text-cream pt-20 pb-12 font-body border-t border-mist">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-10 lg:px-16 w-full flex flex-col justify-between">
         {/* Top: Columns */}
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-12 lg:gap-8 pb-16">
           {/* Logo Column */}
@@ -21,14 +18,14 @@ const Footer = () => {
             <Link to="/" className="inline-block select-none hover:opacity-80 transition-opacity mb-4">
               <Logo variant="horizontal" size={28} inverted={true} />
             </Link>
-            <p className="text-[#F4EBD3] text-[13px] leading-relaxed max-w-[240px]">
+            <p className="text-cream text-[15px] leading-relaxed max-w-[240px]">
               Securing and enforcing intangible assets across India.
             </p>
           </div>
 
-          {/* Product/Services */}
-          <div className="space-y-6">
-            <h4 className="font-mono text-[11px] text-slate uppercase tracking-[0.15em] font-semibold">Services</h4>
+          {/* Services */}
+          <div className="space-y-5">
+            <h4 className="font-body text-[14px] text-cream font-medium">Services</h4>
             <ul className="space-y-3">
               {[
                 { label: 'Trademark', href: '/trademark' },
@@ -39,7 +36,7 @@ const Footer = () => {
                 { label: 'Web Design & Development', href: '/web-development' },
               ].map((link) => (
                 <li key={link.label}>
-                  <Link to={link.href} className="text-[13px] text-[#F4EBD3] hover:text-slate transition-colors duration-300">
+                  <Link to={link.href} className="text-[15px] text-cream hover:underline underline-offset-4">
                     {link.label}
                   </Link>
                 </li>
@@ -48,8 +45,8 @@ const Footer = () => {
           </div>
 
           {/* Company */}
-          <div className="space-y-6">
-            <h4 className="font-mono text-[11px] text-slate uppercase tracking-[0.15em] font-semibold">Company</h4>
+          <div className="space-y-5">
+            <h4 className="font-body text-[14px] text-cream font-medium">Company</h4>
             <ul className="space-y-3">
               {[
                 { label: 'About Us', href: '/about' },
@@ -64,12 +61,12 @@ const Footer = () => {
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[13px] text-[#F4EBD3] hover:text-slate transition-colors duration-300"
+                      className="text-[15px] text-cream hover:underline underline-offset-4"
                     >
                       {link.label}
                     </a>
                   ) : (
-                    <Link to={link.href} className="text-[13px] text-[#F4EBD3] hover:text-slate transition-colors duration-300">
+                    <Link to={link.href} className="text-[15px] text-cream hover:underline underline-offset-4">
                       {link.label}
                     </Link>
                   )}
@@ -79,8 +76,8 @@ const Footer = () => {
           </div>
 
           {/* Legal */}
-          <div className="space-y-6">
-            <h4 className="font-mono text-[11px] text-slate uppercase tracking-[0.15em] font-semibold">Legal</h4>
+          <div className="space-y-5">
+            <h4 className="font-body text-[14px] text-cream font-medium">Legal</h4>
             <ul className="space-y-3">
               {[
                 { label: 'Privacy Policy', href: '/privacy-policy' },
@@ -88,7 +85,7 @@ const Footer = () => {
                 { label: 'Disclaimer', href: '/disclaimer' },
               ].map((link) => (
                 <li key={link.label}>
-                  <Link to={link.href} className="text-[13px] text-[#F4EBD3] hover:text-slate transition-colors duration-300">
+                  <Link to={link.href} className="text-[15px] text-cream hover:underline underline-offset-4">
                     {link.label}
                   </Link>
                 </li>
@@ -97,91 +94,79 @@ const Footer = () => {
           </div>
 
           {/* Connect */}
-          <div className="space-y-6">
-            <h4 className="font-mono text-[11px] text-slate uppercase tracking-[0.15em] font-semibold">Connect</h4>
+          <div className="space-y-5">
+            <h4 className="font-body text-[14px] text-cream font-medium">Connect</h4>
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
-                <Mail size={16} className="text-slate mt-0.5 shrink-0" />
+                <Mail size={16} className="text-cream mt-1 shrink-0" />
                 <div>
-                  <ProtectedMailto email="mrinjoypartners@gmail.com" className="text-[13px] text-[#F4EBD3] hover:text-slate transition-colors block mb-1" />
-                  <ProtectedMailto email="anirbaandsarkar@gmail.com" className="text-[13px] text-[#F4EBD3] hover:text-slate transition-colors block" />
+                  <ProtectedMailto email="mrinjoypartners@gmail.com" className="text-[15px] text-cream hover:underline underline-offset-4 block mb-1" />
+                  <ProtectedMailto email="anirbaandsarkar@gmail.com" className="text-[15px] text-cream hover:underline underline-offset-4 block" />
                 </div>
               </li>
               <li className="flex items-center gap-3">
-                <Phone size={16} className="text-slate shrink-0" />
-                <a href="tel:+918910640567" className="text-[13px] text-[#F4EBD3] hover:text-slate transition-colors">+91 89106 40567</a>
+                <Phone size={16} className="text-cream shrink-0" />
+                <a href="tel:+918910640567" className="text-[15px] text-cream hover:underline underline-offset-4">
+                  +91 89106 40567
+                </a>
               </li>
               <li className="flex items-start gap-3">
-                <MapPin size={16} className="text-slate mt-0.5 shrink-0" />
-                <span className="text-[13px] text-[#F4EBD3]">Vadodara, Gujarat, India</span>
+                <MapPin size={16} className="text-cream mt-1 shrink-0" />
+                <span className="text-[15px] text-cream">Vadodara, Gujarat, India</span>
               </li>
               <li className="flex items-center gap-3">
-                <Code size={16} className="text-slate shrink-0" />
-                <Link to="/web-development" className="text-[13px] text-[#F4EBD3] hover:text-slate transition-colors">Development Assistance</Link>
+                <Code size={16} className="text-cream shrink-0" />
+                <Link to="/web-development" className="text-[15px] text-cream hover:underline underline-offset-4">
+                  Development Assistance
+                </Link>
               </li>
               <li className="pt-2">
-                <a href="https://linkedin.com/in/anonically22" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-white/10 text-[#F4EBD3] hover:text-slate hover:border-slate hover:bg-white/5 transition-all duration-300">
-                  <Linkedin size={14} />
+                <a
+                  href="https://linkedin.com/in/anonically22"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  className="inline-flex items-center justify-center w-9 h-9 rounded-[2px] border border-mist text-cream hover:bg-ink transition-colors duration-200"
+                >
+                  <Linkedin size={15} />
                 </a>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Scroll to Top Button (Shifted above copyright) */}
-        <div className="flex justify-end mb-6 relative z-20 pr-2">
-          <button 
+        {/* Scroll to Top Button */}
+        <div className="flex justify-end mb-6">
+          <button
+            type="button"
             onClick={scrollToTop}
-            className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-[#F4EBD3] hover:text-slate hover:border-slate hover:bg-white/5 transition-all duration-300"
+            className="w-10 h-10 rounded-[2px] border border-mist flex items-center justify-center text-cream hover:bg-ink transition-colors duration-200 cursor-pointer"
             aria-label="Scroll to top"
           >
-            <ArrowUp size={20} strokeWidth={1.5} />
+            <ArrowUp size={18} strokeWidth={1.5} />
           </button>
         </div>
 
         {/* Copyright info */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center text-[11px] text-slate font-mono tracking-wider pt-8 pb-4 border-t border-white/5">
-          <p>© {new Date().getFullYear()} MRINJOY Partners. All rights reserved.</p>
-          <div className="flex flex-col sm:flex-row gap-2 sm:gap-4 mt-4 sm:mt-0 text-right sm:items-center">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center text-[14px] text-cream pt-8 border-t border-mist">
+          <p className="text-[14px]">© {new Date().getFullYear()} MRINJOY Partners. All rights reserved.</p>
+          <div className="flex flex-col sm:flex-row gap-2 sm:gap-4 mt-4 sm:mt-0 sm:items-center">
             <span>
-              Designed by <a href="https://anonical.vercel.app" target="_blank" rel="noopener noreferrer" className="hover:text-slate transition-colors">anonically22</a>
+              Designed by{' '}
+              <a href="https://anonical.vercel.app" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+                anonically22
+              </a>
             </span>
-            <span className="hidden sm:inline text-white/20">|</span>
+            <span className="hidden sm:inline text-mist">|</span>
             <span>
-              Developed by <a href="https://anirbaansarkar.vercel.app" target="_blank" rel="noopener noreferrer" className="hover:text-slate transition-colors">Anirbaan Sarkar</a>
+              Developed by{' '}
+              <a href="https://anirbaansarkar.vercel.app" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+                Anirbaan Sarkar
+              </a>
             </span>
           </div>
         </div>
       </div>
-
-      {/* Massive Bottom Text with Hover Effect */}
-      <div className="relative w-full flex justify-center overflow-hidden mt-2 leading-[0.75] select-none pb-0">
-        <h1 className="footer-massive-text text-[18vw] md:text-[20vw] font-display font-bold tracking-tighter transition-all duration-1000 ease-out whitespace-nowrap pointer-events-auto">
-          MRINJOY
-        </h1>
-      </div>
-      
-      <style dangerouslySetInnerHTML={{__html: `
-        .footer-massive-text {
-          color: rgba(255,255,255,0.03);
-          position: relative;
-          transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .footer-massive-text:hover {
-          background: linear-gradient(90deg, rgba(244,235,211,0.15) 0%, rgba(244,235,211,0.7) 50%, rgba(244,235,211,0.15) 100%);
-          background-size: 200% auto;
-          -webkit-background-clip: text;
-          color: transparent;
-          animation: shine 3s linear infinite;
-          transform: scale(1.02);
-          text-shadow: 0 10px 40px rgba(152, 161, 188, 0.2);
-        }
-        @keyframes shine {
-          to {
-            background-position: 200% center;
-          }
-        }
-      `}} />
     </footer>
   );
 };

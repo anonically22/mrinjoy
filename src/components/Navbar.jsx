@@ -1,13 +1,13 @@
 import { useState, useEffect } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { Link, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion as Motion, useReducedMotion } from 'framer-motion';
 import { Menu, X, ChevronDown, ArrowRight } from 'lucide-react';
 import { Logo } from './Logo';
 
 const navLinks = [
   { label: 'Home', href: '/' },
-  { 
-    label: 'Practice Areas', 
+  {
+    label: 'Practice Areas',
     href: '/practice-areas',
     dropdown: [
       { label: 'Trademark Registration', href: '/trademark' },
@@ -16,7 +16,7 @@ const navLinks = [
       { label: 'Design Protection', href: '/design' },
       { label: 'Web Design & Development', href: '/web-development' },
       { label: 'IP Consultation', href: '/ip-consultation' },
-    ]
+    ],
   },
   { label: 'About', href: '/about' },
   { label: 'Process', href: '/process' },
@@ -30,106 +30,98 @@ const Navbar = () => {
   const [desktopServicesOpen, setDesktopServicesOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const location = useLocation();
-
-  const [atBottom, setAtBottom] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 40);
-      const scrollPos = window.scrollY + window.innerHeight;
-      const threshold = document.documentElement.scrollHeight - 400;
-      setAtBottom(scrollPos >= threshold);
+      setScrolled(window.scrollY > 24);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll(); // Check initial state
+    onScroll();
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Close mobile menu on route change
-  useEffect(() => {
+  const closeMenu = () => {
     setMobileOpen(false);
     setMobileServicesOpen(false);
-  }, [location.pathname]);
+    setDesktopServicesOpen(false);
+  };
 
   return (
     <>
-      <div className="fixed top-4 left-0 w-full z-[90] flex justify-center px-4 pointer-events-none">
-        <nav
-          className={`pointer-events-auto flex items-center justify-between transition-all duration-500 ${
-            scrolled 
-              ? atBottom 
-                ? 'bg-slate border-b border-mist py-2.5 px-6 w-[95%] max-w-[1000px] rounded-full'
-                : 'bg-cream border-b border-mist py-2.5 px-6 w-[95%] max-w-[1000px]' 
-              : 'bg-transparent border-transparent py-5 px-6 w-full max-w-[1400px] rounded-full'
-          }`}
-        >
-          
+      <header
+        className={`fixed top-0 left-0 w-full z-[90] bg-cream transition-colors duration-200 ${
+          scrolled ? 'border-b border-mist' : 'border-b border-transparent'
+        }`}
+      >
+        <nav className="max-w-[1400px] mx-auto px-6 md:px-12 lg:px-16 py-4 flex items-center justify-between">
           {/* Left: wordmark */}
           <div className="flex-none flex items-center">
-            <Link 
-              to="/" 
+            <Link
+              to="/"
+              onClick={closeMenu}
               className="flex items-center gap-3 select-none hover:opacity-80 transition-opacity"
             >
-              <Logo variant="horizontal" size={scrolled ? 32 : 36} inverted={atBottom} hideText={scrolled} />
+              <Logo variant="horizontal" size={32} />
             </Link>
           </div>
 
           {/* Center: desktop links */}
-          <div className="hidden md:flex flex-1 justify-center items-center gap-6 lg:gap-10 px-4">
+          <div className="hidden md:flex flex-1 justify-center items-center gap-7 lg:gap-10 px-4">
             {navLinks.map((link) => {
               const isServices = !!link.dropdown;
-              const isActive = location.pathname === link.href || 
-                (isServices && location.pathname.startsWith('/practice-areas'));
+              const isActive =
+                location.pathname === link.href ||
+                (isServices &&
+                  ['/practice-areas', '/trademark', '/patent', '/copyright', '/design', '/web-development', '/ip-consultation'].includes(
+                    location.pathname
+                  ));
 
               return (
-                <div 
-                  key={link.label} 
+                <div
+                  key={link.label}
                   className="relative py-2"
                   onMouseEnter={() => isServices && setDesktopServicesOpen(true)}
                   onMouseLeave={() => isServices && setDesktopServicesOpen(false)}
                 >
                   <Link
                     to={link.href}
-                    className={`flex items-center gap-1 font-body text-xs uppercase tracking-widest transition-colors duration-300 relative ${atBottom ? 'text-white hover:text-slate' : 'text-ink hover:text-slate'}`}
+                    className={`flex items-center gap-1.5 font-body text-[14px] font-medium transition-colors duration-200 relative ${
+                      isActive ? 'text-ink underline underline-offset-8 decoration-1' : 'text-slate hover:text-ink'
+                    }`}
                   >
                     {link.label}
                     {isServices && (
-                      <ChevronDown 
-                        size={12} 
-                        className={`transition-transform duration-300 ${desktopServicesOpen ? 'rotate-180 text-slate' : (atBottom ? 'text-white/60' : 'text-slate')}`} 
-                      />
-                    )}
-
-                    {/* Active line */}
-                    {isActive && (
-                      <motion.span
-                        layoutId="activeUnderline"
-                        className="absolute bottom-[-6px] left-0 right-0 h-[1.5px] bg-slate"
-                        transition={{ duration: 0.3 }}
+                      <ChevronDown
+                        size={14}
+                        className={`transition-transform duration-200 ${
+                          desktopServicesOpen ? 'rotate-180 text-ink' : 'text-slate'
+                        }`}
                       />
                     )}
                   </Link>
 
-                  {/* Dropdown menu */}
+                  {/* Solid slate dropdown */}
                   {isServices && (
                     <AnimatePresence>
                       {desktopServicesOpen && (
-                        <motion.div
-                          initial={{ opacity: 0, y: 10, scale: 0.95 }}
-                          animate={{ opacity: 1, y: 0, scale: 1 }}
-                          exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                          transition={{ duration: 0.2, ease: 'easeOut' }}
-                          className="absolute left-1/2 -translate-x-1/2 top-full mt-4 w-64 bg-[#555879]/95  border border-mist p-3 rounded-2xl "
+                        <Motion.div
+                          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 6 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 6 }}
+                          transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
+                          className="absolute left-1/2 -translate-x-1/2 top-full mt-2 w-64 bg-slate text-cream border border-mist p-2 rounded-[2px]"
                         >
-                          <div className="flex flex-col gap-1">
+                          <div className="flex flex-col">
                             {link.dropdown.map((subLink) => {
                               const isSubActive = location.pathname === subLink.href;
                               return (
                                 <Link
                                   key={subLink.label}
                                   to={subLink.href}
-                                  className={`px-4 py-2.5 text-xs font-mono tracking-wide transition-all rounded-xl ${
-                                    isSubActive ? 'text-slate bg-black/5' : 'text-slate hover:text-slate hover:bg-black/5'
+                                  onClick={closeMenu}
+                                  className={`px-4 py-2.5 text-[14px] font-body text-cream rounded-[2px] hover:underline underline-offset-4 ${
+                                    isSubActive ? 'underline' : ''
                                   }`}
                                 >
                                   {subLink.label}
@@ -137,7 +129,7 @@ const Navbar = () => {
                               );
                             })}
                           </div>
-                        </motion.div>
+                        </Motion.div>
                       )}
                     </AnimatePresence>
                   )}
@@ -148,20 +140,13 @@ const Navbar = () => {
 
           {/* Right: Desktop CTA */}
           <div className="flex-none flex items-center justify-end gap-4">
-            <Link
-              to="/contact"
-              className={`hidden md:flex items-center gap-2 transition-all rounded-full ${
-                scrolled
-                  ? 'btn-primary !py-2 !px-5 !text-[10px]'
-                  : 'btn-primary !py-2.5 !px-6 !text-[11px]'
-              }`}
-            >
-              Inquire Now <ArrowRight size={12} className="btn-arrow" />
+            <Link to="/contact" className="hidden md:inline-flex btn-primary !py-3 !px-5 !text-[14px]">
+              Inquire Now
             </Link>
 
-            {/* Mobile hamburger menu toggle */}
             <button
-              className={`md:hidden p-2 transition-colors cursor-pointer ${atBottom ? 'text-white hover:text-slate' : 'text-ink hover:text-slate'}`}
+              type="button"
+              className="md:hidden p-2 text-ink hover:text-slate transition-colors cursor-pointer"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
             >
@@ -169,23 +154,23 @@ const Navbar = () => {
             </button>
           </div>
         </nav>
-      </div>
+      </header>
 
       {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
-            initial={{ x: '100%' }}
-            animate={{ x: 0 }}
-            exit={{ x: '100%' }}
-            transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-            className="fixed top-0 right-0 w-full md:w-[400px] h-full z-[100] bg-cream border-l border-mist  flex flex-col"
+          <Motion.div
+            initial={shouldReduceMotion ? { opacity: 0 } : { x: '100%' }}
+            animate={shouldReduceMotion ? { opacity: 1 } : { x: 0 }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { x: '100%' }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.25, ease: [0.4, 0, 0.2, 1] }}
+            className="fixed top-0 right-0 w-full md:w-[400px] h-full z-[100] bg-cream border-l border-mist flex flex-col"
           >
-            {/* Header */}
             <div className="px-6 h-20 flex items-center justify-between border-b border-mist">
               <Logo variant="horizontal" size={24} />
               <button
-                onClick={() => setMobileOpen(false)}
+                type="button"
+                onClick={closeMenu}
                 aria-label="Close menu"
                 className="p-2 text-ink hover:text-slate transition-colors cursor-pointer"
               >
@@ -193,52 +178,50 @@ const Navbar = () => {
               </button>
             </div>
 
-            {/* Links */}
-            <div className="flex-1 overflow-y-auto px-8 py-10 flex flex-col gap-6">
+            <div className="flex-1 overflow-y-auto px-8 py-8 flex flex-col gap-5">
               {navLinks.map((link) => {
                 const isServices = !!link.dropdown;
                 const isActive = location.pathname === link.href;
 
                 return (
                   <div key={link.label} className="flex flex-col">
-                    <div 
-                      className="flex items-center justify-between py-2 border-b border-mist cursor-pointer"
-                      onClick={() => {
-                        if (isServices) {
-                          setMobileServicesOpen(!mobileServicesOpen);
-                        } else {
-                          setMobileOpen(false);
-                        }
-                      }}
-                    >
+                    <div className="flex items-center justify-between py-2 border-b border-mist">
                       <Link
-                        to={isServices ? '#' : link.href}
-                        onClick={(e) => isServices && e.preventDefault()}
-                        className={`text-xl font-display font-medium transition-colors ${
-                          isActive || (isServices && location.pathname.startsWith('/practice-areas')) ? 'text-slate' : 'text-ink hover:text-slate'
+                        to={link.href}
+                        onClick={closeMenu}
+                        className={`text-[22px] font-display font-normal transition-colors ${
+                          isActive ? 'text-ink underline underline-offset-4' : 'text-ink hover:text-slate'
                         }`}
                       >
                         {link.label}
                       </Link>
                       {isServices && (
-                        <ChevronDown 
-                          size={18} 
-                          className={`transition-transform duration-300 text-slate ${mobileServicesOpen ? 'rotate-180 text-slate' : ''}`} 
-                        />
+                        <button
+                          type="button"
+                          onClick={() => setMobileServicesOpen((prev) => !prev)}
+                          aria-label="Toggle practice areas"
+                          aria-expanded={mobileServicesOpen}
+                          className="p-1 text-slate cursor-pointer"
+                        >
+                          <ChevronDown
+                            size={18}
+                            className={`transition-transform duration-200 ${mobileServicesOpen ? 'rotate-180' : ''}`}
+                          />
+                        </button>
                       )}
                     </div>
 
                     {isServices && mobileServicesOpen && (
-                      <div className="pl-4 mt-2 flex flex-col gap-3 border-l border-mist">
+                      <div className="pl-4 mt-3 flex flex-col gap-3 border-l border-mist">
                         {link.dropdown.map((subLink) => {
                           const isSubActive = location.pathname === subLink.href;
                           return (
                             <Link
                               key={subLink.label}
                               to={subLink.href}
-                              onClick={() => setMobileOpen(false)}
-                              className={`text-sm py-1 font-mono transition-colors ${
-                                isSubActive ? 'text-slate' : 'text-slate hover:text-slate'
+                              onClick={closeMenu}
+                              className={`text-[15px] py-1 font-body text-slate hover:text-ink hover:underline underline-offset-4 ${
+                                isSubActive ? 'text-ink underline' : ''
                               }`}
                             >
                               {subLink.label}
@@ -252,17 +235,12 @@ const Navbar = () => {
               })}
             </div>
 
-            {/* Bottom CTA in Drawer */}
             <div className="p-8 border-t border-mist">
-              <Link
-                to="/contact"
-                className="btn-primary w-full py-4 justify-center text-xs tracking-widest font-mono uppercase"
-                onClick={() => setMobileOpen(false)}
-              >
-                Get Free Consultation <ArrowRight size={14} className="ml-2 inline" />
+              <Link to="/contact" className="btn-primary w-full py-4 justify-center" onClick={closeMenu}>
+                Inquire Now <ArrowRight size={14} className="ml-2 inline" />
               </Link>
             </div>
-          </motion.div>
+          </Motion.div>
         )}
       </AnimatePresence>
     </>

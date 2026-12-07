@@ -134,6 +134,13 @@
   .btn-outline:hover {
     background: #DED3C4;
   }
+
+  .editorial-card {
+    background: #DED3C4;
+    border-top: 1px solid #98A1BC;
+    border-radius: 2px;
+    padding: 2rem;
+  }
 }
 
 @keyframes marquee {
