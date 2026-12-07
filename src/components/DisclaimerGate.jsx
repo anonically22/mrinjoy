@@ -1,20 +1,67 @@
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { MPLogo } from './Logo';
+import { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 
 const STORAGE_KEY = 'mrinjoy_disclaimer_accepted';
 
+const confirmationItems = [
+  'You are visiting of your own accord, and we have not solicited or invited you.',
+  'Nothing here is legal advice. You will seek independent advice before acting.',
+  'Using this site or contacting us through it does not by itself create a lawyer–client relationship.',
+  'The firm is not liable for action taken in reliance on this site.',
+];
+
 const DisclaimerGate = ({ onAccept }) => {
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(() => !sessionStorage.getItem(STORAGE_KEY));
+  const dialogRef = useRef(null);
+  const firstFocusRef = useRef(null);
 
   useEffect(() => {
-    const isAccepted = sessionStorage.getItem(STORAGE_KEY);
-    if (!isAccepted) {
-      setVisible(true);
-    } else {
+    if (!visible) {
       onAccept();
     }
-  }, [onAccept]);
+  }, [visible, onAccept]);
+
+  useEffect(() => {
+    if (!visible) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    // Focus the primary action or dialog container on mount
+    const focusTimer = setTimeout(() => {
+      firstFocusRef.current?.focus();
+    }, 20);
+
+    const handleKeyDown = (e) => {
+      if (e.key !== 'Tab' || !dialogRef.current) return;
+      const focusable = dialogRef.current.querySelectorAll(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (e.shiftKey) {
+        if (document.activeElement === first || !dialogRef.current.contains(document.activeElement)) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else {
+        if (document.activeElement === last || !dialogRef.current.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      clearTimeout(focusTimer);
+      document.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [visible]);
 
   const handleAgree = () => {
     sessionStorage.setItem(STORAGE_KEY, 'true');
@@ -26,103 +73,93 @@ const DisclaimerGate = ({ onAccept }) => {
     window.location.href = 'https://google.com';
   };
 
+  if (!visible) return null;
+
   return (
-    <AnimatePresence>
-      {visible && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.4 }}
-          className="fixed inset-0 z-[200] flex items-center justify-center"
-          style={{ background: 'rgba(244, 235, 211, 0.96)' }}
-        >
-          <motion.div
-            initial={{ opacity: 0, y: 30, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
-            className="w-full max-w-[640px] mx-6 p-10 bg-sand  rounded-none border border-mist"
-          >
-            {/* Logo */}
-            <div className="flex justify-center mb-10">
-              <MPLogo size={48} variant="gold" />
-            </div>
+    <div
+      ref={dialogRef}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="disclaimer-heading"
+      className="fixed inset-0 z-[200] overflow-y-auto bg-cream text-slate"
+    >
+      <main className="grid grid-cols-1 md:grid-cols-[2fr_3fr] min-h-screen">
+        {/* Left identity panel */}
+        <aside className="bg-slate text-cream p-6 md:p-14 flex flex-col justify-between">
+          <div className="font-display font-normal text-[clamp(32px,4vw,56px)] leading-[1.05] text-cream">
+            MRINJOY
+            <br />
+            Partners
+          </div>
+          <span className="hidden md:block text-[17px] text-cream">
+            Intellectual property law
+          </span>
+        </aside>
 
-            {/* Title */}
-            <h2
-              className="text-center font-extrabold uppercase tracking-tight mb-2"
-              style={{ fontSize: '28px', fontFamily: 'var(--font-heading)', color: 'var(--text-ink)' }}
+        {/* Right content panel */}
+        <section className="px-6 py-8 md:py-14 md:px-[clamp(24px,7vw,112px)] self-center w-full">
+          <div className="max-w-[560px] text-left">
+            <h1
+              id="disclaimer-heading"
+              className="font-display font-normal text-[clamp(36px,4vw,52px)] leading-[1.1] text-ink mb-6"
             >
-              Disclaimer & Confirmation
-            </h2>
-            <div className="w-8 h-px mx-auto mb-8" style={{ background: '#98A1BC' }} />
+              Before you continue
+            </h1>
 
-            {/* Content */}
-            <div
-              className="text-center mb-6"
-              style={{ fontSize: '15px', lineHeight: '1.75', color: 'var(--text-slate)' }}
-            >
-              <p className="mb-6">
-                As per the rules of the Bar Council of India, we are not permitted to solicit work
-                and advertise through website except as permitted under applicable rules.
-              </p>
-              <p className="mb-6" style={{ color: 'var(--text-ink)' }}>
-                By accessing this website, you acknowledge:
-              </p>
-            </div>
+            <p className="text-[17px] leading-[1.6] text-slate">
+              The Bar Council of India does not permit advocates to solicit work or advertise. This website is for information only.
+            </p>
 
-            <ul
-              className="space-y-3 mb-10 max-w-[340px] mx-auto"
-              style={{ fontSize: '14px', lineHeight: '1.6', color: 'var(--text-ink)' }}
-            >
-              {[
-                'You are seeking information voluntarily.',
-                'There has been no solicitation.',
-                'Information is for informational purposes only.',
-                'No lawyer-client relationship is created.',
-                'No liability arises from use of this site.',
-                'Legal advice must be sought independently.',
-                'You agree to the Privacy Policy.',
-              ].map((item, i) => (
-                <motion.li
+            <p className="mt-6 text-[17px] leading-[1.6] text-ink">
+              By continuing, you confirm that:
+            </p>
+
+            <ol className="list-none p-0 mt-4 mb-6">
+              {confirmationItems.map((item, i) => (
+                <li
                   key={i}
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.3 + i * 0.04, duration: 0.4 }}
-                  className="flex items-start gap-3 text-left"
+                  className={`flex items-start gap-5 py-[14px] border-t border-mist text-[17px] leading-[1.6] text-slate ${
+                    i === confirmationItems.length - 1 ? 'border-b border-mist' : ''
+                  }`}
                 >
-                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: '#98A1BC' }} />
-                  <span className="text-slate text-sm">{item}</span>
-                </motion.li>
+                  <span className="font-medium text-ink shrink-0">{i + 1}</span>
+                  <span>{item}</span>
+                </li>
               ))}
-            </ul>
+            </ol>
 
-            {/* Buttons */}
-            <div className="flex justify-center gap-4">
-              <button
-                onClick={handleDisagree}
-                className="px-8 py-3.5 text-[12px] font-semibold uppercase tracking-[0.1em] transition-all duration-300 rounded-none cursor-pointer"
-                style={{ border: '1px solid var(--border-ui)', color: 'var(--text-slate)', background: 'transparent' }}
-                onMouseEnter={(e) => { e.target.style.borderColor = 'var(--text-ink)'; e.target.style.color = 'var(--text-ink)'; }}
-                onMouseLeave={(e) => { e.target.style.borderColor = 'var(--border-ui)'; e.target.style.color = 'var(--text-slate)'; }}
+            <p className="text-[17px] leading-[1.6] text-slate">
+              Read our{' '}
+              <Link
+                to="/privacy-policy"
+                className="underline text-slate hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
               >
-                Disagree
+                Privacy Policy
+              </Link>
+              .
+            </p>
+
+            <div className="flex flex-wrap gap-4 mt-8">
+              <button
+                ref={firstFocusRef}
+                type="button"
+                onClick={handleAgree}
+                className="btn-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              >
+                I agree and continue
               </button>
               <button
-                onClick={handleAgree}
-                className="px-10 py-3.5 text-[12px] font-semibold uppercase tracking-[0.1em] transition-all duration-300 rounded-none cursor-pointer"
-                style={{ background: 'var(--accent)', color: '#F4EBD3', border: 'none' }}
-                onMouseEnter={(e) => { e.target.style.background = 'var(--accent-hover)'; e.target.style.transform = 'translateY(-1px)'; }}
-                onMouseLeave={(e) => { e.target.style.background = 'var(--accent)'; e.target.style.transform = 'translateY(0)'; }}
+                type="button"
+                onClick={handleDisagree}
+                className="btn-outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
               >
-                I Agree
+                Leave site
               </button>
             </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+          </div>
+        </section>
+      </main>
+    </div>
   );
 };
 
