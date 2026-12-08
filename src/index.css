@@ -164,6 +164,9 @@
     line-height: 1.2;
     text-transform: uppercase;
     letter-spacing: 0.2em;
+  }
+
+  :where(.type-eyebrow, .label) {
     color: #213555;
   }
 

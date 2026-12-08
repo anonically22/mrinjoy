@@ -33,7 +33,7 @@ const Navbar = ({ delayReveal = 0 }) => {
             onClick={closeMenu}
             className="flex items-center gap-3 select-none hover:opacity-80 transition-opacity focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy"
           >
-            <Logo variant="horizontal" size={32} />
+            <Logo variant="horizontal" size={36} />
           </Link>
 
           {/* Right: Menu button (label rolls, lines become a cross) */}

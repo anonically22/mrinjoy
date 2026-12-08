@@ -35,7 +35,7 @@ const LoadingScreen = ({ onComplete, skip = false }) => {
         transition={{ duration: 0.2 }}
         className="fixed inset-0 z-[150] flex items-center justify-center bg-navy-deep text-cream pointer-events-none"
       >
-        <Logo variant="icon" size={56} inverted={true} />
+        <Logo variant="icon" size={64} inverted={true} />
       </Motion.div>
     );
   }
@@ -56,7 +56,7 @@ const LoadingScreen = ({ onComplete, skip = false }) => {
         className="relative w-44 h-44 flex items-center justify-center border border-sand/20"
       >
         <CornerMarkers tone="sand" className="!inset-2" />
-        <Logo variant="icon" size={56} inverted={true} />
+        <Logo variant="icon" size={64} inverted={true} />
       </Motion.div>
     </Motion.div>
   );

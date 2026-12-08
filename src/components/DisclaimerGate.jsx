@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import RollButton from './RollButton';
 import LinkUnderline from './LinkUnderline';
+import { Logo } from './Logo';
 
 const STORAGE_KEY = 'mrinjoy_disclaimer_accepted';
 
@@ -86,10 +87,13 @@ const DisclaimerGate = ({ onAccept }) => {
       <main className="grid grid-cols-1 md:grid-cols-[2fr_3fr] min-h-screen w-full">
         {/* Left identity panel */}
         <aside className="bg-navy text-cream p-6 md:p-14 flex flex-col justify-between min-w-0">
-          <div className="font-display font-light text-[clamp(32px,4vw,56px)] leading-[1.05] text-cream">
-            MRINJOY
-            <br />
-            Partners
+          <div>
+            <Logo variant="icon" size={44} inverted={true} className="mb-5" />
+            <div className="font-display font-bold text-[clamp(32px,4vw,56px)] leading-[1.05] text-cream">
+              MRINJOY
+              <br />
+              Partners
+            </div>
           </div>
           <span className="hidden md:block type-body text-sand">
             Intellectual property law

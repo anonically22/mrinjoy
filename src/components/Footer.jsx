@@ -21,11 +21,11 @@ const Footer = () => {
       <div className="bg-navy text-cream pt-20 pb-12 font-body">
         <div className="max-w-[1400px] mx-auto px-6 md:px-10 lg:px-16 w-full flex flex-col justify-between">
           {/* Top: Columns */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-10 lg:gap-8 pb-16">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-[1fr_0.95fr_0.9fr_0.9fr_1.35fr] gap-10 lg:gap-8 pb-16">
             {/* Logo Column */}
             <div className="sm:col-span-2 lg:col-span-1 min-w-0">
               <Link to="/" className="inline-block select-none hover:opacity-80 transition-opacity mb-4">
-                <Logo variant="horizontal" size={28} inverted={true} />
+                <Logo variant="horizontal" size={34} inverted={true} />
               </Link>
               <p className="text-cream text-[15px] leading-relaxed max-w-[240px]">
                 Securing and enforcing intangible assets across India.
@@ -103,8 +103,8 @@ const Footer = () => {
                 <li className="flex items-start gap-3 min-w-0">
                   <Mail size={16} className="text-sand mt-1 shrink-0" />
                   <div className="min-w-0">
-                    <ProtectedMailto email="mrinjoypartners@gmail.com" className="text-[15px] text-cream hover:underline underline-offset-4 block mb-1 break-all" />
-                    <ProtectedMailto email="anirbaandsarkar@gmail.com" className="text-[15px] text-cream hover:underline underline-offset-4 block break-all" />
+                    <ProtectedMailto email="mrinjoypartners@gmail.com" className="text-[15px] text-cream hover:underline underline-offset-4 block mb-1 break-words" />
+                    <ProtectedMailto email="anirbaandsarkar@gmail.com" className="text-[15px] text-cream hover:underline underline-offset-4 block break-words" />
                   </div>
                 </li>
                 <li className="flex items-center gap-3">
