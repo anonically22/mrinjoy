@@ -2,7 +2,7 @@ import { motion as Motion, useReducedMotion } from 'framer-motion';
 import Section from '../components/Section';
 import SEOHead from '../seo/SEOHead';
 import EditorialIndexRow from '../components/EditorialIndexRow';
-import RevealText from '../components/RevealText';
+import MaskReveal from '../components/MaskReveal';
 
 const services = [
   {
@@ -57,7 +57,7 @@ const PracticeAreas = () => {
       <Section className="min-h-[55vh] flex flex-col justify-center relative !pt-36 !pb-20 border-b border-sand">
         <div className="max-w-4xl mx-auto text-center">
           <span className="type-eyebrow uppercase block mb-6 text-blue">Our Practice</span>
-          <RevealText
+          <MaskReveal
             as="h1"
             mode="mount"
             className="type-display tracking-tight mb-8 text-navy"

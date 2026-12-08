@@ -3,7 +3,7 @@ import { ArrowLeft } from 'lucide-react';
 import Section from '../components/Section';
 import SEOHead from '../seo/SEOHead';
 import ProtectedMailto from '../components/ProtectedMailto';
-import RevealText from '../components/RevealText';
+import MaskReveal from '../components/MaskReveal';
 import LinkUnderline from '../components/LinkUnderline';
 
 const Disclaimer = () => {
@@ -31,7 +31,7 @@ const Disclaimer = () => {
 
         <div>
           <span className="type-eyebrow uppercase block mb-4 text-blue">Legal</span>
-          <RevealText
+          <MaskReveal
             as="h1"
             mode="mount"
             className="type-display tracking-tight mb-12 text-navy"

@@ -3,7 +3,7 @@ import { motion as Motion, useReducedMotion } from 'framer-motion';
 
 const EASE = [0.22, 1, 0.36, 1];
 
-const RevealText = ({
+const MaskReveal = ({
   lines,
   children,
   as = 'div',
@@ -11,7 +11,8 @@ const RevealText = ({
   lineClassName = '',
   mode = 'scroll', // 'scroll' | 'mount'
   delay = 0,
-  stagger = 0.08,
+  stagger = 0.06,
+  duration = 0.3,
 }) => {
   const shouldReduceMotion = useReducedMotion();
   const contentLines = lines || (Array.isArray(children) ? children : [children]);
@@ -20,7 +21,7 @@ const RevealText = ({
     as,
     { className },
     contentLines.map((line, i) => (
-      <span key={i} className={`block overflow-hidden ${lineClassName}`}>
+      <span key={i} className={`block overflow-hidden pb-[0.12em] -mb-[0.12em] ${lineClassName}`}>
         {shouldReduceMotion ? (
           <span className="block">{line}</span>
         ) : (
@@ -34,7 +35,7 @@ const RevealText = ({
                   viewport: { once: true, margin: '-40px' },
                 })}
             transition={{
-              duration: 0.7,
+              duration,
               delay: delay + i * stagger,
               ease: EASE,
             }}
@@ -47,4 +48,4 @@ const RevealText = ({
   );
 };
 
-export default RevealText;
+export default MaskReveal;

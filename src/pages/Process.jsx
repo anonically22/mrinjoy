@@ -3,7 +3,7 @@ import { motion as Motion, useScroll, useTransform, useReducedMotion } from 'fra
 import Section from '../components/Section';
 import SEOHead from '../seo/SEOHead';
 import FAQItem from '../components/FAQItem';
-import RevealText from '../components/RevealText';
+import MaskReveal from '../components/MaskReveal';
 
 const steps = [
   {
@@ -82,7 +82,7 @@ const Process = () => {
       <Section className="min-h-[60vh] flex flex-col justify-center relative !pt-36 !pb-20 border-b border-sand">
         <div className="max-w-4xl">
           <span className="type-eyebrow uppercase block mb-6 text-blue">Methodology</span>
-          <RevealText as="h1" mode="mount" className="type-display tracking-tight mb-8 text-navy" lines={['Our process.']} />
+          <MaskReveal as="h1" mode="mount" className="type-display tracking-tight mb-8 text-navy" lines={['Our process.']} />
           <p className="type-lead text-blue max-w-[55ch]">
             A transparent, rigorous, and highly systematic approach to intellectual property protection.
           </p>
@@ -129,7 +129,7 @@ const Process = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           <div className="lg:col-span-5">
             <span className="type-eyebrow uppercase block mb-6 text-blue">What to Expect</span>
-            <RevealText as="h2" className="type-h2 mb-6 text-navy" lines={['Process FAQs']} />
+            <MaskReveal as="h2" className="type-h2 mb-6 text-navy" lines={['Process FAQs']} />
             <p className="type-body text-blue max-w-[40ch]">
               Common questions about our timelines, examination reports, and registry communications.
             </p>

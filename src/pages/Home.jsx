@@ -1,21 +1,49 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { motion as Motion, useInView, animate, useScroll, useTransform, useReducedMotion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import Section from '../components/Section';
 import SEOHead from '../seo/SEOHead';
 import { generateFaqSchema, organizationSchema, localBusinessSchema, SITE_URL, legalServiceSchema, breadcrumbSchema } from '../seo/seoConfig';
-import EditorialIndexRow from '../components/EditorialIndexRow';
+import PracticeCard from '../components/PracticeCard';
 import FAQItem from '../components/FAQItem';
-import RevealText from '../components/RevealText';
+import MaskReveal from '../components/MaskReveal';
 import RollButton from '../components/RollButton';
+import CornerMarkers from '../components/CornerMarkers';
+import LinkUnderline from '../components/LinkUnderline';
+
+const EASE = [0.22, 1, 0.36, 1];
 
 const services = [
-  { title: 'Trademark Registration', slug: 'trademark', desc: 'Register and defend your brand name, logo, and identity to build legal brand equity in India.' },
-  { title: 'Patent Filing', slug: 'patent', desc: 'Secure exclusive legal rights for your technology inventions and industrial processes.' },
-  { title: 'Copyright Registration', slug: 'copyright', desc: 'Protect creative expressions — including software code, writing, and digital artwork.' },
-  { title: 'Design Protection', slug: 'design', desc: 'Safeguard the unique visual appearance and industrial shape designs of your products.' },
-  { title: 'Web Design & Development', slug: 'web-development', desc: 'Custom tech solutions, high-performance websites, and digital product development.' },
-  { title: 'IP Consultation', slug: 'ip-consultation', desc: 'Receive expert advisory on IP audits, portfolio growth, and strategic licensing.' },
+  {
+    title: 'Trademark Registration',
+    slug: 'trademark',
+    subServices: ['Clearance Search', 'Registry Filing & Reply', 'Opposition & Renewal'],
+  },
+  {
+    title: 'Patent Filing',
+    slug: 'patent',
+    subServices: ['Prior Art Search', 'Specification Drafting', 'FER & Hearing Prosecution'],
+  },
+  {
+    title: 'Copyright Registration',
+    slug: 'copyright',
+    subServices: ['Software Source Code', 'Literary & Creative Works', 'Licensing & Enforcement'],
+  },
+  {
+    title: 'Design Protection',
+    slug: 'design',
+    subServices: ['Novelty Search', 'Visual Representations', 'Industrial Design Rights'],
+  },
+  {
+    title: 'Web Design & Development',
+    slug: 'web-development',
+    subServices: ['Digital Storefronts', 'Performance & SEO', 'Compliance Architecture'],
+  },
+  {
+    title: 'IP Consultation',
+    slug: 'ip-consultation',
+    subServices: ['Portfolio Audits', 'Commercialization Strategy', 'Licensing Advisory'],
+  },
 ];
 
 const steps = [
@@ -35,7 +63,7 @@ const faqs = [
 
 const TickerMarquee = () => (
   <div className="w-full py-5 border-y border-sand overflow-hidden bg-cream relative z-10">
-    <div className="marquee-track flex gap-8 whitespace-nowrap type-eyebrow uppercase text-blue">
+    <div className="marquee-track flex gap-8 whitespace-nowrap type-eyebrow text-blue">
       {[...Array(4)].map((_, i) => (
         <span key={i}>
           Trademark Registration · Patent Filing · Copyright Protection · Design IP · Web Development · IP Consultation ·{' '}
@@ -74,7 +102,7 @@ const AnimatedCounter = ({ value, label }) => {
 
   return (
     <div ref={inViewRef} className="editorial-card text-left">
-      <span ref={nodeRef} className="block font-display font-light text-[48px] lg:text-[56px] leading-none text-navy mb-4">
+      <span ref={nodeRef} className="block font-display font-bold text-[48px] lg:text-[56px] leading-none text-navy mb-4">
         {shouldReduceMotion ? value : `0${suffix}`}
       </span>
       <span className="type-eyebrow text-navy block">{label}</span>
@@ -82,14 +110,24 @@ const AnimatedCounter = ({ value, label }) => {
   );
 };
 
-const Home = () => {
+const Home = ({ runEntrance = false }) => {
   const [openFaq, setOpenFaq] = useState(null);
   const toggleFaq = useCallback((i) => setOpenFaq((p) => (p === i ? null : i)), []);
   const shouldReduceMotion = useReducedMotion();
-  const alreadyLoaded = sessionStorage.getItem('mrinjoy_loaded') === 'true';
+  const saveData = typeof navigator !== 'undefined' && navigator.connection?.saveData;
+  const instantHero = !runEntrance || shouldReduceMotion || saveData;
 
   const breadcrumbs = breadcrumbSchema([{ name: 'Home', url: SITE_URL }]);
 
+  // Hero full-width image parallax
+  const heroImgRef = useRef(null);
+  const { scrollYProgress: heroImgScroll } = useScroll({
+    target: heroImgRef,
+    offset: ['start end', 'end start'],
+  });
+  const heroImgY = useTransform(heroImgScroll, [0, 1], ['-8%', '0%']);
+
+  // Process timeline scroll setup
   const processRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: processRef,
@@ -100,10 +138,10 @@ const Home = () => {
 
   return (
     <Motion.main
-      initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
+      initial={instantHero ? { opacity: 0 } : { opacity: 1 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: shouldReduceMotion ? 0 : 0.25 }}
+      transition={{ duration: instantHero ? 0.2 : 0 }}
       className="bg-cream text-navy min-h-screen"
     >
       <SEOHead
@@ -113,38 +151,136 @@ const Home = () => {
         jsonLd={[organizationSchema, localBusinessSchema, generateFaqSchema(faqs), legalServiceSchema, breadcrumbs]}
       />
 
-      {/* ── HERO ── */}
-      <Section className="min-h-[90vh] flex flex-col justify-center relative !pt-36 !pb-20 overflow-hidden">
-        <div className="relative z-10 flex flex-col items-start max-w-5xl">
-          <span className="type-eyebrow uppercase block mb-8 text-blue">Intellectual Property Law Firm · India</span>
+      {/* ── HERO (newplan4 Phase 3 entrance) ── */}
+      <Section className="min-h-[92vh] flex flex-col justify-center relative !pt-32 !pb-20 overflow-hidden">
+        <CornerMarkers tone="navy" />
 
-          <RevealText
-            as="h1"
-            mode="mount"
-            delay={alreadyLoaded ? 0.05 : 0.25}
-            stagger={0.07}
-            className="type-display tracking-tight text-navy mb-8"
-            lines={[
-              'Protecting',
-              'What You',
-              <span key="create" className="type-display-accent">
-                Create.
-              </span>,
-            ]}
-          />
+        <div className="relative z-10 w-full">
+          <span className="type-eyebrow block mb-8 text-blue">Intellectual Property Law Firm · India</span>
 
-          <p className="type-lead text-blue mb-10 max-w-[55ch]">
-            Trademark · Patent · Copyright · Design — across India.
-          </p>
+          {/* Four headline parts: top left, top right, bottom left, bottom right */}
+          {/* 1.7–2.7s rise; 2.7–3.4s hold; 3.4–4.3s travel inward around slit-revealed hero image */}
+          <h1 className="sr-only">Protecting What You Create.</h1>
 
-          <div className="flex flex-col sm:flex-row gap-4">
-            <RollButton to="/contact" variant="primary">
-              Free Consultation <ArrowRight size={16} />
-            </RollButton>
-            <RollButton href="#services" variant="outline">
-              Explore Services
-            </RollButton>
+          <div aria-hidden="true" className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 items-center">
+            {/* Top Left */}
+            <Motion.div
+              className="md:col-span-6 overflow-hidden pb-2 -mb-2"
+              initial={instantHero ? { x: 0 } : { x: 0 }}
+              animate={instantHero ? { x: 0 } : { x: 12 }}
+              transition={{ delay: 3.4, duration: 0.9, ease: EASE }}
+            >
+              <Motion.span
+                initial={instantHero ? { y: '0%', opacity: 1 } : { y: '105%', opacity: 0 }}
+                animate={{ y: '0%', opacity: 1 }}
+                transition={instantHero ? { duration: 0.2 } : { delay: 1.7, duration: 0.45, ease: EASE }}
+                className="block type-display text-navy"
+              >
+                Protecting
+              </Motion.span>
+            </Motion.div>
+
+            {/* Top Right */}
+            <Motion.div
+              className="md:col-span-6 md:text-right overflow-hidden pb-2 -mb-2"
+              initial={instantHero ? { x: 0 } : { x: 0 }}
+              animate={instantHero ? { x: 0 } : { x: -12 }}
+              transition={{ delay: 3.4, duration: 0.9, ease: EASE }}
+            >
+              <Motion.span
+                initial={instantHero ? { y: '0%', opacity: 1 } : { y: '105%', opacity: 0 }}
+                animate={{ y: '0%', opacity: 1 }}
+                transition={instantHero ? { duration: 0.2 } : { delay: 1.95, duration: 0.45, ease: EASE }}
+                className="block type-display text-navy"
+              >
+                What
+              </Motion.span>
+            </Motion.div>
+
+            {/* Center Full-Width Image: opens from thin vertical slit (3.4–4.3s) + scroll parallax */}
+            <div ref={heroImgRef} className="md:col-span-12 my-4 md:my-6 reveal-image-wrap">
+              <Motion.div
+                initial={
+                  instantHero
+                    ? { clipPath: 'inset(0% 0% 0% 0%)' }
+                    : { clipPath: 'inset(0% 49.5% 0% 49.5%)' }
+                }
+                animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
+                transition={instantHero ? { duration: 0.2 } : { delay: 3.4, duration: 0.9, ease: EASE }}
+                className="w-full h-[220px] sm:h-[300px] md:h-[380px] overflow-hidden border border-navy/20"
+              >
+                <Motion.img
+                  src="/hero-architecture.jpg"
+                  alt="Travertine architectural colonnade in morning light"
+                  style={!shouldReduceMotion ? { y: heroImgY } : undefined}
+                  className="w-full h-[116%] object-cover"
+                />
+              </Motion.div>
+            </div>
+
+            {/* Bottom Left */}
+            <Motion.div
+              className="md:col-span-5 overflow-hidden pb-2 -mb-2"
+              initial={instantHero ? { x: 0 } : { x: 0 }}
+              animate={instantHero ? { x: 0 } : { x: 12 }}
+              transition={{ delay: 3.4, duration: 0.9, ease: EASE }}
+            >
+              <Motion.span
+                initial={instantHero ? { y: '0%', opacity: 1 } : { y: '105%', opacity: 0 }}
+                animate={{ y: '0%', opacity: 1 }}
+                transition={instantHero ? { duration: 0.2 } : { delay: 2.2, duration: 0.45, ease: EASE }}
+                className="block type-display text-navy"
+              >
+                You
+              </Motion.span>
+            </Motion.div>
+
+            {/* Bottom Right: italic Newsreader with sand band behind lower third */}
+            <Motion.div
+              className="md:col-span-7 md:text-right overflow-hidden pb-2 -mb-2"
+              initial={instantHero ? { x: 0 } : { x: 0 }}
+              animate={instantHero ? { x: 0 } : { x: -12 }}
+              transition={{ delay: 3.4, duration: 0.9, ease: EASE }}
+            >
+              <Motion.span
+                initial={instantHero ? { y: '0%', opacity: 1 } : { y: '105%', opacity: 0 }}
+                animate={{ y: '0%', opacity: 1 }}
+                transition={instantHero ? { duration: 0.2 } : { delay: 2.45, duration: 0.45, ease: EASE }}
+                className="block type-display text-navy"
+              >
+                <span className="type-display-accent">Create.</span>
+              </Motion.span>
+            </Motion.div>
           </div>
+
+          {/* Lead & Square CTAs with diagonal arrow */}
+          <div className="mt-10 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+            <p className="type-lead text-blue max-w-[48ch]">
+              Trademark · Patent · Copyright · Design — across India.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <RollButton to="/contact" variant="primary">
+                Free Consultation <ArrowUpRight size={16} />
+              </RollButton>
+              <RollButton href="#services" variant="outline">
+                Explore Services <ArrowUpRight size={16} />
+              </RollButton>
+            </div>
+          </div>
+
+          {/* 4.5s: Row of practice names appears */}
+          <Motion.div
+            initial={instantHero ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={instantHero ? { duration: 0.2 } : { delay: 4.5, duration: 0.35, ease: EASE }}
+            className="mt-10 pt-6 border-t border-sand flex flex-wrap gap-x-8 gap-y-3"
+          >
+            {services.map((svc) => (
+              <LinkUnderline key={svc.slug} to={`/${svc.slug}`} className="type-ui text-blue hover:text-navy">
+                {svc.title}
+              </LinkUnderline>
+            ))}
+          </Motion.div>
         </div>
       </Section>
 
@@ -164,33 +300,35 @@ const Home = () => {
         </div>
       </Section>
 
-      {/* ── FEATURED SERVICES (Editorial Index) ── */}
-      <Section id="services" className="bg-cream !py-24 md:!py-32">
+      {/* ── FEATURED SERVICES (Staggered PracticeCard Grid) ── */}
+      <Section id="services" className="bg-cream relative !py-24 md:!py-32">
+        <CornerMarkers tone="navy" />
         <div className="mb-14 flex flex-col items-start gap-4">
-          <span className="type-eyebrow uppercase block text-blue">Services</span>
-          <RevealText as="h2" className="type-h2 text-navy" lines={['Areas of practice']} />
+          <span className="type-eyebrow block text-blue">Services</span>
+          <MaskReveal as="h2" className="type-h2 text-navy" lines={['Areas of practice']} />
         </div>
 
-        <div className="flex flex-col">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
           {services.map((svc, i) => (
-            <EditorialIndexRow
-              key={svc.slug}
-              number={(i + 1).toString().padStart(2, '0')}
-              title={svc.title}
-              description={svc.desc}
-              to={`/${svc.slug}`}
-            />
+            <div key={svc.slug} className={i % 2 === 1 ? 'md:mt-10' : ''}>
+              <PracticeCard
+                number={(i + 1).toString().padStart(2, '0')}
+                title={svc.title}
+                subServices={svc.subServices}
+                to={`/${svc.slug}`}
+              />
+            </div>
           ))}
-          <div className="border-t border-sand w-full" />
         </div>
       </Section>
 
       {/* ── OUR APPROACH (bg-sand: navy text only for AA contrast) ── */}
-      <Section id="why-choose-us" className="bg-sand border-y border-navy/20">
+      <Section id="why-choose-us" className="bg-sand relative border-y border-navy/20">
+        <CornerMarkers tone="navy" />
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <div className="lg:col-span-7">
-            <span className="type-eyebrow uppercase block mb-6 text-navy">Our approach</span>
-            <RevealText
+            <span className="type-eyebrow block mb-6 text-navy">Our approach</span>
+            <MaskReveal
               as="h2"
               className="type-h2 mb-8 text-navy"
               lines={['Built for Innovators.', 'Trusted by Businesses.']}
@@ -207,7 +345,7 @@ const Home = () => {
                   'Cross-Disciplinary Technical Team',
                 ].map((point, i) => (
                   <li key={i} className="flex items-center gap-3 text-navy">
-                    <span className="w-1.5 h-1.5 bg-navy rounded-[2px] shrink-0" />
+                    <span className="w-1.5 h-1.5 bg-navy shrink-0" />
                     <span>{point}</span>
                   </li>
                 ))}
@@ -215,13 +353,13 @@ const Home = () => {
             </div>
             <div className="mt-10">
               <RollButton to="/about" variant="outline">
-                Learn More About Us
+                Learn More About Us <ArrowUpRight size={16} />
               </RollButton>
             </div>
           </div>
 
           <div className="lg:col-span-5">
-            <div className="bg-cream border-t border-navy rounded-[2px] p-8 md:p-12">
+            <div className="bg-cream border-t border-navy rounded-none p-8 md:p-12">
               <div className="flex flex-col gap-6">
                 {['Patent Strategy', 'Trademark Protection', 'Copyright Enforcement', 'IP Litigation'].map((w, i) => (
                   <div key={i} className="flex items-center gap-4">
@@ -230,7 +368,7 @@ const Home = () => {
                   </div>
                 ))}
                 <div className="mt-6 pt-6 border-t border-sand">
-                  <span className="type-eyebrow uppercase block text-blue">Est. 2022 — Serving clients across India.</span>
+                  <span className="type-eyebrow block text-blue">Est. 2022 — Serving clients across India.</span>
                 </div>
               </div>
             </div>
@@ -241,8 +379,8 @@ const Home = () => {
       {/* ── PROCESS SECTION ── */}
       <Section id="process" className="bg-cream overflow-hidden">
         <div className="mb-20 flex flex-col items-start gap-4">
-          <span className="type-eyebrow uppercase block text-blue">Methodology</span>
-          <RevealText as="h2" className="type-h2 text-navy" lines={['Our process']} />
+          <span className="type-eyebrow block text-blue">Methodology</span>
+          <MaskReveal as="h2" className="type-h2 text-navy" lines={['Our process']} />
         </div>
 
         <div ref={processRef} className="relative max-w-5xl mx-auto">
@@ -257,7 +395,7 @@ const Home = () => {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-6 relative z-10">
             {steps.map((s, i) => (
               <div key={i} className="flex flex-row md:flex-col items-start gap-6 md:gap-0">
-                <div className="shrink-0 w-12 h-12 md:mb-8 rounded-[2px] bg-sand border border-navy flex items-center justify-center type-index text-navy z-10">
+                <div className="shrink-0 w-12 h-12 md:mb-8 rounded-none bg-sand border border-navy flex items-center justify-center type-index text-navy z-10">
                   {s.num}
                 </div>
                 <div>
@@ -274,8 +412,8 @@ const Home = () => {
       <Section id="faq" className="bg-sand border-t border-navy/20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           <div className="lg:col-span-4 lg:sticky lg:top-28 self-start">
-            <span className="type-eyebrow uppercase block mb-6 text-navy">FAQ</span>
-            <RevealText as="h2" className="type-h2 mb-6 text-navy" lines={['Frequently Asked Questions']} />
+            <span className="type-eyebrow block mb-6 text-navy">FAQ</span>
+            <MaskReveal as="h2" className="type-h2 mb-6 text-navy" lines={['Frequently Asked Questions']} />
             <p className="type-body text-navy max-w-[40ch]">
               Find answers to the most common questions about intellectual property protection in India.
             </p>
@@ -292,16 +430,17 @@ const Home = () => {
       </Section>
 
       {/* ── CONTACT CTA SECTION ── */}
-      <Section className="bg-cream border-t border-sand !py-28">
+      <Section className="bg-cream relative border-t border-sand !py-28">
+        <CornerMarkers tone="navy" />
         <div className="max-w-4xl mx-auto text-center">
-          <span className="type-eyebrow uppercase block mb-6 text-blue">Ready to Start?</span>
-          <RevealText
+          <span className="type-eyebrow block mb-6 text-blue">Ready to Start?</span>
+          <MaskReveal
             as="h2"
             className="type-h2 mb-8 text-navy"
             lines={['Protect Your Intellectual Property Today']}
           />
           <RollButton to="/contact" variant="primary">
-            Schedule a Free Consultation <ArrowRight size={16} />
+            Schedule a Free Consultation <ArrowUpRight size={16} />
           </RollButton>
         </div>
       </Section>

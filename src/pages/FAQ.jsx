@@ -5,7 +5,7 @@ import Section from '../components/Section';
 import SEOHead from '../seo/SEOHead';
 import { generateFaqSchema } from '../seo/seoConfig';
 import FAQItem from '../components/FAQItem';
-import RevealText from '../components/RevealText';
+import MaskReveal from '../components/MaskReveal';
 
 const faqCategories = [
   {
@@ -84,7 +84,7 @@ const FAQ = () => {
       <Section className="min-h-[55vh] flex flex-col justify-center relative !pt-36 !pb-20 border-b border-sand">
         <div className="max-w-4xl mx-auto text-center">
           <span className="type-eyebrow uppercase block mb-6 text-blue">Knowledge Base</span>
-          <RevealText
+          <MaskReveal
             as="h1"
             mode="mount"
             className="type-display tracking-tight mb-10 text-navy"

@@ -1,7 +1,8 @@
 import { motion as Motion, useReducedMotion } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
 import Section from '../components/Section';
 import SEOHead from '../seo/SEOHead';
-import RevealText from '../components/RevealText';
+import MaskReveal from '../components/MaskReveal';
 import RollButton from '../components/RollButton';
 
 const About = () => {
@@ -25,7 +26,7 @@ const About = () => {
       <Section className="min-h-[65vh] flex flex-col justify-center relative !pt-36 !pb-20 border-b border-sand">
         <div className="max-w-4xl">
           <span className="type-eyebrow uppercase block mb-6 text-blue">About MRINJOY Partners</span>
-          <RevealText
+          <MaskReveal
             as="h1"
             mode="mount"
             className="type-display tracking-tight mb-8 text-navy"
@@ -68,7 +69,7 @@ const About = () => {
       <Section className="!py-24 md:!py-32 bg-cream">
         <div className="mb-14">
           <span className="type-eyebrow uppercase block mb-4 text-blue">Core Principles</span>
-          <RevealText as="h2" className="type-h2 text-navy" lines={['Our Values']} />
+          <MaskReveal as="h2" className="type-h2 text-navy" lines={['Our Values']} />
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
@@ -99,7 +100,7 @@ const About = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
           <div className="lg:col-span-5">
             <span className="type-eyebrow uppercase block mb-6 text-navy">Development &amp; IP</span>
-            <RevealText
+            <MaskReveal
               as="h2"
               className="type-h2 mb-6 text-navy"
               lines={[
@@ -135,7 +136,7 @@ const About = () => {
               </p>
               <div>
                 <RollButton to="/developer" variant="primary">
-                  View Portfolio
+                  View Portfolio <ArrowUpRight size={16} />
                 </RollButton>
               </div>
             </div>

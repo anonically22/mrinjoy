@@ -1,11 +1,11 @@
 import { motion as Motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { Calendar, Clock, ChevronRight } from 'lucide-react';
+import { Calendar, Clock, ArrowUpRight } from 'lucide-react';
 import Section from '../components/Section';
 import SEOHead from '../seo/SEOHead';
 import { blogPosts } from '../data/blogPosts';
 import { SITE_URL, breadcrumbSchema } from '../seo/seoConfig';
-import RevealText from '../components/RevealText';
+import MaskReveal from '../components/MaskReveal';
 
 const BlogIndex = () => {
   const shouldReduceMotion = useReducedMotion();
@@ -32,8 +32,8 @@ const BlogIndex = () => {
 
       <Section className="min-h-[50vh] flex flex-col justify-end relative !pt-36 !pb-20 border-b border-sand">
         <div className="max-w-4xl">
-          <span className="type-eyebrow uppercase block mb-6 text-blue">IP Insights</span>
-          <RevealText
+          <span className="type-eyebrow block mb-6 text-blue">IP Insights</span>
+          <MaskReveal
             as="h1"
             mode="mount"
             className="type-display tracking-tight mb-8 text-navy"
@@ -55,15 +55,21 @@ const BlogIndex = () => {
             <Link
               key={post.id}
               to={`/blog/${post.slug}`}
-              className="group block h-full bg-cream border-t border-navy rounded-[2px] p-8 md:p-10 hover:border-blue transition-colors duration-300"
+              className="group block h-full bg-cream border-t border-navy rounded-none p-8 md:p-10 hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy transition-colors duration-300"
             >
-              <div className="flex items-center gap-4 text-blue type-index mb-5">
-                <span className="flex items-center gap-2">
-                  <Calendar size={14} /> {post.publishDate}
-                </span>
-                <span>·</span>
-                <span className="flex items-center gap-2">
-                  <Clock size={14} /> {post.readingTime}
+              <div className="flex items-center justify-between gap-4 mb-5">
+                <div className="flex items-center gap-4 text-blue type-index">
+                  <span className="flex items-center gap-2">
+                    <Calendar size={14} /> {post.publishDate}
+                  </span>
+                  <span>·</span>
+                  <span className="flex items-center gap-2">
+                    <Clock size={14} /> {post.readingTime}
+                  </span>
+                </div>
+                {/* Small label appearing on hover / focus */}
+                <span className="type-eyebrow text-[11px] bg-navy text-cream px-2.5 py-1 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition-all duration-200">
+                  {post.category || 'Read'}
                 </span>
               </div>
 
@@ -76,7 +82,7 @@ const BlogIndex = () => {
               </p>
 
               <div className="flex items-center gap-2 type-ui text-navy">
-                Read Article <ChevronRight size={14} />
+                Read Article <ArrowUpRight size={15} />
               </div>
             </Link>
           ))}

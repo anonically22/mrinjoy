@@ -1,11 +1,11 @@
 import { useState, useRef } from 'react';
 import { motion as Motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, AlertCircle, CheckCircle } from 'lucide-react';
+import { ArrowUpRight, AlertCircle, CheckCircle } from 'lucide-react';
 import Section from '../components/Section';
 import SEOHead from '../seo/SEOHead';
 import { checkRateLimit } from '../utils/rateLimiter';
 import ProtectedMailto from '../components/ProtectedMailto';
-import RevealText from '../components/RevealText';
+import MaskReveal from '../components/MaskReveal';
 import RollButton from '../components/RollButton';
 
 const MSG_MIN_LENGTH = 20;
@@ -156,7 +156,7 @@ const Contact = () => {
           <div className="space-y-12">
             <div>
               <span className="type-eyebrow uppercase block mb-6 text-blue">Contact</span>
-              <RevealText
+              <MaskReveal
                 as="h1"
                 mode="mount"
                 className="type-display tracking-tight mb-6 text-navy"
@@ -201,7 +201,7 @@ const Contact = () => {
                     Thank you. Your inquiry has been prepared successfully.
                   </p>
                   <RollButton variant="primary" onClick={resetForm}>
-                    Send Another Message <ArrowRight size={16} />
+                    Send Another Message <ArrowUpRight size={16} />
                   </RollButton>
                 </div>
               )}
@@ -216,7 +216,7 @@ const Contact = () => {
                     Something went wrong. Please try again or contact us directly.
                   </p>
                   <RollButton variant="primary" onClick={resetForm}>
-                    Try Again <ArrowRight size={16} />
+                    Try Again <ArrowUpRight size={16} />
                   </RollButton>
                 </div>
               )}
@@ -397,7 +397,7 @@ const Contact = () => {
                       'Sending...'
                     ) : (
                       <>
-                        Send Message <ArrowRight size={16} />
+                        Send Message <ArrowUpRight size={16} />
                       </>
                     )}
                   </RollButton>

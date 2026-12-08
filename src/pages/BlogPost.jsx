@@ -6,7 +6,7 @@ import Section from '../components/Section';
 import SEOHead from '../seo/SEOHead';
 import { blogPosts } from '../data/blogPosts';
 import { SITE_URL, breadcrumbSchema, organizationSchema } from '../seo/seoConfig';
-import RevealText from '../components/RevealText';
+import MaskReveal from '../components/MaskReveal';
 import LinkUnderline from '../components/LinkUnderline';
 
 const BlogPost = () => {
@@ -74,7 +74,7 @@ const BlogPost = () => {
             </span>
           </div>
 
-          <RevealText
+          <MaskReveal
             as="h1"
             mode="mount"
             className="type-h2 text-[clamp(36px,5vw,56px)] tracking-tight mb-8 text-navy"

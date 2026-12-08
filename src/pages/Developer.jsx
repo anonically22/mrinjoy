@@ -1,9 +1,9 @@
 import { motion as Motion, useReducedMotion } from 'framer-motion';
-import { Mail, ExternalLink, Github } from 'lucide-react';
+import { Mail, ArrowUpRight, Github } from 'lucide-react';
 import Section from '../components/Section';
 import SEOHead from '../seo/SEOHead';
 import ProtectedMailto from '../components/ProtectedMailto';
-import RevealText from '../components/RevealText';
+import MaskReveal from '../components/MaskReveal';
 import RollButton from '../components/RollButton';
 
 const Developer = () => {
@@ -31,7 +31,7 @@ const Developer = () => {
             <h2 className="type-h3 text-blue mb-3">
               Designed &amp; Developed by
             </h2>
-            <RevealText
+            <MaskReveal
               as="h1"
               mode="mount"
               className="type-display mb-6 text-navy"
@@ -45,10 +45,10 @@ const Developer = () => {
 
           <div className="flex flex-wrap justify-center gap-4">
             <RollButton href="https://anirbaansarkar.vercel.app" external variant="primary">
-              Formal Portfolio <ExternalLink className="w-4 h-4" />
+              Formal Portfolio <ArrowUpRight className="w-4 h-4" />
             </RollButton>
             <RollButton href="https://anonical.vercel.app" external variant="outline">
-              Web Design Studio (anonically22) <ExternalLink className="w-4 h-4" />
+              Web Design Studio (anonically22) <ArrowUpRight className="w-4 h-4" />
             </RollButton>
           </div>
         </div>

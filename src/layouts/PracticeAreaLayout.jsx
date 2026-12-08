@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { motion as Motion, useReducedMotion } from 'framer-motion';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import Section from '../components/Section';
 import SEOHead from '../seo/SEOHead';
 import { SITE_URL, breadcrumbSchema } from '../seo/seoConfig';
 import EditorialIndexRow from '../components/EditorialIndexRow';
 import FAQItem from '../components/FAQItem';
-import RevealText from '../components/RevealText';
+import MaskReveal from '../components/MaskReveal';
 import RollButton from '../components/RollButton';
 import LinkUnderline from '../components/LinkUnderline';
 
@@ -68,7 +68,7 @@ const PracticeAreaLayout = ({
 
         <div className="max-w-4xl">
           <span className="type-eyebrow uppercase block mb-6 text-blue">{eyebrow}</span>
-          <RevealText
+          <MaskReveal
             as="h1"
             mode="mount"
             className="type-display tracking-tight mb-8 text-navy"
@@ -76,7 +76,7 @@ const PracticeAreaLayout = ({
           />
           <p className="type-lead text-blue max-w-[55ch] mb-10">{tagline}</p>
           <RollButton to="/contact" variant="primary">
-            Get Started <ArrowRight size={16} />
+            Get Started <ArrowUpRight size={16} />
           </RollButton>
         </div>
       </Section>
@@ -179,11 +179,11 @@ const PracticeAreaLayout = ({
             </div>
           )}
 
-          <div className="text-center bg-cream border-t border-navy rounded-[2px] p-10 md:p-14">
+          <div className="text-center bg-cream border-t border-navy rounded-none p-10 md:p-14">
             <span className="type-eyebrow uppercase block mb-4 text-blue">Ready to Start?</span>
-            <RevealText as="h2" className="type-h2 mb-8 text-navy" lines={[`Secure Your ${eyebrow}`]} />
+            <MaskReveal as="h2" className="type-h2 mb-8 text-navy" lines={[`Secure Your ${eyebrow}`]} />
             <RollButton to="/contact" variant="primary">
-              Schedule a Free Consultation <ArrowRight size={16} />
+              Schedule a Free Consultation <ArrowUpRight size={16} />
             </RollButton>
           </div>
         </div>

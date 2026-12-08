@@ -1,9 +1,9 @@
 import { motion as Motion, useReducedMotion } from 'framer-motion';
-import { MapPin } from 'lucide-react';
+import { MapPin, ArrowUpRight } from 'lucide-react';
 import Section from '../components/Section';
 import SEOHead from '../seo/SEOHead';
 import { SITE_URL, breadcrumbSchema } from '../seo/seoConfig';
-import RevealText from '../components/RevealText';
+import MaskReveal from '../components/MaskReveal';
 import RollButton from '../components/RollButton';
 
 const LocationServiceLayout = ({
@@ -57,7 +57,7 @@ const LocationServiceLayout = ({
           <span className="inline-flex items-center gap-2 type-eyebrow uppercase mb-6 text-blue">
             <MapPin size={14} /> Local Expertise
           </span>
-          <RevealText
+          <MaskReveal
             as="h1"
             mode="mount"
             className="type-display tracking-tight mb-8 text-navy"
@@ -69,7 +69,7 @@ const LocationServiceLayout = ({
           />
           <p className="type-lead text-blue max-w-[55ch] mb-10">{tagline}</p>
           <RollButton to="/contact" variant="primary">
-            Book a Local Consultation
+            Book a Local Consultation <ArrowUpRight size={16} />
           </RollButton>
         </div>
       </Section>

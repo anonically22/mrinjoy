@@ -36,7 +36,7 @@ const NoticeBanner = () => {
           animate={{ opacity: 1, y: 0 }}
           exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
           transition={{ duration: shouldReduceMotion ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed bottom-6 left-6 right-6 md:left-auto md:right-8 md:bottom-8 md:w-[380px] z-50 bg-sand text-navy border-t border-navy border border-sand rounded-[2px] p-6"
+          className="fixed bottom-6 left-6 right-6 md:left-auto md:right-8 md:bottom-8 md:w-[380px] z-50 bg-sand text-navy border-t border-navy border border-sand rounded-none p-6"
         >
           <div className="flex items-start justify-between mb-3">
             <h3 className="type-h3 text-navy">Site notice</h3>
