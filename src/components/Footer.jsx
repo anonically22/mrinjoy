@@ -12,9 +12,9 @@ const Footer = () => {
     <footer className="bg-slate text-cream pt-20 pb-12 font-body border-t border-mist">
       <div className="max-w-[1400px] mx-auto px-6 md:px-10 lg:px-16 w-full flex flex-col justify-between">
         {/* Top: Columns */}
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-12 lg:gap-8 pb-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-10 lg:gap-8 pb-16">
           {/* Logo Column */}
-          <div className="col-span-2 lg:col-span-1">
+          <div className="sm:col-span-2 lg:col-span-1 min-w-0">
             <Link to="/" className="inline-block select-none hover:opacity-80 transition-opacity mb-4">
               <Logo variant="horizontal" size={28} inverted={true} />
             </Link>
@@ -97,11 +97,11 @@ const Footer = () => {
           <div className="space-y-5">
             <h4 className="font-body text-[14px] text-cream font-medium">Connect</h4>
             <ul className="space-y-4">
-              <li className="flex items-start gap-3">
+              <li className="flex items-start gap-3 min-w-0">
                 <Mail size={16} className="text-cream mt-1 shrink-0" />
-                <div>
-                  <ProtectedMailto email="mrinjoypartners@gmail.com" className="text-[15px] text-cream hover:underline underline-offset-4 block mb-1" />
-                  <ProtectedMailto email="anirbaandsarkar@gmail.com" className="text-[15px] text-cream hover:underline underline-offset-4 block" />
+                <div className="min-w-0">
+                  <ProtectedMailto email="mrinjoypartners@gmail.com" className="text-[15px] text-cream hover:underline underline-offset-4 block mb-1 break-all" />
+                  <ProtectedMailto email="anirbaandsarkar@gmail.com" className="text-[15px] text-cream hover:underline underline-offset-4 block break-all" />
                 </div>
               </li>
               <li className="flex items-center gap-3">
@@ -157,7 +157,7 @@ const Footer = () => {
                 anonically22
               </a>
             </span>
-            <span className="hidden sm:inline text-mist">|</span>
+            <span className="hidden sm:inline text-cream" aria-hidden="true">|</span>
             <span>
               Developed by{' '}
               <a href="https://anirbaansarkar.vercel.app" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">

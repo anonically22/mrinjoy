@@ -1,6 +1,6 @@
 import { useState, useRef } from 'react';
 import { motion as Motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, Linkedin, AlertCircle, CheckCircle } from 'lucide-react';
+import { ArrowRight, AlertCircle, CheckCircle } from 'lucide-react';
 import Section from '../components/Section';
 import SEOHead from '../seo/SEOHead';
 import { checkRateLimit } from '../utils/rateLimiter';
@@ -174,15 +174,6 @@ const Contact = () => {
                   <span className="label block mb-3">Working Hours</span>
                   <p className="font-body text-[17px] text-ink">Mon–Fri, 10AM–6PM IST</p>
                 </div>
-              </div>
-
-              <div className="flex gap-4 pt-2">
-                <a
-                  href="#"
-                  className="w-11 h-11 border border-mist flex items-center justify-center text-slate hover:bg-slate hover:text-cream hover:border-slate transition-colors duration-200 rounded-[2px]"
-                >
-                  <Linkedin size={18} />
-                </a>
               </div>
             </div>
           </div>

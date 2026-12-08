@@ -81,11 +81,11 @@ const DisclaimerGate = ({ onAccept }) => {
       role="dialog"
       aria-modal="true"
       aria-labelledby="disclaimer-heading"
-      className="fixed inset-0 z-[200] overflow-y-auto bg-cream text-slate"
+      className="fixed inset-0 z-[200] overflow-y-auto overflow-x-hidden bg-cream text-slate"
     >
-      <main className="grid grid-cols-1 md:grid-cols-[2fr_3fr] min-h-screen">
+      <main className="grid grid-cols-1 md:grid-cols-[2fr_3fr] min-h-screen w-full">
         {/* Left identity panel */}
-        <aside className="bg-slate text-cream p-6 md:p-14 flex flex-col justify-between">
+        <aside className="bg-slate text-cream p-6 md:p-14 flex flex-col justify-between min-w-0">
           <div className="font-display font-normal text-[clamp(32px,4vw,56px)] leading-[1.05] text-cream">
             MRINJOY
             <br />
@@ -97,7 +97,7 @@ const DisclaimerGate = ({ onAccept }) => {
         </aside>
 
         {/* Right content panel */}
-        <section className="px-6 py-8 md:py-14 md:px-[clamp(24px,7vw,112px)] self-center w-full">
+        <section className="px-6 py-8 md:py-14 md:px-[clamp(24px,7vw,112px)] self-center w-full min-w-0">
           <div className="max-w-[560px] text-left">
             <h1
               id="disclaimer-heading"

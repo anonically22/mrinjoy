@@ -26,7 +26,7 @@ const services = [
   },
   {
     title: 'Brand Protection',
-    slug: 'brand',
+    slug: 'trademark',
     desc: 'Active digital and physical market monitoring, anti-counterfeiting strategies, and decisive cease and desist enforcement.',
   },
   {
@@ -70,7 +70,7 @@ const PracticeAreas = () => {
           <div className="flex flex-col">
             {services.map((svc, i) => (
               <EditorialIndexRow
-                key={svc.slug}
+                key={svc.title}
                 number={(i + 1).toString().padStart(2, '0')}
                 title={svc.title}
                 description={svc.desc}

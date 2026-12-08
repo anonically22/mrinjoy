@@ -61,7 +61,7 @@ const AppContent = () => {
       )}
 
       <div
-        className="flex flex-col min-h-screen relative transition-opacity duration-300"
+        className="flex flex-col min-h-screen relative overflow-x-hidden transition-opacity duration-300"
         style={{ opacity: showContent ? 1 : 0, pointerEvents: showContent ? 'auto' : 'none' }}
       >
         <Navbar />

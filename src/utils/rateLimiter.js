@@ -15,7 +15,7 @@ export const checkRateLimit = (actionKey, maxAttempts, timeWindowMs) => {
     history.push(now);
     localStorage.setItem(actionKey, JSON.stringify(history));
     return true; // Allowed
-  } catch (error) {
+  } catch {
     // If local storage fails (e.g. incognito mode), allow by default to not break functionality
     return true;
   }
