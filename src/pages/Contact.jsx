@@ -133,7 +133,7 @@ const Contact = () => {
 
   // Form field rule darkens to navy on focus (200ms)
   const inputBaseClass =
-    'w-full bg-cream border-b border-sand px-4 py-3.5 text-navy focus:outline-none focus:border-navy transition-colors duration-200 rounded-[2px] type-body';
+    'w-full bg-cream border-b border-blue/25 px-4 py-3.5 text-navy focus:outline-none focus:border-navy transition-colors duration-200 rounded-[2px] type-body';
   const errorClass = 'text-navy text-[14px] font-medium mt-2 block underline underline-offset-2';
 
   return (
@@ -173,14 +173,14 @@ const Contact = () => {
 
             <div className="space-y-10">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-                <div className="relative pl-6 border-l border-sand">
+                <div className="relative pl-6 border-l border-blue/25">
                   <span className="type-eyebrow uppercase block mb-3 text-blue">Contact Details</span>
                   <p className="type-body text-navy mb-2">+91 89106 40567</p>
                   <ProtectedMailto email="mrinjoypartners@gmail.com" className="type-body text-blue hover:text-navy underline underline-offset-4 mb-2 block" />
                   <ProtectedMailto email="anirbaandsarkar@gmail.com" className="type-body text-blue hover:text-navy underline underline-offset-4 block" />
                 </div>
 
-                <div className="relative pl-6 border-l border-sand">
+                <div className="relative pl-6 border-l border-blue/25">
                   <span className="type-eyebrow uppercase block mb-3 text-blue">Working Hours</span>
                   <p className="type-body text-navy">Mon–Fri, 10AM–6PM IST</p>
                 </div>
@@ -188,9 +188,9 @@ const Contact = () => {
             </div>
           </div>
 
-          {/* Right Column: Contact Form (bg-sand: navy text only for AA contrast) */}
+          {/* Right Column: Contact Form */}
           <div>
-            <div className="bg-sand border-t border-navy rounded-[2px] p-8 md:p-12">
+            <div className="bg-blue/[0.06] border-t border-navy rounded-[2px] p-8 md:p-12">
               {formState === 'success' && (
                 <div className="flex flex-col items-center justify-center text-center py-14">
                   <div className="w-14 h-14 rounded-[2px] bg-cream border border-navy flex items-center justify-center mb-6">
@@ -367,7 +367,7 @@ const Contact = () => {
                           aria-describedby={errors.consent ? 'error-consent' : undefined}
                           className="peer sr-only"
                         />
-                        <div className="w-5 h-5 border border-navy rounded-[2px] bg-cream peer-checked:bg-navy peer-checked:border-navy transition-colors duration-200 flex items-center justify-center peer-focus-visible:ring-2 peer-focus-visible:ring-navy peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-sand">
+                        <div className="w-5 h-5 border border-navy rounded-[2px] bg-cream peer-checked:bg-navy peer-checked:border-navy transition-colors duration-200 flex items-center justify-center peer-focus-visible:ring-2 peer-focus-visible:ring-navy peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-cream">
                           {formData.consent && (
                             <svg width="12" height="10" viewBox="0 0 12 10" fill="none" className="text-cream">
                               <path d="M1 5L4.5 8.5L11 1.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />

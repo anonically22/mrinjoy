@@ -54,7 +54,7 @@ const BlogPost = () => {
     >
       <SEOHead title={`${post.title} | MRINJOY Partners`} description={post.excerpt} path={`/blog/${post.slug}`} jsonLd={[breadcrumbs, articleSchema]} />
 
-      <Section className="!pt-36 !pb-12 border-b border-sand">
+      <Section className="!pt-36 !pb-12 border-b border-blue/25">
         <div className="max-w-3xl mx-auto">
           <LinkUnderline to="/blog" className="type-eyebrow uppercase text-blue hover:text-navy mb-10">
             <ArrowLeft size={14} className="inline mr-1" /> Back to Insights
@@ -83,7 +83,7 @@ const BlogPost = () => {
         </div>
       </Section>
 
-      <Section className="!py-16 bg-sand">
+      <Section className="!py-16 bg-blue/[0.06]">
         <div className="max-w-3xl mx-auto">
           <div
             className="prose max-w-none font-body text-navy leading-[1.7] text-[17px]

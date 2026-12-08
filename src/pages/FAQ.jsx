@@ -81,7 +81,7 @@ const FAQ = () => {
         jsonLd={[generateFaqSchema(faqCategories.flatMap((c) => c.questions))]}
       />
 
-      <Section className="min-h-[55vh] flex flex-col justify-center relative !pt-36 !pb-20 border-b border-sand">
+      <Section className="min-h-[55vh] flex flex-col justify-center relative !pt-36 !pb-20 border-b border-blue/25">
         <div className="max-w-4xl mx-auto text-center">
           <span className="type-eyebrow uppercase block mb-6 text-blue">Knowledge Base</span>
           <MaskReveal
@@ -102,7 +102,7 @@ const FAQ = () => {
               aria-label="Search frequently asked questions"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-sand border-b border-sand p-5 pl-14 text-navy placeholder:text-navy/70 type-body rounded-[2px] focus:outline-none focus:border-navy transition-colors duration-200"
+              className="w-full bg-blue/[0.06] border-b border-blue/25 p-5 pl-14 text-navy placeholder:text-navy/70 type-body rounded-[2px] focus:outline-none focus:border-navy transition-colors duration-200"
             />
             <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-navy" size={20} />
           </div>
@@ -115,7 +115,7 @@ const FAQ = () => {
             <div className="text-center text-blue type-body">No questions found matching your search.</div>
           ) : (
             filteredCategories.map((category, catIndex) => (
-              <div key={catIndex} className="bg-sand border-t border-navy rounded-[2px] p-8 md:p-12">
+              <div key={catIndex} className="bg-blue/[0.06] border-t border-navy rounded-[2px] p-8 md:p-12">
                 <div className="flex items-center gap-4 mb-8">
                   <span className="w-8 h-px bg-navy" />
                   <h2 className="type-h2 text-[28px] md:text-[34px] text-navy">
@@ -130,7 +130,7 @@ const FAQ = () => {
                         key={qIndex}
                         faq={faq}
                         index={qIndex}
-                        onSand={true}
+                        onNavy={false}
                         isOpen={openId === uniqueId}
                         onToggle={() => setOpenId(openId === uniqueId ? null : uniqueId)}
                       />

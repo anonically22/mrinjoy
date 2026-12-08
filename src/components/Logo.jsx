@@ -1,6 +1,6 @@
 const Monogram = ({ size = 48, className = '', inverted = false }) => {
   const mainColor = inverted ? '#F5EFE7' : 'currentColor';
-  const accentColor = inverted ? 'var(--color-sand)' : 'var(--color-blue)';
+  const accentColor = inverted ? 'rgba(245, 239, 231, 0.7)' : 'var(--color-blue)';
 
   return (
     <svg
@@ -44,7 +44,7 @@ const LogoText = ({ horizontal, inverted, hideText }) => {
       </span>
       <span
         className={`type-eyebrow uppercase text-[0.65em] tracking-[0.2em] leading-none mt-1 ${
-          inverted ? 'text-sand' : 'text-blue'
+          inverted ? 'text-cream/80' : 'text-blue'
         }`}
       >
         PARTNERS
@@ -62,7 +62,7 @@ export const Logo = ({ variant = 'primary', size = 48, className = '', inverted 
     return (
       <div className={`flex items-center ${className}`}>
         <Monogram size={size} className={inverted ? 'text-cream' : 'text-navy'} inverted={inverted} />
-        {!hideText && <div className="w-px h-8 bg-sand ml-4" />}
+        {!hideText && <div className={`w-px h-8 ml-4 ${inverted ? 'bg-cream/25' : 'bg-blue/25'}`} />}
         <LogoText horizontal={true} inverted={inverted} hideText={hideText} />
       </div>
     );

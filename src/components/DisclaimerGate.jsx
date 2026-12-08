@@ -95,7 +95,7 @@ const DisclaimerGate = ({ onAccept }) => {
               Partners
             </div>
           </div>
-          <span className="hidden md:block type-body text-sand">
+          <span className="hidden md:block type-body text-cream/85">
             Intellectual property law
           </span>
         </aside>
@@ -122,8 +122,8 @@ const DisclaimerGate = ({ onAccept }) => {
               {confirmationItems.map((item, i) => (
                 <li
                   key={i}
-                  className={`flex items-start gap-5 py-[14px] border-t border-sand type-body text-blue ${
-                    i === confirmationItems.length - 1 ? 'border-b border-sand' : ''
+                  className={`flex items-start gap-5 py-[14px] border-t border-blue/25 type-body text-blue ${
+                    i === confirmationItems.length - 1 ? 'border-b border-blue/25' : ''
                   }`}
                 >
                   <span className="type-index text-navy shrink-0 pt-1">{i + 1}</span>

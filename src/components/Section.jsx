@@ -20,9 +20,9 @@ const Section = ({
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
       className={`
-        w-full py-[100px] md:py-[120px] px-6 md:px-12 lg:px-16
-        ${borderTop ? 'border-t border-sand' : ''}
-        ${borderBottom ? 'border-b border-sand' : ''}
+        w-full py-[100px] md:py-[120px]
+        ${borderTop ? 'border-t border-blue/25' : ''}
+        ${borderBottom ? 'border-b border-blue/25' : ''}
         ${className}
       `}
       style={{
@@ -30,7 +30,7 @@ const Section = ({
         ...style,
       }}
     >
-      {fullWidth ? children : <div className="max-w-[1400px] mx-auto">{children}</div>}
+      {fullWidth ? children : <div className="wrap">{children}</div>}
     </Motion.section>
   );
 };

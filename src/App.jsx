@@ -6,6 +6,7 @@ import Footer from './components/Footer';
 import DisclaimerGate from './components/DisclaimerGate';
 import NoticeBanner from './components/NoticeBanner';
 import LoadingScreen from './components/LoadingScreen';
+import { Logo } from './components/Logo';
 import Home from './pages/Home';
 
 const About = lazy(() => import('./pages/About'));
@@ -36,71 +37,48 @@ const ScrollToTop = () => {
 };
 
 const AppContent = () => {
-  const [disclaimerAccepted, setDisclaimerAccepted] = useState(false);
-  const [alreadyLoaded] = useState(
-    () => sessionStorage.getItem('mrinjoy_loaded') === 'true'
+  const [disclaimerAccepted, setDisclaimerAccepted] = useState(
+    () => sessionStorage.getItem('mrinjoy_disclaimer_accepted') === 'true'
   );
-  const [loaderDone, setLoaderDone] = useState(() => alreadyLoaded);
-  const [skipped, setSkipped] = useState(false);
+  const [entered, setEntered] = useState(false);
   const location = useLocation();
 
   const handleDisclaimerAccept = useCallback(() => {
     setDisclaimerAccepted(true);
   }, []);
 
-  const handleLoaderComplete = useCallback(() => {
-    setLoaderDone(true);
+  const handleLoaderExit = useCallback(() => {
+    setEntered(true);
   }, []);
 
   const isHomePage = location.pathname === '/';
-
-  // Click or key press skips the home loader & entrance sequence
-  useEffect(() => {
-    if (!isHomePage || !disclaimerAccepted || alreadyLoaded || skipped) return;
-
-    const handleSkip = () => {
-      sessionStorage.setItem('mrinjoy_loaded', 'true');
-      setSkipped(true);
-      setLoaderDone(true);
-    };
-
-    const timer = setTimeout(() => {
-      window.addEventListener('click', handleSkip, { once: true });
-      window.addEventListener('keydown', handleSkip, { once: true });
-    }, 50);
-
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener('click', handleSkip);
-      window.removeEventListener('keydown', handleSkip);
-    };
-  }, [isHomePage, disclaimerAccepted, alreadyLoaded, skipped]);
-
   const showContent = !isHomePage || disclaimerAccepted;
-  const runHomeEntrance = isHomePage && disclaimerAccepted && !alreadyLoaded && !skipped;
 
   return (
     <>
       <ScrollToTop />
       {isHomePage && <DisclaimerGate onAccept={handleDisclaimerAccept} />}
 
-      {isHomePage && disclaimerAccepted && !loaderDone && (
-        <LoadingScreen onComplete={handleLoaderComplete} skip={skipped} />
+      {(isHomePage || entered) && disclaimerAccepted && (
+        <LoadingScreen
+          logo={<Logo variant="icon" size={96} inverted={true} />}
+          onExit={handleLoaderExit}
+        />
       )}
 
       {showContent && (
         <div className="flex flex-col min-h-screen relative overflow-x-hidden">
-          <Navbar delayReveal={runHomeEntrance ? 1.3 : 0} />
+          <Navbar />
           <AnimatePresence mode="wait">
             <Suspense
               fallback={
                 <div className="min-h-screen bg-cream flex items-center justify-center">
-                  <div className="w-6 h-6 border-2 border-sand border-t-navy rounded-none animate-spin" />
+                  <div className="w-6 h-6 border-2 border-blue/25 border-t-navy rounded-none animate-spin" />
                 </div>
               }
             >
               <Routes location={location} key={location.pathname}>
-                <Route path="/" element={<Home runEntrance={runHomeEntrance} />} />
+                <Route path="/" element={<Home start={entered} />} />
                 <Route path="/practice-areas" element={<PracticeAreas />} />
                 <Route path="/trademark" element={<Trademark />} />
                 <Route path="/patent" element={<Patent />} />

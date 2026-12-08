@@ -58,7 +58,7 @@ const PracticeAreaLayout = ({
       <SEOHead title={`${eyebrow} — MRINJOY Partners`} description={tagline} path={servicePath} jsonLd={[breadcrumbs, serviceSchema]} />
 
       {/* Hero Section */}
-      <Section className="min-h-[60vh] flex flex-col justify-center relative !pt-36 !pb-20 border-b border-sand">
+      <Section className="min-h-[60vh] flex flex-col justify-center relative !pt-36 !pb-20 border-b border-blue/25">
         <div className="mb-12">
           <LinkUnderline to="/practice-areas" className="type-eyebrow uppercase text-blue hover:text-navy">
             <ArrowLeft size={14} className="inline mr-1" />
@@ -81,8 +81,8 @@ const PracticeAreaLayout = ({
         </div>
       </Section>
 
-      {/* Main Content (bg-sand: navy text for AA contrast) */}
-      <Section className="!py-24 md:!py-32 bg-sand">
+      {/* Main Content */}
+      <Section className="!py-24 md:!py-32 bg-blue/[0.06]">
         <div className="max-w-4xl mx-auto space-y-24">
           {overview && (
             <div>
@@ -169,7 +169,7 @@ const PracticeAreaLayout = ({
                     key={i}
                     faq={faq}
                     index={i}
-                    onSand={true}
+                    onNavy={false}
                     isOpen={openFaq === i}
                     onToggle={() => setOpenFaq(openFaq === i ? null : i)}
                   />
@@ -190,7 +190,7 @@ const PracticeAreaLayout = ({
       </Section>
 
       {relatedServices.length > 0 && (
-        <Section className="bg-cream !py-24 border-t border-sand">
+        <Section className="bg-cream !py-24 border-t border-blue/25">
           <div className="max-w-5xl mx-auto">
             <span className="type-eyebrow uppercase block mb-10 text-blue">Related practice areas</span>
             <div className="flex flex-col">
@@ -203,7 +203,7 @@ const PracticeAreaLayout = ({
                   to={`/${svc.slug}`}
                 />
               ))}
-              <div className="border-t border-sand w-full" />
+              <div className="border-t border-blue/25 w-full" />
             </div>
           </div>
         </Section>

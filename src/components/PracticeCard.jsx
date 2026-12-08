@@ -7,7 +7,7 @@ const PracticeCard = ({ number, title, subServices = [], to, className = '' }) =
       to={to}
       className={`practice-card group block p-7 md:p-8 min-h-[290px] flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${className}`}
     >
-      {/* Sweeping sand fill starting from top-right arrow square (350ms) */}
+      {/* Sweeping blue tint fill starting from top-right arrow square (350ms) */}
       <span aria-hidden="true" className="practice-card-fill" />
 
       {/* Top row: 01 left, arrow in filled square top-right */}

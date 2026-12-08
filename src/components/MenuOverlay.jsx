@@ -73,12 +73,12 @@ const MenuOverlay = ({ isOpen, onClose, returnFocusRef }) => {
                   transition: { duration: 0.3, ease: EASE },
                 }
           }
-          className="fixed inset-0 z-[85] bg-navy text-cream pt-24 pb-12 px-6 md:px-12 lg:px-16 overflow-y-auto flex flex-col justify-between"
+          className="fixed inset-0 z-[85] bg-navy text-cream pt-24 pb-12 overflow-y-auto flex flex-col justify-between"
         >
-          <div className="max-w-[1400px] mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 my-auto py-8">
+          <div className="wrap grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 my-auto py-8">
             {/* Primary Navigation Links */}
             <nav aria-label="Main pages" className="lg:col-span-7 flex flex-col gap-3">
-              <span className="type-eyebrow text-sand mb-4 block">Navigation</span>
+              <span className="type-eyebrow text-cream/80 mb-4 block">Navigation</span>
               {primaryLinks.map((link, idx) => {
                 const isActive = location.pathname === link.href;
                 const dimmed = hoveredIdx !== null && hoveredIdx !== idx;
@@ -101,11 +101,11 @@ const MenuOverlay = ({ isOpen, onClose, returnFocusRef }) => {
                         onMouseLeave={() => setHoveredIdx(null)}
                         onFocus={() => setHoveredIdx(idx)}
                         onBlur={() => setHoveredIdx(null)}
-                        className={`roll-text-trigger inline-flex items-baseline gap-4 font-display font-bold text-[clamp(32px,5vw,56px)] leading-[1.1] tracking-tight transition-opacity duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sand ${
+                        className={`roll-text-trigger inline-flex items-baseline gap-4 font-display font-bold text-[clamp(32px,5vw,56px)] leading-[1.1] tracking-tight transition-opacity duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream ${
                           dimmed ? 'opacity-25' : 'opacity-100'
-                        } ${isActive ? 'text-sand' : 'text-cream'}`}
+                        } ${isActive ? 'text-cream underline underline-offset-8 decoration-1' : 'text-cream'}`}
                       >
-                        <span className="type-index text-sand">0{idx + 1}</span>
+                        <span className="type-index text-cream/75">0{idx + 1}</span>
                         <RollText text={link.label} />
                       </Link>
                     </Motion.div>
@@ -115,9 +115,9 @@ const MenuOverlay = ({ isOpen, onClose, returnFocusRef }) => {
             </nav>
 
             {/* One-tap Practice Areas & Direct Contact */}
-            <div className="lg:col-span-5 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-sand/30 pt-8 lg:pt-0 lg:pl-12">
+            <div className="lg:col-span-5 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-cream/25 pt-8 lg:pt-0 lg:pl-12">
               <div>
-                <span className="type-eyebrow text-sand mb-6 block">Practice Areas (One-Tap)</span>
+                <span className="type-eyebrow text-cream/80 mb-6 block">Practice Areas (One-Tap)</span>
                 <ul className="space-y-4">
                   {practiceLinks.map((sub, i) => (
                     <li key={sub.href} className="overflow-hidden">
@@ -134,7 +134,7 @@ const MenuOverlay = ({ isOpen, onClose, returnFocusRef }) => {
                           to={sub.href}
                           active={location.pathname === sub.href}
                           onClick={onClose}
-                          className="type-lead text-[19px] text-cream hover:text-sand"
+                          className="type-lead text-[19px] text-cream"
                         >
                           {sub.label}
                         </LinkUnderline>
@@ -144,12 +144,12 @@ const MenuOverlay = ({ isOpen, onClose, returnFocusRef }) => {
                 </ul>
               </div>
 
-              <div className="mt-10 pt-8 border-t border-sand/30 flex flex-col gap-3">
-                <span className="type-eyebrow text-sand">Direct</span>
+              <div className="mt-10 pt-8 border-t border-cream/25 flex flex-col gap-3">
+                <span className="type-eyebrow text-cream/80">Direct</span>
                 <Link
                   to="/contact"
                   onClick={onClose}
-                  className="inline-flex items-center gap-2 type-ui text-cream hover:text-sand transition-colors"
+                  className="inline-flex items-center gap-2 type-ui text-cream hover:underline underline-offset-4 transition-colors"
                 >
                   Schedule consultation <ArrowUpRight size={16} />
                 </Link>
@@ -157,10 +157,10 @@ const MenuOverlay = ({ isOpen, onClose, returnFocusRef }) => {
             </div>
           </div>
 
-          {/* Thin gradient bottom edge (blue to sand) */}
+          {/* Thin gradient bottom edge (blue to cream) */}
           <div
             aria-hidden="true"
-            className="fixed bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-blue to-sand pointer-events-none"
+            className="fixed bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-blue to-cream pointer-events-none"
           />
         </Motion.div>
       )}

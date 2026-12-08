@@ -1,65 +1,43 @@
-import { useEffect } from 'react';
-import { motion as Motion, useReducedMotion } from 'framer-motion';
-import { Logo } from './Logo';
-import CornerMarkers from './CornerMarkers';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion as Motion, useReducedMotion } from 'framer-motion';
+import './sections.css';
 
-const STORAGE_KEY = 'mrinjoy_loaded';
-const EASE = [0.22, 1, 0.36, 1];
-
-const LoadingScreen = ({ onComplete, skip = false }) => {
-  const shouldReduceMotion = useReducedMotion();
-  const saveData = typeof navigator !== 'undefined' && navigator.connection?.saveData;
-  const instant = shouldReduceMotion || saveData || skip;
+// Plays on every full page load. onExit fires as the screen starts to leave.
+export default function LoadingScreen({ logo, onExit }) {
+  const [show, setShow] = useState(true);
+  const reduce = useReducedMotion();
 
   useEffect(() => {
-    if (sessionStorage.getItem(STORAGE_KEY) === 'true' || skip) {
-      sessionStorage.setItem(STORAGE_KEY, 'true');
-      onComplete?.();
-      return;
-    }
+    const leave = () => setShow(false);
+    const timer = setTimeout(leave, reduce ? 300 : 1600);
+    window.addEventListener('keydown', leave);
+    return () => { clearTimeout(timer); window.removeEventListener('keydown', leave); };
+  }, [reduce]);
 
-    const totalMs = instant ? 200 : 1300;
-    const timer = setTimeout(() => {
-      sessionStorage.setItem(STORAGE_KEY, 'true');
-      onComplete?.();
-    }, totalMs);
-
-    return () => clearTimeout(timer);
-  }, [onComplete, instant, skip]);
-
-  if (instant) {
-    return (
-      <Motion.div
-        initial={{ opacity: 1 }}
-        animate={{ opacity: 0 }}
-        transition={{ duration: 0.2 }}
-        className="fixed inset-0 z-[150] flex items-center justify-center bg-navy-deep text-cream pointer-events-none"
-      >
-        <Logo variant="icon" size={64} inverted={true} />
-      </Motion.div>
-    );
-  }
+  useEffect(() => { if (!show) onExit?.(); }, [show]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <Motion.div
-      initial={{ y: '0%' }}
-      animate={{ y: '-100%' }}
-      transition={{ delay: 0.8, duration: 0.5, ease: EASE }}
-      className="fixed inset-0 z-[150] flex items-center justify-center bg-navy-deep text-cream px-6 cursor-pointer"
-      aria-label="Loading screen, click or press any key to skip"
-    >
-      {/* Centered monogram framed by four small sand corner squares (0.0–0.8s) */}
-      <Motion.div
-        initial={{ opacity: 0, scale: 0.96 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.45, ease: EASE }}
-        className="relative w-44 h-44 flex items-center justify-center border border-sand/20"
-      >
-        <CornerMarkers tone="sand" className="!inset-2" />
-        <Logo variant="icon" size={64} inverted={true} />
-      </Motion.div>
-    </Motion.div>
+    <AnimatePresence>
+      {show && (
+        <Motion.div
+          className="loader"
+          aria-hidden="true"
+          onClick={() => setShow(false)}
+          exit={reduce ? { opacity: 0 } : { y: '-100%' }}
+          transition={{ duration: reduce ? 0.2 : 0.55, ease: [0.76, 0, 0.24, 1] }}
+        >
+          <div className="loader-frame">
+            <i /><i /><i /><i />
+            <Motion.div
+              initial={reduce ? false : { opacity: 0, scale: 0.92 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: reduce ? 0.2 : 0.6 }}
+            >
+              {logo}
+            </Motion.div>
+          </div>
+        </Motion.div>
+      )}
+    </AnimatePresence>
   );
-};
-
-export default LoadingScreen;
+}

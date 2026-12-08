@@ -30,7 +30,7 @@ const BlogIndex = () => {
         jsonLd={[breadcrumbs]}
       />
 
-      <Section className="min-h-[50vh] flex flex-col justify-end relative !pt-36 !pb-20 border-b border-sand">
+      <Section className="min-h-[50vh] flex flex-col justify-end relative !pt-36 !pb-20 border-b border-blue/25">
         <div className="max-w-4xl">
           <span className="type-eyebrow block mb-6 text-blue">IP Insights</span>
           <MaskReveal
@@ -49,7 +49,7 @@ const BlogIndex = () => {
         </div>
       </Section>
 
-      <Section className="!py-24 bg-sand">
+      <Section className="!py-24 bg-blue/[0.06]">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {blogPosts.map((post) => (
             <Link

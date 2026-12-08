@@ -23,7 +23,7 @@ const About = () => {
       />
 
       {/* ── Section 1: Hero ── */}
-      <Section className="min-h-[65vh] flex flex-col justify-center relative !pt-36 !pb-20 border-b border-sand">
+      <Section className="min-h-[65vh] flex flex-col justify-center relative !pt-36 !pb-20 border-b border-blue/25">
         <div className="max-w-4xl">
           <span className="type-eyebrow uppercase block mb-6 text-blue">About MRINJOY Partners</span>
           <MaskReveal
@@ -42,8 +42,8 @@ const About = () => {
         </div>
       </Section>
 
-      {/* ── Section 2: Mission (bg-sand: navy text for AA contrast) ── */}
-      <Section className="!py-24 md:!py-32 bg-sand border-b border-navy/20">
+      {/* ── Section 2: Mission ── */}
+      <Section className="!py-24 md:!py-32 bg-blue/[0.06] border-b border-navy/20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
           <div className="lg:col-span-6">
             <span className="type-eyebrow uppercase block mb-6 text-navy">Our Mission</span>
@@ -95,8 +95,8 @@ const About = () => {
         </div>
       </Section>
 
-      {/* ── Section 4: Developer & IP Background (bg-sand: navy text) ── */}
-      <Section className="!py-24 md:!py-32 bg-sand border-t border-navy/20">
+      {/* ── Section 4: Developer & IP Background ── */}
+      <Section className="!py-24 md:!py-32 bg-blue/[0.06] border-t border-navy/20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
           <div className="lg:col-span-5">
             <span className="type-eyebrow uppercase block mb-6 text-navy">Development &amp; IP</span>
@@ -131,7 +131,7 @@ const About = () => {
             <div className="bg-cream border-t border-navy rounded-[2px] p-8 md:p-12 flex flex-col gap-3">
               <span className="type-h3 text-[30px] text-navy">Anirbaan Sarkar</span>
               <span className="type-eyebrow uppercase block mb-4 text-blue">Developer &amp; IP Researcher</span>
-              <p className="type-body text-blue max-w-[50ch] mb-6 border-l-2 border-sand pl-6">
+              <p className="type-body text-blue max-w-[50ch] mb-6 border-l-2 border-blue/25 pl-6">
                 &ldquo;Building secure, product-first platforms with a deep understanding of the intellectual property frameworks that protect them.&rdquo;
               </p>
               <div>

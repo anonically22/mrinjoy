@@ -79,7 +79,7 @@ const Process = () => {
         path="/process"
       />
 
-      <Section className="min-h-[60vh] flex flex-col justify-center relative !pt-36 !pb-20 border-b border-sand">
+      <Section className="min-h-[60vh] flex flex-col justify-center relative !pt-36 !pb-20 border-b border-blue/25">
         <div className="max-w-4xl">
           <span className="type-eyebrow uppercase block mb-6 text-blue">Methodology</span>
           <MaskReveal as="h1" mode="mount" className="type-display tracking-tight mb-8 text-navy" lines={['Our process.']} />
@@ -90,7 +90,7 @@ const Process = () => {
       </Section>
 
       {/* ── Timeline ── */}
-      <Section className="!py-24 md:!py-32 bg-sand relative">
+      <Section className="!py-24 md:!py-32 bg-blue/[0.06] relative">
         <div ref={processRef} className="max-w-5xl mx-auto relative">
           <div className="absolute top-[40px] bottom-[40px] left-[24px] lg:left-1/2 lg:-translate-x-1/2 w-[1px] bg-navy/30">
             <Motion.div className="w-full bg-navy origin-top" style={{ scaleY: shouldReduceMotion ? 1 : lineHeight }} />
@@ -109,7 +109,7 @@ const Process = () => {
                     <span className="type-index text-blue block mb-4">0{i + 1}</span>
                     <h3 className="type-h3 text-navy mb-3">{step.title}</h3>
                     <p className="type-body text-blue mb-5">{step.desc}</p>
-                    <div className="inline-flex border border-navy/30 px-3 py-1.5 bg-sand rounded-[2px]">
+                    <div className="inline-flex border border-navy/30 px-3 py-1.5 bg-blue/[0.06] rounded-[2px]">
                       <span className="type-eyebrow text-navy">Timeline: {step.timeline}</span>
                     </div>
                   </div>
@@ -125,7 +125,7 @@ const Process = () => {
       </Section>
 
       {/* ── FAQ Block ── */}
-      <Section className="!py-24 md:!py-32 bg-cream border-t border-sand">
+      <Section className="!py-24 md:!py-32 bg-cream border-t border-blue/25">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           <div className="lg:col-span-5">
             <span className="type-eyebrow uppercase block mb-6 text-blue">What to Expect</span>
@@ -138,7 +138,7 @@ const Process = () => {
             {faqs.map((faq, i) => (
               <FAQItem key={i} faq={faq} index={i} isOpen={openFaq === i} onToggle={() => toggleFaq(i)} />
             ))}
-            <div className="border-t border-sand w-full" />
+            <div className="border-t border-blue/25 w-full" />
           </div>
         </div>
       </Section>

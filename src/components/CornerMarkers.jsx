@@ -1,5 +1,5 @@
 const CornerMarkers = ({ tone = 'navy', className = '' }) => {
-  const colorClass = tone === 'sand' ? 'bg-sand' : 'bg-navy';
+  const colorClass = tone === 'cream' ? 'bg-cream' : 'bg-navy';
 
   return (
     <div aria-hidden="true" className={`pointer-events-none absolute inset-4 md:inset-6 ${className}`}>

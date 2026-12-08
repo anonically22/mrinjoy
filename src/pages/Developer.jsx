@@ -54,7 +54,7 @@ const Developer = () => {
         </div>
       </Section>
 
-      <Section className="!py-24 bg-sand border-y border-navy/20">
+      <Section className="!py-24 bg-blue/[0.06] border-y border-navy/20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
           <div className="lg:col-span-7 space-y-12">
             <div>
@@ -138,7 +138,7 @@ const Developer = () => {
       </Section>
 
       <Section className="!py-14 bg-cream">
-        <div className="pt-8 border-t border-sand text-center">
+        <div className="pt-8 border-t border-blue/25 text-center">
           <p className="type-body text-[15px] text-blue max-w-3xl mx-auto">
             Website designed and developed by Anirbaan Sarkar (anonically22) for MRINJOY Partners. All branding, content, and intellectual property belong to MRINJOY Partners.
           </p>

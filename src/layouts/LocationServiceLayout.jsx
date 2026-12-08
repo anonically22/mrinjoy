@@ -52,7 +52,7 @@ const LocationServiceLayout = ({
         jsonLd={[breadcrumbs, serviceSchema]}
       />
 
-      <Section className="min-h-[60vh] flex flex-col justify-center relative !pt-36 !pb-20 border-b border-sand">
+      <Section className="min-h-[60vh] flex flex-col justify-center relative !pt-36 !pb-20 border-b border-blue/25">
         <div className="max-w-4xl">
           <span className="inline-flex items-center gap-2 type-eyebrow uppercase mb-6 text-blue">
             <MapPin size={14} /> Local Expertise
@@ -74,7 +74,7 @@ const LocationServiceLayout = ({
         </div>
       </Section>
 
-      <Section className="!py-24 bg-sand">
+      <Section className="!py-24 bg-blue/[0.06]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           <div className="lg:col-span-7">
             <span className="type-eyebrow uppercase block mb-6 text-navy">Overview</span>
@@ -86,7 +86,7 @@ const LocationServiceLayout = ({
               <span className="type-eyebrow uppercase block mb-6 text-blue">Key Benefits in {locationName}</span>
               <ul className="space-y-4">
                 {benefits.map((item, i) => (
-                  <li key={i} className="flex items-start gap-4 border-l-2 border-sand pl-5 py-1">
+                  <li key={i} className="flex items-start gap-4 border-l-2 border-blue/25 pl-5 py-1">
                     <span className="type-h3 text-navy">{item}</span>
                   </li>
                 ))}

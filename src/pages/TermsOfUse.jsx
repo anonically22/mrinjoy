@@ -43,7 +43,7 @@ const TermsOfUse = () => {
           />
         </div>
 
-        <div className="bg-sand border-t border-navy rounded-[2px] p-8 md:p-14">
+        <div className="bg-blue/[0.06] border-t border-navy rounded-[2px] p-8 md:p-14">
           <div className="space-y-10 text-navy type-body max-w-[75ch]">
             <p className="type-ui text-navy">
               Effective Date: June 23, 2026

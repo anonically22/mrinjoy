@@ -54,7 +54,7 @@ const PracticeAreas = () => {
         path="/practice-areas"
       />
 
-      <Section className="min-h-[55vh] flex flex-col justify-center relative !pt-36 !pb-20 border-b border-sand">
+      <Section className="min-h-[55vh] flex flex-col justify-center relative !pt-36 !pb-20 border-b border-blue/25">
         <div className="max-w-4xl mx-auto text-center">
           <span className="type-eyebrow uppercase block mb-6 text-blue">Our Practice</span>
           <MaskReveal
@@ -85,7 +85,7 @@ const PracticeAreas = () => {
                 to={`/${svc.slug}`}
               />
             ))}
-            <div className="border-t border-sand w-full" />
+            <div className="border-t border-blue/25 w-full" />
           </div>
         </div>
       </Section>

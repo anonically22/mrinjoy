@@ -16,10 +16,10 @@ const Footer = () => {
   };
 
   return (
-    /* Thin gradient frame (blue to sand) */
-    <footer className="p-[1px] bg-gradient-to-r from-blue to-sand">
+    /* Thin gradient frame (blue to cream) */
+    <footer className="p-[1px] bg-gradient-to-r from-blue to-cream">
       <div className="bg-navy text-cream pt-20 pb-12 font-body">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-10 lg:px-16 w-full flex flex-col justify-between">
+        <div className="wrap flex flex-col justify-between">
           {/* Top: Columns */}
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-[1fr_0.95fr_0.9fr_0.9fr_1.35fr] gap-10 lg:gap-8 pb-16">
             {/* Logo Column */}
@@ -27,14 +27,14 @@ const Footer = () => {
               <Link to="/" className="inline-block select-none hover:opacity-80 transition-opacity mb-4">
                 <Logo variant="horizontal" size={34} inverted={true} />
               </Link>
-              <p className="text-cream text-[15px] leading-relaxed max-w-[240px]">
+              <p className="text-cream/85 text-[15px] leading-relaxed max-w-[240px]">
                 Securing and enforcing intangible assets across India.
               </p>
             </div>
 
             {/* Services */}
             <div className="space-y-5">
-              <h4 className="type-eyebrow text-sand">Services</h4>
+              <h4 className="type-eyebrow text-cream/80">Services</h4>
               <ul className="space-y-3">
                 {[
                   { label: 'Trademark', href: '/trademark' },
@@ -55,7 +55,7 @@ const Footer = () => {
 
             {/* Company */}
             <div className="space-y-5">
-              <h4 className="type-eyebrow text-sand">Company</h4>
+              <h4 className="type-eyebrow text-cream/80">Company</h4>
               <ul className="space-y-3">
                 {[
                   { label: 'About Us', href: '/about' },
@@ -80,7 +80,7 @@ const Footer = () => {
 
             {/* Legal */}
             <div className="space-y-5">
-              <h4 className="type-eyebrow text-sand">Legal</h4>
+              <h4 className="type-eyebrow text-cream/80">Legal</h4>
               <ul className="space-y-3">
                 {[
                   { label: 'Privacy Policy', href: '/privacy-policy' },
@@ -98,27 +98,27 @@ const Footer = () => {
 
             {/* Connect */}
             <div className="space-y-5">
-              <h4 className="type-eyebrow text-sand">Connect</h4>
+              <h4 className="type-eyebrow text-cream/80">Connect</h4>
               <ul className="space-y-4">
                 <li className="flex items-start gap-3 min-w-0">
-                  <Mail size={16} className="text-sand mt-1 shrink-0" />
+                  <Mail size={16} className="text-cream mt-1 shrink-0" />
                   <div className="min-w-0">
                     <ProtectedMailto email="mrinjoypartners@gmail.com" className="text-[15px] text-cream hover:underline underline-offset-4 block mb-1 break-words" />
                     <ProtectedMailto email="anirbaandsarkar@gmail.com" className="text-[15px] text-cream hover:underline underline-offset-4 block break-words" />
                   </div>
                 </li>
                 <li className="flex items-center gap-3">
-                  <Phone size={16} className="text-sand shrink-0" />
+                  <Phone size={16} className="text-cream shrink-0" />
                   <LinkUnderline href="tel:+918910640567" className="text-[15px] text-cream">
                     +91 89106 40567
                   </LinkUnderline>
                 </li>
                 <li className="flex items-start gap-3">
-                  <MapPin size={16} className="text-sand mt-1 shrink-0" />
+                  <MapPin size={16} className="text-cream mt-1 shrink-0" />
                   <span className="text-[15px] text-cream">Vadodara, Gujarat, India</span>
                 </li>
                 <li className="flex items-center gap-3">
-                  <Code size={16} className="text-sand shrink-0" />
+                  <Code size={16} className="text-cream shrink-0" />
                   <LinkUnderline to="/web-development" className="text-[15px] text-cream">
                     Development Assistance
                   </LinkUnderline>
@@ -129,7 +129,7 @@ const Footer = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="LinkedIn"
-                    className="inline-flex items-center justify-center w-9 h-9 rounded-none border border-sand text-cream hover:bg-blue hover:border-blue transition-colors duration-300"
+                    className="inline-flex items-center justify-center w-9 h-9 rounded-none border border-cream/25 text-cream hover:bg-cream hover:text-navy transition-colors duration-300"
                   >
                     <Linkedin size={15} />
                   </a>
@@ -143,7 +143,7 @@ const Footer = () => {
             <button
               type="button"
               onClick={scrollToTop}
-              className="w-10 h-10 rounded-none border border-sand flex items-center justify-center text-cream hover:bg-blue hover:border-blue transition-colors duration-300 cursor-pointer"
+              className="w-10 h-10 rounded-none border border-cream/25 flex items-center justify-center text-cream hover:bg-cream hover:text-navy transition-colors duration-300 cursor-pointer"
               aria-label="Scroll to top"
             >
               <ArrowUp size={18} strokeWidth={1.5} />
@@ -151,10 +151,10 @@ const Footer = () => {
           </div>
 
           {/* Letter-by-letter wave firm name (~1s) */}
-          <div className="py-6 border-t border-sand/40 overflow-hidden">
+          <div className="py-6 border-t border-cream/25 overflow-hidden">
             <div
               aria-label="MRINJOY PARTNERS"
-              className="font-display font-extrabold tracking-[-0.03em] text-[clamp(32px,7.5vw,104px)] leading-none text-cream/90 flex flex-wrap select-none"
+              className="font-display font-extrabold tracking-[-0.03em] text-[clamp(32px,7.5vw,104px)] leading-none text-cream flex flex-wrap select-none"
             >
               {firmLetters.map((ch, idx) => (
                 <span key={idx} className="inline-block overflow-hidden">
@@ -168,7 +168,7 @@ const Footer = () => {
                       viewport={{ once: true, margin: '-20px' }}
                       transition={{
                         duration: 0.45,
-                        delay: idx * 0.04, // 16 chars * 0.04 + 0.45 ≈ 1.05s total wave
+                        delay: idx * 0.04,
                         ease: EASE,
                       }}
                     >
@@ -181,7 +181,7 @@ const Footer = () => {
           </div>
 
           {/* Copyright info */}
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center text-[14px] text-cream pt-6 border-t border-sand/40">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center text-[14px] text-cream pt-6 border-t border-cream/25">
             <p className="text-[14px]">© {new Date().getFullYear()} MRINJOY Partners. All rights reserved.</p>
             <div className="flex flex-col sm:flex-row gap-2 sm:gap-4 mt-4 sm:mt-0 sm:items-center">
               <span>
@@ -190,7 +190,7 @@ const Footer = () => {
                   anonically22
                 </LinkUnderline>
               </span>
-              <span className="hidden sm:inline text-sand" aria-hidden="true">|</span>
+              <span className="hidden sm:inline text-cream/40" aria-hidden="true">|</span>
               <span>
                 Developed by{' '}
                 <LinkUnderline href="https://anirbaansarkar.vercel.app" external className="text-[14px] text-cream">

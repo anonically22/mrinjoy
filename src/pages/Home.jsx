@@ -1,5 +1,5 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
-import { motion as Motion, useInView, animate, useScroll, useTransform, useReducedMotion } from 'framer-motion';
+import { motion as Motion, useInView, animate, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import Section from '../components/Section';
 import SEOHead from '../seo/SEOHead';
@@ -10,8 +10,8 @@ import MaskReveal from '../components/MaskReveal';
 import RollButton from '../components/RollButton';
 import CornerMarkers from '../components/CornerMarkers';
 import LinkUnderline from '../components/LinkUnderline';
-
-const EASE = [0.22, 1, 0.36, 1];
+import HeroSection from '../components/HeroSection';
+import ProcessSection from '../components/ProcessSection';
 
 const services = [
   {
@@ -46,13 +46,6 @@ const services = [
   },
 ];
 
-const steps = [
-  { num: '01', title: 'Consultation', desc: 'Understanding your IP landscape, goals, and objectives.' },
-  { num: '02', title: 'Evaluation', desc: 'Comprehensive review and formulating a strategy.' },
-  { num: '03', title: 'Filing', desc: 'Documentation, submissions, and legal proceedings.' },
-  { num: '04', title: 'Protection', desc: 'Ongoing monitoring, enforcement, and threat detection.' },
-];
-
 const faqs = [
   { q: 'How long does trademark registration take in India?', a: 'Typically 18–24 months from filing to registration, depending on objections and opposition.' },
   { q: 'What is the difference between a trademark and a copyright?', a: 'Trademarks protect brand identity (names, logos, slogans). Copyrights protect original creative works (art, writing, music, code). Both are forms of IP but cover different assets.' },
@@ -62,7 +55,7 @@ const faqs = [
 ];
 
 const TickerMarquee = () => (
-  <div className="w-full py-5 border-y border-sand overflow-hidden bg-cream relative z-10">
+  <div className="w-full py-5 border-y border-blue/25 overflow-hidden bg-cream relative z-10">
     <div className="marquee-track flex gap-8 whitespace-nowrap type-eyebrow text-blue">
       {[...Array(4)].map((_, i) => (
         <span key={i}>
@@ -110,38 +103,18 @@ const AnimatedCounter = ({ value, label }) => {
   );
 };
 
-const Home = ({ runEntrance = false }) => {
+const Home = ({ start = true }) => {
   const [openFaq, setOpenFaq] = useState(null);
   const toggleFaq = useCallback((i) => setOpenFaq((p) => (p === i ? null : i)), []);
-  const shouldReduceMotion = useReducedMotion();
-  const saveData = typeof navigator !== 'undefined' && navigator.connection?.saveData;
-  const instantHero = !runEntrance || shouldReduceMotion || saveData;
 
   const breadcrumbs = breadcrumbSchema([{ name: 'Home', url: SITE_URL }]);
 
-  // Hero full-width image parallax
-  const heroImgRef = useRef(null);
-  const { scrollYProgress: heroImgScroll } = useScroll({
-    target: heroImgRef,
-    offset: ['start end', 'end start'],
-  });
-  const heroImgY = useTransform(heroImgScroll, [0, 1], ['-8%', '0%']);
-
-  // Process timeline scroll setup
-  const processRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: processRef,
-    offset: ['start 80%', 'end 20%'],
-  });
-  const lineHeight = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
-  const lineWidth = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
-
   return (
     <Motion.main
-      initial={instantHero ? { opacity: 0 } : { opacity: 1 }}
+      initial={{ opacity: 1 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: instantHero ? 0.2 : 0 }}
+      transition={{ duration: 0.2 }}
       className="bg-cream text-navy min-h-screen"
     >
       <SEOHead
@@ -151,138 +124,31 @@ const Home = ({ runEntrance = false }) => {
         jsonLd={[organizationSchema, localBusinessSchema, generateFaqSchema(faqs), legalServiceSchema, breadcrumbs]}
       />
 
-      {/* ── HERO (newplan4 Phase 3 entrance) ── */}
-      <Section className="min-h-[92vh] flex flex-col justify-center relative !pt-32 !pb-20 overflow-hidden">
-        <CornerMarkers tone="navy" />
+      {/* ── HERO ── */}
+      <HeroSection
+        start={start}
+        actions={
+          <>
+            <RollButton to="/contact" variant="primary">
+              Free Consultation <ArrowUpRight size={16} />
+            </RollButton>
+            <RollButton href="#services" variant="outline">
+              Explore Services <ArrowUpRight size={16} />
+            </RollButton>
+          </>
+        }
+      />
 
-        <div className="relative z-10 w-full">
-          <span className="type-eyebrow block mb-8 text-blue">Intellectual Property Law Firm · India</span>
-
-          {/* Four headline parts: top left, top right, bottom left, bottom right */}
-          {/* 1.7–2.7s rise; 2.7–3.4s hold; 3.4–4.3s travel inward around slit-revealed hero image */}
-          <h1 className="sr-only">Protecting What You Create.</h1>
-
-          <div aria-hidden="true" className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 items-center">
-            {/* Top Left */}
-            <Motion.div
-              className="md:col-span-6 overflow-hidden pb-2 -mb-2"
-              initial={instantHero ? { x: 0 } : { x: 0 }}
-              animate={instantHero ? { x: 0 } : { x: 12 }}
-              transition={{ delay: 3.4, duration: 0.9, ease: EASE }}
-            >
-              <Motion.span
-                initial={instantHero ? { y: '0%', opacity: 1 } : { y: '105%', opacity: 0 }}
-                animate={{ y: '0%', opacity: 1 }}
-                transition={instantHero ? { duration: 0.2 } : { delay: 1.7, duration: 0.45, ease: EASE }}
-                className="block type-display text-navy"
-              >
-                Protecting
-              </Motion.span>
-            </Motion.div>
-
-            {/* Top Right */}
-            <Motion.div
-              className="md:col-span-6 md:text-right overflow-hidden pb-2 -mb-2"
-              initial={instantHero ? { x: 0 } : { x: 0 }}
-              animate={instantHero ? { x: 0 } : { x: -12 }}
-              transition={{ delay: 3.4, duration: 0.9, ease: EASE }}
-            >
-              <Motion.span
-                initial={instantHero ? { y: '0%', opacity: 1 } : { y: '105%', opacity: 0 }}
-                animate={{ y: '0%', opacity: 1 }}
-                transition={instantHero ? { duration: 0.2 } : { delay: 1.95, duration: 0.45, ease: EASE }}
-                className="block type-display text-navy"
-              >
-                What
-              </Motion.span>
-            </Motion.div>
-
-            {/* Center Full-Width Image: opens from thin vertical slit (3.4–4.3s) + scroll parallax */}
-            <div ref={heroImgRef} className="md:col-span-12 my-4 md:my-6 reveal-image-wrap">
-              <Motion.div
-                initial={
-                  instantHero
-                    ? { clipPath: 'inset(0% 0% 0% 0%)' }
-                    : { clipPath: 'inset(0% 49.5% 0% 49.5%)' }
-                }
-                animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
-                transition={instantHero ? { duration: 0.2 } : { delay: 3.4, duration: 0.9, ease: EASE }}
-                className="w-full h-[220px] sm:h-[300px] md:h-[380px] overflow-hidden border border-navy/20"
-              >
-                <Motion.img
-                  src="/hero-architecture.jpg"
-                  alt="Travertine architectural colonnade in morning light"
-                  style={!shouldReduceMotion ? { y: heroImgY } : undefined}
-                  className="w-full h-[116%] object-cover"
-                />
-              </Motion.div>
-            </div>
-
-            {/* Bottom Left */}
-            <Motion.div
-              className="md:col-span-5 overflow-hidden pb-2 -mb-2"
-              initial={instantHero ? { x: 0 } : { x: 0 }}
-              animate={instantHero ? { x: 0 } : { x: 12 }}
-              transition={{ delay: 3.4, duration: 0.9, ease: EASE }}
-            >
-              <Motion.span
-                initial={instantHero ? { y: '0%', opacity: 1 } : { y: '105%', opacity: 0 }}
-                animate={{ y: '0%', opacity: 1 }}
-                transition={instantHero ? { duration: 0.2 } : { delay: 2.2, duration: 0.45, ease: EASE }}
-                className="block type-display text-navy"
-              >
-                You
-              </Motion.span>
-            </Motion.div>
-
-            {/* Bottom Right: italic Newsreader with sand band behind lower third */}
-            <Motion.div
-              className="md:col-span-7 md:text-right overflow-hidden pb-2 -mb-2"
-              initial={instantHero ? { x: 0 } : { x: 0 }}
-              animate={instantHero ? { x: 0 } : { x: -12 }}
-              transition={{ delay: 3.4, duration: 0.9, ease: EASE }}
-            >
-              <Motion.span
-                initial={instantHero ? { y: '0%', opacity: 1 } : { y: '105%', opacity: 0 }}
-                animate={{ y: '0%', opacity: 1 }}
-                transition={instantHero ? { duration: 0.2 } : { delay: 2.45, duration: 0.45, ease: EASE }}
-                className="block type-display text-navy"
-              >
-                <span className="type-display-accent">Create.</span>
-              </Motion.span>
-            </Motion.div>
-          </div>
-
-          {/* Lead & Square CTAs with diagonal arrow */}
-          <div className="mt-10 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-            <p className="type-lead text-blue max-w-[48ch]">
-              Trademark · Patent · Copyright · Design — across India.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <RollButton to="/contact" variant="primary">
-                Free Consultation <ArrowUpRight size={16} />
-              </RollButton>
-              <RollButton href="#services" variant="outline">
-                Explore Services <ArrowUpRight size={16} />
-              </RollButton>
-            </div>
-          </div>
-
-          {/* 4.5s: Row of practice names appears */}
-          <Motion.div
-            initial={instantHero ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={instantHero ? { duration: 0.2 } : { delay: 4.5, duration: 0.35, ease: EASE }}
-            className="mt-10 pt-6 border-t border-sand flex flex-wrap gap-x-8 gap-y-3"
-          >
-            {services.map((svc) => (
-              <LinkUnderline key={svc.slug} to={`/${svc.slug}`} className="type-ui text-blue hover:text-navy">
-                {svc.title}
-              </LinkUnderline>
-            ))}
-          </Motion.div>
+      {/* Practice-name strip aligned to hero width */}
+      <div className="bg-cream border-t border-blue/25">
+        <div className="wrap py-5 flex flex-wrap gap-x-8 gap-y-3">
+          {services.map((svc) => (
+            <LinkUnderline key={svc.slug} to={`/${svc.slug}`} className="type-ui text-blue hover:text-navy">
+              {svc.title}
+            </LinkUnderline>
+          ))}
         </div>
-      </Section>
+      </div>
 
       <TickerMarquee />
 
@@ -322,12 +188,12 @@ const Home = ({ runEntrance = false }) => {
         </div>
       </Section>
 
-      {/* ── OUR APPROACH (bg-sand: navy text only for AA contrast) ── */}
-      <Section id="why-choose-us" className="bg-sand relative border-y border-navy/20">
+      {/* ── OUR APPROACH ── */}
+      <Section id="why-choose-us" className="bg-cream relative border-t border-blue/25">
         <CornerMarkers tone="navy" />
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <div className="lg:col-span-7">
-            <span className="type-eyebrow block mb-6 text-navy">Our approach</span>
+            <span className="type-eyebrow block mb-6 text-blue">Our approach</span>
             <MaskReveal
               as="h2"
               className="type-h2 mb-8 text-navy"
@@ -359,16 +225,16 @@ const Home = ({ runEntrance = false }) => {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="bg-cream border-t border-navy rounded-none p-8 md:p-12">
+            <div className="bg-navy text-cream border-t border-navy rounded-none p-8 md:p-12">
               <div className="flex flex-col gap-6">
                 {['Patent Strategy', 'Trademark Protection', 'Copyright Enforcement', 'IP Litigation'].map((w, i) => (
                   <div key={i} className="flex items-center gap-4">
-                    <span className="w-6 h-px bg-sand shrink-0" />
-                    <span className="type-h3 text-navy">{w}</span>
+                    <span className="w-6 h-px bg-cream/40 shrink-0" />
+                    <span className="type-h3 text-cream">{w}</span>
                   </div>
                 ))}
-                <div className="mt-6 pt-6 border-t border-sand">
-                  <span className="type-eyebrow block text-blue">Est. 2022 — Serving clients across India.</span>
+                <div className="mt-6 pt-6 border-t border-cream/25">
+                  <span className="type-eyebrow block text-cream/80">Est. 2022 — Serving clients across India.</span>
                 </div>
               </div>
             </div>
@@ -377,60 +243,31 @@ const Home = ({ runEntrance = false }) => {
       </Section>
 
       {/* ── PROCESS SECTION ── */}
-      <Section id="process" className="bg-cream overflow-hidden">
-        <div className="mb-20 flex flex-col items-start gap-4">
-          <span className="type-eyebrow block text-blue">Methodology</span>
-          <MaskReveal as="h2" className="type-h2 text-navy" lines={['Our process']} />
-        </div>
+      <ProcessSection />
 
-        <div ref={processRef} className="relative max-w-5xl mx-auto">
-          <div className="hidden md:block absolute top-[24px] left-[10%] right-[10%] h-[1px] bg-sand">
-            <Motion.div className="h-full bg-navy origin-left" style={{ scaleX: shouldReduceMotion ? 1 : lineWidth }} />
-          </div>
-
-          <div className="md:hidden absolute top-[24px] bottom-[10%] left-[24px] w-[1px] bg-sand">
-            <Motion.div className="w-full bg-navy origin-top" style={{ scaleY: shouldReduceMotion ? 1 : lineHeight }} />
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-6 relative z-10">
-            {steps.map((s, i) => (
-              <div key={i} className="flex flex-row md:flex-col items-start gap-6 md:gap-0">
-                <div className="shrink-0 w-12 h-12 md:mb-8 rounded-none bg-sand border border-navy flex items-center justify-center type-index text-navy z-10">
-                  {s.num}
-                </div>
-                <div>
-                  <h3 className="type-h3 text-navy mb-2">{s.title}</h3>
-                  <p className="type-body text-blue md:pr-4">{s.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </Section>
-
-      {/* ── FAQ SECTION (bg-sand: navy text only for AA contrast) ── */}
-      <Section id="faq" className="bg-sand border-t border-navy/20">
+      {/* ── FAQ SECTION ── */}
+      <Section id="faq" className="bg-cream border-t border-blue/25">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           <div className="lg:col-span-4 lg:sticky lg:top-28 self-start">
-            <span className="type-eyebrow block mb-6 text-navy">FAQ</span>
+            <span className="type-eyebrow block mb-6 text-blue">FAQ</span>
             <MaskReveal as="h2" className="type-h2 mb-6 text-navy" lines={['Frequently Asked Questions']} />
-            <p className="type-body text-navy max-w-[40ch]">
+            <p className="type-body text-blue max-w-[40ch]">
               Find answers to the most common questions about intellectual property protection in India.
             </p>
           </div>
           <div className="lg:col-span-8">
             <div className="flex flex-col">
               {faqs.map((f, i) => (
-                <FAQItem key={i} faq={f} index={i} onSand={true} isOpen={openFaq === i} onToggle={() => toggleFaq(i)} />
+                <FAQItem key={i} faq={f} index={i} onNavy={false} isOpen={openFaq === i} onToggle={() => toggleFaq(i)} />
               ))}
-              <div className="border-t border-navy/30 w-full" />
+              <div className="border-t border-blue/25 w-full" />
             </div>
           </div>
         </div>
       </Section>
 
       {/* ── CONTACT CTA SECTION ── */}
-      <Section className="bg-cream relative border-t border-sand !py-28">
+      <Section className="bg-cream relative border-t border-blue/25 !py-28">
         <CornerMarkers tone="navy" />
         <div className="max-w-4xl mx-auto text-center">
           <span className="type-eyebrow block mb-6 text-blue">Ready to Start?</span>
