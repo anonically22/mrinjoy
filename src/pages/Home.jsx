@@ -130,7 +130,7 @@ const Home = ({ start = true }) => {
         actions={
           <>
             <RollButton to="/contact" variant="primary">
-              Free Consultation <ArrowUpRight size={16} />
+              Book Consultation <ArrowUpRight size={16} />
             </RollButton>
             <RollButton href="#services" variant="outline">
               Explore Services <ArrowUpRight size={16} />
@@ -139,9 +139,9 @@ const Home = ({ start = true }) => {
         }
       />
 
-      {/* Practice-name strip aligned to hero width */}
+      {/* Practice-name strip centered to hero width */}
       <div className="bg-cream border-t border-blue/25">
-        <div className="wrap py-5 flex flex-wrap gap-x-8 gap-y-3">
+        <div className="wrap py-5 flex flex-wrap justify-center gap-x-8 gap-y-3">
           {services.map((svc) => (
             <LinkUnderline key={svc.slug} to={`/${svc.slug}`} className="type-ui text-blue hover:text-navy">
               {svc.title}
@@ -229,7 +229,16 @@ const Home = ({ start = true }) => {
               <div className="flex flex-col gap-6">
                 {['Patent Strategy', 'Trademark Protection', 'Copyright Enforcement', 'IP Litigation'].map((w, i) => (
                   <div key={i} className="flex items-center gap-4">
-                    <span className="w-6 h-px bg-cream/40 shrink-0" />
+                    <svg
+                      aria-hidden="true"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                      className="text-cream/85 shrink-0"
+                    >
+                      <path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2Z" />
+                    </svg>
                     <span className="type-h3 text-cream">{w}</span>
                   </div>
                 ))}
@@ -277,7 +286,7 @@ const Home = ({ start = true }) => {
             lines={['Protect Your Intellectual Property Today']}
           />
           <RollButton to="/contact" variant="primary">
-            Schedule a Free Consultation <ArrowUpRight size={16} />
+            Schedule a Consultation <ArrowUpRight size={16} />
           </RollButton>
         </div>
       </Section>

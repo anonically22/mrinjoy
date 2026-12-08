@@ -16,8 +16,8 @@ export default function HeroSection({ start, actions }) {
       <span className="hero-mask">
         <Motion.span
           className={italic ? 'hero-word italic' : 'hero-word'}
-          initial={reduce ? false : { y: '110%' }}
-          animate={start ? { y: 0 } : undefined}
+          initial={reduce ? false : { y: '160%', opacity: 0 }}
+          animate={start ? { y: '0%', opacity: 1 } : { y: '160%', opacity: 0 }}
           transition={{ delay, duration: 0.5, ease }}
         >
           {text}

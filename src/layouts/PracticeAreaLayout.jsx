@@ -183,7 +183,7 @@ const PracticeAreaLayout = ({
             <span className="type-eyebrow uppercase block mb-4 text-blue">Ready to Start?</span>
             <MaskReveal as="h2" className="type-h2 mb-8 text-navy" lines={[`Secure Your ${eyebrow}`]} />
             <RollButton to="/contact" variant="primary">
-              Schedule a Free Consultation <ArrowUpRight size={16} />
+              Schedule a Consultation <ArrowUpRight size={16} />
             </RollButton>
           </div>
         </div>

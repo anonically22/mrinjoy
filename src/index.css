@@ -5,11 +5,11 @@
   --color-blue: #3E5879;
   --color-cream: #F5EFE7;
 
-  --font-display: "Manrope", system-ui, sans-serif;
-  --font-serif: "Newsreader", Georgia, serif;
-  --font-body: "Inter", system-ui, sans-serif;
-  --font-sans: "Inter", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", monospace;
+  --font-display: "Host Grotesk", system-ui, sans-serif;
+  --font-serif: "Petit Formal Script", Georgia, cursive;
+  --font-body: "Montserrat", system-ui, sans-serif;
+  --font-sans: "Montserrat", system-ui, sans-serif;
+  --font-mono: "Montserrat", system-ui, sans-serif;
 
   --spacing-section-y: 120px;
 }
@@ -108,16 +108,16 @@
 
   .type-display-accent {
     font-family: var(--font-serif);
-    font-style: italic;
+    font-style: normal;
     font-weight: 400;
-    font-size: 1.08em;
-    line-height: 1.0;
+    font-size: 0.96em;
+    line-height: 1.08;
     letter-spacing: 0;
     display: inline-block;
-    padding-inline: 0.06em;
+    padding-inline: 0.08em;
     text-decoration: underline;
     text-decoration-color: #3E5879;
-    text-decoration-thickness: 0.05em;
+    text-decoration-thickness: 0.045em;
     text-underline-offset: 0.12em;
   }
 
