@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion as Motion, useInView, useReducedMotion } from 'framer-motion';
-import { ArrowUp, ArrowUpRight, Globe, Linkedin, Mail } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
 import { Logo } from './Logo';
 import ProtectedMailto from './ProtectedMailto';
 import LinkUnderline from './LinkUnderline';
@@ -16,20 +16,23 @@ const linkColumns = [
     { label: 'Copyright', href: '/copyright' },
     { label: 'Design', href: '/design' },
     { label: 'IP Consultation', href: '/ip-consultation' },
+    { label: 'Web Development', href: '/web-development' },
   ],
   [
-    { label: 'Web Development', href: '/web-development' },
     { label: 'About Us', href: '/about' },
     { label: 'Process', href: '/process' },
-    { label: 'Work', href: 'https://work.mrinjoypartners.in/', external: true },
+    { label: 'Practice Areas', href: '/practice-areas' },
+    { label: 'Insights', href: '/blog' },
     { label: 'FAQ', href: '/faq' },
+    { label: 'Contact', href: '/contact' },
   ],
   [
-    { label: 'Contact', href: '/contact' },
     { label: 'Privacy Policy', href: '/privacy-policy' },
+    { label: 'Cookie Policy', href: '/cookie-policy' },
     { label: 'Terms of Use', href: '/terms-of-service' },
     { label: 'Disclaimer', href: '/disclaimer' },
-    { label: 'Developer', href: '/developer' },
+    { label: 'Sitemap', href: '/sitemap' },
+    { label: 'Manage', href: 'https://work.mrinjoypartners.in/', external: true },
   ],
 ];
 
@@ -97,24 +100,36 @@ const Footer = () => {
 
             {/* Right Cell */}
             <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-10">
-              {/* Contact & Top utility strip */}
-              <div className="flex flex-wrap items-start justify-between gap-6">
-                <div className="space-y-1 text-[13px] text-cream/85 min-w-0">
-                  <p className="text-[13px] text-cream/85">
-                    Vadodara, Gujarat, India ·{' '}
-                    <LinkUnderline href="tel:+918910640567" className="text-[13px] text-cream">
-                      +91 89106 40567
-                    </LinkUnderline>
-                  </p>
-                  <div className="flex flex-wrap gap-x-5 gap-y-1">
-                    <ProtectedMailto
-                      email="mrinjoypartners@gmail.com"
-                      className="text-[13px] text-cream hover:underline underline-offset-4"
-                    />
-                    <ProtectedMailto
-                      email="anirbaandsarkar@gmail.com"
-                      className="text-[13px] text-cream hover:underline underline-offset-4"
-                    />
+              {/* Contact & Top utility strip with icons */}
+              <div className="flex items-start justify-between gap-6">
+                <div className="space-y-2 text-[13px] text-cream/90 min-w-0">
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
+                    <span className="inline-flex items-center gap-2 text-cream/90">
+                      <MapPin size={14} className="shrink-0 text-cream/75" />
+                      <span>Vadodara, Gujarat, India</span>
+                    </span>
+                    <span className="inline-flex items-center gap-2 text-cream">
+                      <Phone size={14} className="shrink-0 text-cream/75" />
+                      <LinkUnderline href="tel:+918910640567" className="text-[13px] text-cream">
+                        +91 89106 40567
+                      </LinkUnderline>
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
+                    <span className="inline-flex items-center gap-2 min-w-0">
+                      <Mail size={14} className="shrink-0 text-cream/75" />
+                      <ProtectedMailto
+                        email="mrinjoypartners@gmail.com"
+                        className="text-[13px] text-cream hover:underline underline-offset-4 break-all"
+                      />
+                    </span>
+                    <span className="inline-flex items-center gap-2 min-w-0">
+                      <Mail size={14} className="shrink-0 text-cream/75" />
+                      <ProtectedMailto
+                        email="anirbaandsarkar@gmail.com"
+                        className="text-[13px] text-cream hover:underline underline-offset-4 break-all"
+                      />
+                    </span>
                   </div>
                 </div>
 
@@ -141,16 +156,16 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* ── BOTTOM BAND: Social Circles, Giant Wordmark & Legal Caption ── */}
+          {/* ── BOTTOM BAND: Social Circles (Mail-to + LinkedIn), Giant Wordmark & Legal Caption ── */}
           <div className="p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-8">
             <div className="flex justify-end gap-2.5">
-              <Link
-                to="/contact"
-                aria-label="Contact us"
+              <ProtectedMailto
+                email="mrinjoypartners@gmail.com"
+                aria-label="Email MRINJOY Partners"
                 className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-cream/30 text-cream hover:bg-cream hover:text-navy transition-colors duration-300"
               >
                 <Mail size={16} />
-              </Link>
+              </ProtectedMailto>
               <a
                 href="https://www.linkedin.com/in/anirbaan-sarkar/"
                 target="_blank"
@@ -159,15 +174,6 @@ const Footer = () => {
                 className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-cream/30 text-cream hover:bg-cream hover:text-navy transition-colors duration-300"
               >
                 <Linkedin size={16} />
-              </a>
-              <a
-                href="https://work.mrinjoypartners.in/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="MRINJOY Partners Work"
-                className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-cream/30 text-cream hover:bg-cream hover:text-navy transition-colors duration-300"
-              >
-                <Globe size={16} />
               </a>
             </div>
 

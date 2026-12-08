@@ -17,14 +17,20 @@ const routes = [
   '/patent',
   '/copyright',
   '/design',
-  '/brand',
+  '/web-development',
   '/ip-consultation',
   '/about',
   '/process',
   '/faq',
   '/contact',
+  '/developer',
   '/trademark-registration-kolkata',
   '/blog',
+  '/privacy-policy',
+  '/cookie-policy',
+  '/terms-of-service',
+  '/disclaimer',
+  '/sitemap',
   ...blogPosts.map(post => `/blog/${post.slug}`)
 ];
 

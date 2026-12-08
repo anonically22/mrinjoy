@@ -11,8 +11,10 @@ import Home from './pages/Home';
 
 const About = lazy(() => import('./pages/About'));
 const LegalPrivacy = lazy(() => import('./pages/LegalPrivacy'));
+const CookiePolicy = lazy(() => import('./pages/CookiePolicy'));
 const TermsOfUse = lazy(() => import('./pages/TermsOfUse'));
 const Disclaimer = lazy(() => import('./pages/Disclaimer'));
+const Sitemap = lazy(() => import('./pages/Sitemap'));
 const PracticeAreas = lazy(() => import('./pages/PracticeAreas'));
 const Trademark = lazy(() => import('./pages/Trademark'));
 const Patent = lazy(() => import('./pages/Patent'));
@@ -95,8 +97,10 @@ const AppContent = () => {
                 <Route path="/blog" element={<BlogIndex />} />
                 <Route path="/blog/:slug" element={<BlogPost />} />
                 <Route path="/privacy-policy" element={<LegalPrivacy />} />
+                <Route path="/cookie-policy" element={<CookiePolicy />} />
                 <Route path="/terms-of-service" element={<TermsOfUse />} />
                 <Route path="/disclaimer" element={<Disclaimer />} />
+                <Route path="/sitemap" element={<Sitemap />} />
               </Routes>
             </Suspense>
           </AnimatePresence>

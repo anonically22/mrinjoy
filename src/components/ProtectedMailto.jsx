@@ -1,6 +1,6 @@
 import { checkRateLimit } from '../utils/rateLimiter';
 
-const ProtectedMailto = ({ email, subject = '', body = '', className, children }) => {
+const ProtectedMailto = ({ email, subject = '', body = '', className, children, ...rest }) => {
   const handleClick = (e) => {
     e.preventDefault();
     
@@ -22,7 +22,7 @@ const ProtectedMailto = ({ email, subject = '', body = '', className, children }
   };
 
   return (
-    <a href="#" onClick={handleClick} className={className}>
+    <a href="#" onClick={handleClick} className={className} {...rest}>
       {children || email}
     </a>
   );

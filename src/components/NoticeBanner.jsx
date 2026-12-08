@@ -53,8 +53,8 @@ const NoticeBanner = () => {
           <p className="text-navy text-[15px] leading-[1.6] mb-5 font-body">
             We use essential cookies to make our site work. We would also like to set optional cookies to help us improve it.{' '}
             <span className="whitespace-nowrap">
-              <LinkUnderline to="/privacy-policy" className="text-navy font-medium">
-                Privacy Policy
+              <LinkUnderline to="/cookie-policy" className="text-navy font-medium">
+                Cookie Policy
               </LinkUnderline>
               .
             </span>
