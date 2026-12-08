@@ -22,7 +22,7 @@ const Design = () => {
       ]}
       timelineCost={{
         timeline: '6–10 Months',
-        cost: 'From ₹12,000'
+        cost: 'Shared after initial discussion'
       }}
       documents={[
         'Four copies of the representation of the design (drawings or photographs)',

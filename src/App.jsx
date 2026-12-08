@@ -105,7 +105,7 @@ const AppContent = () => {
             </Suspense>
           </AnimatePresence>
           <Footer />
-          <NoticeBanner />
+          <NoticeBanner ready={!isHomePage || entered} />
         </div>
       )}
     </>

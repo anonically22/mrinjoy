@@ -22,7 +22,7 @@ const Patent = () => {
       ]}
       timelineCost={{
         timeline: '3–5 Years',
-        cost: 'Custom Quote Based on Technology'
+        cost: 'Shared after initial discussion'
       }}
       documents={[
         'Detailed Invention Disclosure',

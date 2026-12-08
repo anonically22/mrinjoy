@@ -4,19 +4,30 @@ import { X } from 'lucide-react';
 import RollButton from './RollButton';
 import LinkUnderline from './LinkUnderline';
 
-const NoticeBanner = () => {
+const NoticeBanner = ({ ready = true }) => {
   const [isVisible, setIsVisible] = useState(false);
   const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
+    if (!ready) return;
     const consent = localStorage.getItem('siteBannerConsent');
-    if (!consent) {
-      const timer = setTimeout(() => {
-        setIsVisible(true);
-      }, 1500);
-      return () => clearTimeout(timer);
-    }
-  }, []);
+    if (consent) return;
+
+    const show = () => setIsVisible(true);
+    const onScroll = () => {
+      if (window.scrollY > 80) {
+        show();
+        window.removeEventListener('scroll', onScroll);
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    const timer = setTimeout(show, shouldReduceMotion ? 800 : 6000);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, [ready, shouldReduceMotion]);
 
   const handleAccept = () => {
     localStorage.setItem('siteBannerConsent', 'accepted');
@@ -36,7 +47,7 @@ const NoticeBanner = () => {
           animate={{ opacity: 1, y: 0 }}
           exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
           transition={{ duration: shouldReduceMotion ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed bottom-6 left-6 right-6 md:left-auto md:right-8 md:bottom-8 md:w-[380px] z-50 bg-cream text-navy border border-navy rounded-none p-6"
+          className="fixed bottom-4 left-4 right-4 md:left-6 md:right-auto md:bottom-6 md:w-[360px] z-50 bg-cream text-navy border border-navy rounded-none p-5"
         >
           <div className="flex items-start justify-between mb-3">
             <h3 className="type-h3 text-navy">Site notice</h3>
@@ -50,8 +61,8 @@ const NoticeBanner = () => {
             </button>
           </div>
 
-          <p className="text-navy text-[15px] leading-[1.6] mb-5 font-body">
-            We use essential cookies to make our site work. We would also like to set optional cookies to help us improve it.{' '}
+          <p className="text-navy text-[14px] leading-[1.55] mb-4 font-body">
+            We use essential storage for site functionality and optional analytics cookies.{' '}
             <span className="whitespace-nowrap">
               <LinkUnderline to="/cookie-policy" className="text-navy font-medium">
                 Cookie Policy

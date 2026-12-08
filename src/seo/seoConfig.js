@@ -7,19 +7,20 @@ export const SITE_URL = 'https://mrinjoypartners.in';
 export const SITE_NAME = 'MRINJOY Partners';
 export const SITE_TITLE = 'MRINJOY Partners | Intellectual Property Law Firm';
 export const SITE_DESCRIPTION =
-  'MRINJOY Partners is an Intellectual Property Law Firm providing Trademark Registration, Patent Filing, Copyright Registration, Design Protection, Brand Protection, and IP Consultation services for businesses, startups, and individuals across India.';
+  'MRINJOY Partners is an Intellectual Property Law Firm providing Trademark Registration, Patent Filing, Copyright Registration, Design Protection, Web Design & Development, and IP Consultation services for businesses, startups, and individuals across India.';
 export const SITE_KEYWORDS =
-  'MRINJOY Partners, Intellectual Property Law Firm, Trademark Registration, Patent Filing, Copyright Registration, Design Registration, Brand Protection, IP Consultation, Trademark Attorney India, Patent Attorney India, Intellectual Property Services India';
+  'MRINJOY Partners, Intellectual Property Law Firm India, Trademark Registration, Patent Filing, Copyright Registration, Design Protection, IP Consultation, Web Design and Development, Trademark Attorney Vadodara, Trademark Kolkata';
 export const OG_IMAGE = `${SITE_URL}/og-image.png`;
 export const LOCALE = 'en_IN';
 
 /**
- * Generates a title using the site template
+ * Generates a title using the site template without duplicating the site name
  * @param {string} pageTitle - The page-specific title
  * @returns {string} Formatted title
  */
 export const formatTitle = (pageTitle) => {
   if (!pageTitle) return SITE_TITLE;
+  if (pageTitle.includes(SITE_NAME)) return pageTitle;
   return `${pageTitle} | ${SITE_NAME}`;
 };
 
@@ -51,8 +52,8 @@ export const organizationSchema = {
     addressCountry: 'IN'
   },
   sameAs: [
-    'https://www.linkedin.com/company/mrinjoy-partners',
-    'https://twitter.com/mrinjoypartners'
+    'https://www.linkedin.com/in/anirbaan-sarkar/',
+    'https://work.mrinjoypartners.in/'
   ]
 };
 
@@ -92,7 +93,7 @@ export const legalServiceSchema = {
   '@context': 'https://schema.org',
   '@type': 'LegalService',
   name: 'MRINJOY Partners',
-  image: `${SITE_URL}/logo.png`,
+  image: `${SITE_URL}/og-image.png`,
   url: SITE_URL,
   telephone: '+918910640567',
   email: 'mrinjoypartners@gmail.com',
@@ -107,8 +108,8 @@ export const legalServiceSchema = {
     'Trademark Registration',
     'Patent Filing',
     'Copyright Registration',
-    'Design Registration',
-    'Brand Protection',
+    'Design Protection',
+    'Web Design & Development',
     'IP Consultation',
   ]
 };

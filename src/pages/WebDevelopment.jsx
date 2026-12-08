@@ -22,7 +22,7 @@ const WebDevelopment = () => {
       ]}
       timelineCost={{
         timeline: '4–8 Weeks',
-        cost: 'From ₹40,000'
+        cost: 'Shared after initial discussion'
       }}
       documents={[
         'Brand Guidelines (Logo, Colors, Fonts)',

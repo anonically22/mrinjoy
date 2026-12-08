@@ -22,7 +22,7 @@ const Trademark = () => {
       ]}
       timelineCost={{
         timeline: '18–24 Months',
-        cost: 'From ₹15,000'
+        cost: 'Shared after initial discussion'
       }}
       documents={[
         'Logo or Brand Name',

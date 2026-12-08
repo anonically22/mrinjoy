@@ -44,7 +44,7 @@ const faqCategories = [
       { q: 'Why do startups need IP protection?', a: 'IP protection creates an asset out of an idea, prevents competitors from stealing your market share, and is a critical factor for investors during funding due diligence.' },
       { q: 'What is an IP Audit?', a: "An IP audit is a systematic review of a company's IP assets, related risks, and opportunities. It ensures all IP is legally protected and identifies gaps in ownership." },
       { q: 'Can a founder own IP instead of the company?', a: 'Yes, but investors usually require the IP to be assigned to the company. Without formal assignment agreements, the company may face legal hurdles later.' },
-      { q: 'How much does IP registration cost?', a: 'Costs vary significantly depending on the type of IP, the complexity of the filing, and government fees (which are lower for recognized MSMEs and startups).' },
+      { q: 'How do engagement fees work?', a: 'Engagement terms and fee scopes are shared after an initial consultation based on the type of IP, complexity of filing, and applicable government fees (which are lower for recognized MSMEs and startups).' },
       { q: 'What is an NDA and is it enough?', a: 'A Non-Disclosure Agreement (NDA) protects trade secrets temporarily. However, it does not prevent reverse engineering. Formal IP registration is required for absolute protection.' },
     ],
   },

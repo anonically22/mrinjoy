@@ -130,7 +130,7 @@ const PracticeAreaLayout = ({
 
           {timelineCost && (
             <div>
-              <span className="type-eyebrow uppercase block mb-6 text-navy">Timeline and cost</span>
+              <span className="type-eyebrow uppercase block mb-6 text-navy">Timeline &amp; consultation</span>
               <div className="bg-cream border-t border-navy rounded-[2px] p-8 md:p-12">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
                   <div>
@@ -138,7 +138,7 @@ const PracticeAreaLayout = ({
                     <p className="type-h3 text-navy">{timelineCost.timeline}</p>
                   </div>
                   <div>
-                    <h4 className="type-eyebrow uppercase text-blue mb-3">Pricing</h4>
+                    <h4 className="type-eyebrow uppercase text-blue mb-3">Engagement &amp; fees</h4>
                     <p className="type-h3 text-navy">{timelineCost.cost}</p>
                   </div>
                 </div>

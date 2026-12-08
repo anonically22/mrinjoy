@@ -22,7 +22,7 @@ const Copyright = () => {
       ]}
       timelineCost={{
         timeline: '6–8 Months',
-        cost: 'From ₹10,000'
+        cost: 'Shared after initial discussion'
       }}
       documents={[
         'Copies of the Work (e.g., source code, manuscript)',

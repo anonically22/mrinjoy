@@ -22,7 +22,7 @@ const IPConsultation = () => {
       ]}
       timelineCost={{
         timeline: 'Flexible Engagements',
-        cost: 'Hourly or Retainer Based'
+        cost: 'Shared after initial discussion'
       }}
       documents={[
         'Existing IP Registration Certificates (if any)',

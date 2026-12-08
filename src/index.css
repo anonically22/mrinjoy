@@ -85,6 +85,10 @@
     color: #F5EFE7;
   }
 
+  :where(.type-eyebrow, .label) {
+    color: #213555;
+  }
+
   img {
     max-width: 100%;
     display: block;
@@ -167,10 +171,6 @@
     letter-spacing: 0.2em;
   }
 
-  :where(.type-eyebrow, .label) {
-    color: #213555;
-  }
-
   .type-index {
     font-family: var(--font-mono);
     font-weight: 400;
@@ -239,6 +239,69 @@
     border-top: 1px solid #213555;
     border-radius: 0;
     padding: 2rem;
+  }
+
+  /* Stat cards: subtle lift + navy fill sweep up from bottom (350ms) */
+  .stat-card {
+    position: relative;
+    overflow: hidden;
+    background: #F5EFE7;
+    border: 1px solid rgba(62, 88, 121, 0.25);
+    border-top: 2px solid #213555;
+    border-radius: 0;
+    padding: 2rem;
+    transition: transform 350ms var(--ease-premium), border-color 350ms var(--ease-premium);
+  }
+
+  .stat-card-fill {
+    position: absolute;
+    inset: 0;
+    background: #213555;
+    transform: translateY(102%);
+    transition: transform 350ms var(--ease-premium);
+    pointer-events: none;
+  }
+
+  .stat-card-value {
+    color: #213555;
+    transition: color 350ms var(--ease-premium), transform 350ms var(--ease-premium);
+  }
+
+  .stat-card-label {
+    color: #3E5879;
+    transition: color 350ms var(--ease-premium);
+  }
+
+  .stat-card:hover {
+    transform: translateY(-4px);
+    border-color: #213555;
+  }
+
+  .stat-card:hover .stat-card-fill {
+    transform: translateY(0);
+  }
+
+  .stat-card:hover .stat-card-value {
+    color: #F5EFE7;
+    transform: translateX(4px);
+  }
+
+  .stat-card:hover .stat-card-label {
+    color: rgba(245, 239, 231, 0.85);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stat-card,
+    .stat-card-fill,
+    .stat-card-value,
+    .stat-card-label {
+      transition: none;
+    }
+
+    .stat-card:hover,
+    .stat-card:hover .stat-card-value {
+      transform: none;
+    }
   }
 
   .reveal-image-wrap {

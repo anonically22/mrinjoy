@@ -3,7 +3,7 @@ import { motion as Motion, useInView, animate, useReducedMotion } from 'framer-m
 import { ArrowUpRight } from 'lucide-react';
 import Section from '../components/Section';
 import SEOHead from '../seo/SEOHead';
-import { generateFaqSchema, organizationSchema, localBusinessSchema, SITE_URL, legalServiceSchema, breadcrumbSchema } from '../seo/seoConfig';
+import { generateFaqSchema, organizationSchema, localBusinessSchema, SITE_URL, legalServiceSchema, websiteSchema, breadcrumbSchema } from '../seo/seoConfig';
 import PracticeCard from '../components/PracticeCard';
 import FAQItem from '../components/FAQItem';
 import MaskReveal from '../components/MaskReveal';
@@ -94,11 +94,14 @@ const AnimatedCounter = ({ value, label }) => {
   }, [isInView, targetNum, suffix, shouldReduceMotion]);
 
   return (
-    <div ref={inViewRef} className="editorial-card text-left">
-      <span ref={nodeRef} className="block font-display font-bold text-[48px] lg:text-[56px] leading-none text-navy mb-4">
-        {shouldReduceMotion ? value : `0${suffix}`}
-      </span>
-      <span className="type-eyebrow text-navy block">{label}</span>
+    <div ref={inViewRef} className="stat-card text-left">
+      <span aria-hidden="true" className="stat-card-fill" />
+      <div className="relative z-10">
+        <span ref={nodeRef} className="stat-card-value block font-display font-bold text-[48px] lg:text-[56px] leading-none mb-4">
+          {shouldReduceMotion ? value : `0${suffix}`}
+        </span>
+        <span className="stat-card-label type-eyebrow block">{label}</span>
+      </div>
     </div>
   );
 };
@@ -121,7 +124,7 @@ const Home = ({ start = true }) => {
         title="MRINJOY Partners | Intellectual Property Law Firm"
         description="MRINJOY Partners provides aggressive, business-first IP protection for startups and enterprises across India."
         path="/"
-        jsonLd={[organizationSchema, localBusinessSchema, generateFaqSchema(faqs), legalServiceSchema, breadcrumbs]}
+        jsonLd={[organizationSchema, localBusinessSchema, generateFaqSchema(faqs), legalServiceSchema, websiteSchema, breadcrumbs]}
       />
 
       {/* ── HERO ── */}
@@ -206,7 +209,7 @@ const Home = ({ start = true }) => {
               <ul className="space-y-3">
                 {[
                   'Direct Attorney Access',
-                  'Transparent Flat-Fee Pricing',
+                  'Engagement Scoped After Discussion',
                   'Proactive Threat Monitoring',
                   'Cross-Disciplinary Technical Team',
                 ].map((point, i) => (
