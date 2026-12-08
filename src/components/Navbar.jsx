@@ -3,6 +3,10 @@ import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion as Motion, useReducedMotion } from 'framer-motion';
 import { Menu, X, ChevronDown, ArrowRight } from 'lucide-react';
 import { Logo } from './Logo';
+import LinkUnderline from './LinkUnderline';
+import RollButton from './RollButton';
+
+const EASE = [0.22, 1, 0.36, 1];
 
 const navLinks = [
   { label: 'Home', href: '/' },
@@ -51,7 +55,7 @@ const Navbar = () => {
     <>
       <header
         className={`fixed top-0 left-0 w-full z-[90] bg-cream transition-colors duration-200 ${
-          scrolled ? 'border-b border-mist' : 'border-b border-transparent'
+          scrolled ? 'border-b border-sand' : 'border-b border-transparent'
         }`}
       >
         <nav className="max-w-[1400px] mx-auto px-6 md:px-12 lg:px-16 py-4 flex items-center justify-between">
@@ -84,48 +88,67 @@ const Navbar = () => {
                   onMouseEnter={() => isServices && setDesktopServicesOpen(true)}
                   onMouseLeave={() => isServices && setDesktopServicesOpen(false)}
                 >
-                  <Link
+                  <LinkUnderline
                     to={link.href}
-                    className={`flex items-center gap-1.5 font-body text-[14px] font-medium transition-colors duration-200 relative ${
-                      isActive ? 'text-ink underline underline-offset-8 decoration-1' : 'text-slate hover:text-ink'
+                    active={isActive}
+                    className={`type-ui transition-colors duration-300 ${
+                      isActive ? 'text-navy' : 'text-blue hover:text-navy focus-visible:text-navy'
                     }`}
                   >
                     {link.label}
                     {isServices && (
                       <ChevronDown
                         size={14}
-                        className={`transition-transform duration-200 ${
-                          desktopServicesOpen ? 'rotate-180 text-ink' : 'text-slate'
+                        className={`inline ml-1 transition-transform duration-300 ${
+                          desktopServicesOpen ? 'rotate-180 text-navy' : 'text-blue'
                         }`}
                       />
                     )}
-                  </Link>
+                  </LinkUnderline>
 
-                  {/* Solid slate dropdown */}
+                  {/* Solid navy dropdown: panel wipes down 500ms; links rise 40ms apart */}
                   {isServices && (
                     <AnimatePresence>
                       {desktopServicesOpen && (
                         <Motion.div
-                          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 6 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 6 }}
-                          transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
-                          className="absolute left-1/2 -translate-x-1/2 top-full mt-2 w-64 bg-slate text-cream border border-mist p-2 rounded-[2px]"
+                          initial={
+                            shouldReduceMotion
+                              ? { opacity: 1 }
+                              : { clipPath: 'inset(0% 0% 100% 0%)', opacity: 0.95 }
+                          }
+                          animate={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
+                          exit={
+                            shouldReduceMotion
+                              ? { opacity: 0 }
+                              : { clipPath: 'inset(0% 0% 100% 0%)', opacity: 0 }
+                          }
+                          transition={{ duration: shouldReduceMotion ? 0 : 0.5, ease: EASE }}
+                          className="absolute left-1/2 -translate-x-1/2 top-full mt-2 w-64 bg-navy text-cream border border-sand p-2 rounded-[2px]"
                         >
                           <div className="flex flex-col">
-                            {link.dropdown.map((subLink) => {
+                            {link.dropdown.map((subLink, idx) => {
                               const isSubActive = location.pathname === subLink.href;
                               return (
-                                <Link
-                                  key={subLink.label}
-                                  to={subLink.href}
-                                  onClick={closeMenu}
-                                  className={`px-4 py-2.5 text-[14px] font-body text-cream rounded-[2px] hover:underline underline-offset-4 ${
-                                    isSubActive ? 'underline' : ''
-                                  }`}
-                                >
-                                  {subLink.label}
-                                </Link>
+                                <div key={subLink.label} className="overflow-hidden">
+                                  <Motion.div
+                                    initial={shouldReduceMotion ? { opacity: 1 } : { y: 12, opacity: 0 }}
+                                    animate={{ y: 0, opacity: 1 }}
+                                    transition={{
+                                      duration: shouldReduceMotion ? 0 : 0.3,
+                                      delay: shouldReduceMotion ? 0 : 0.08 + idx * 0.04,
+                                      ease: EASE,
+                                    }}
+                                  >
+                                    <LinkUnderline
+                                      to={subLink.href}
+                                      active={isSubActive}
+                                      onClick={closeMenu}
+                                      className="block w-full px-4 py-2.5 type-ui text-cream"
+                                    >
+                                      {subLink.label}
+                                    </LinkUnderline>
+                                  </Motion.div>
+                                </div>
                               );
                             })}
                           </div>
@@ -140,13 +163,13 @@ const Navbar = () => {
 
           {/* Right: Desktop CTA */}
           <div className="flex-none flex items-center justify-end gap-4">
-            <Link to="/contact" className="hidden md:inline-flex btn-primary !py-3 !px-5 !text-[14px]">
+            <RollButton to="/contact" variant="primary" className="hidden md:inline-flex !py-3 !px-5">
               Contact us
-            </Link>
+            </RollButton>
 
             <button
               type="button"
-              className="md:hidden p-2 text-ink hover:text-slate transition-colors cursor-pointer"
+              className="md:hidden p-2 text-navy hover:text-blue transition-colors cursor-pointer"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
             >
@@ -156,41 +179,51 @@ const Navbar = () => {
         </nav>
       </header>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Drawer: wipes down/slides cleanly; links rise 40ms apart */}
       <AnimatePresence>
         {mobileOpen && (
           <Motion.div
-            initial={shouldReduceMotion ? { opacity: 0 } : { x: '100%' }}
-            animate={shouldReduceMotion ? { opacity: 1 } : { x: 0 }}
-            exit={shouldReduceMotion ? { opacity: 0 } : { x: '100%' }}
-            transition={{ duration: shouldReduceMotion ? 0 : 0.25, ease: [0.4, 0, 0.2, 1] }}
-            className="fixed top-0 right-0 w-full md:w-[400px] h-full z-[100] bg-cream border-l border-mist flex flex-col"
+            initial={shouldReduceMotion ? { opacity: 0 } : { clipPath: 'inset(0% 0% 100% 0%)' }}
+            animate={shouldReduceMotion ? { opacity: 1 } : { clipPath: 'inset(0% 0% 0% 0%)' }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { clipPath: 'inset(0% 0% 100% 0%)' }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.5, ease: EASE }}
+            className="fixed inset-0 md:left-auto md:w-[400px] h-full z-[100] bg-cream border-l border-sand flex flex-col"
           >
-            <div className="px-6 h-20 flex items-center justify-between border-b border-mist">
+            <div className="px-6 h-20 flex items-center justify-between border-b border-sand">
               <Logo variant="horizontal" size={24} />
               <button
                 type="button"
                 onClick={closeMenu}
                 aria-label="Close menu"
-                className="p-2 text-ink hover:text-slate transition-colors cursor-pointer"
+                className="p-2 text-navy hover:text-blue transition-colors cursor-pointer"
               >
                 <X size={22} strokeWidth={1.5} />
               </button>
             </div>
 
             <div className="flex-1 overflow-y-auto px-8 py-8 flex flex-col gap-5">
-              {navLinks.map((link) => {
+              {navLinks.map((link, idx) => {
                 const isServices = !!link.dropdown;
                 const isActive = location.pathname === link.href;
 
                 return (
-                  <div key={link.label} className="flex flex-col">
-                    <div className="flex items-center justify-between py-2 border-b border-mist">
+                  <Motion.div
+                    key={link.label}
+                    initial={shouldReduceMotion ? { opacity: 1 } : { y: 14, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{
+                      duration: shouldReduceMotion ? 0 : 0.35,
+                      delay: shouldReduceMotion ? 0 : 0.08 + idx * 0.04,
+                      ease: EASE,
+                    }}
+                    className="flex flex-col"
+                  >
+                    <div className="flex items-center justify-between py-2 border-b border-sand">
                       <Link
                         to={link.href}
                         onClick={closeMenu}
                         className={`text-[22px] font-display font-normal transition-colors ${
-                          isActive ? 'text-ink underline underline-offset-4' : 'text-ink hover:text-slate'
+                          isActive ? 'text-navy underline underline-offset-4' : 'text-navy hover:text-blue'
                         }`}
                       >
                         {link.label}
@@ -201,18 +234,18 @@ const Navbar = () => {
                           onClick={() => setMobileServicesOpen((prev) => !prev)}
                           aria-label="Toggle practice areas"
                           aria-expanded={mobileServicesOpen}
-                          className="p-1 text-slate cursor-pointer"
+                          className="p-1 text-navy cursor-pointer"
                         >
                           <ChevronDown
                             size={18}
-                            className={`transition-transform duration-200 ${mobileServicesOpen ? 'rotate-180' : ''}`}
+                            className={`transition-transform duration-300 ${mobileServicesOpen ? 'rotate-180' : ''}`}
                           />
                         </button>
                       )}
                     </div>
 
                     {isServices && mobileServicesOpen && (
-                      <div className="pl-4 mt-3 flex flex-col gap-3 border-l border-mist">
+                      <div className="pl-4 mt-3 flex flex-col gap-3 border-l border-sand">
                         {link.dropdown.map((subLink) => {
                           const isSubActive = location.pathname === subLink.href;
                           return (
@@ -220,8 +253,8 @@ const Navbar = () => {
                               key={subLink.label}
                               to={subLink.href}
                               onClick={closeMenu}
-                              className={`text-[15px] py-1 font-body text-slate hover:text-ink hover:underline underline-offset-4 ${
-                                isSubActive ? 'text-ink underline' : ''
+                              className={`type-ui py-1 text-blue hover:text-navy hover:underline underline-offset-4 ${
+                                isSubActive ? 'text-navy underline' : ''
                               }`}
                             >
                               {subLink.label}
@@ -230,15 +263,15 @@ const Navbar = () => {
                         })}
                       </div>
                     )}
-                  </div>
+                  </Motion.div>
                 );
               })}
             </div>
 
-            <div className="p-8 border-t border-mist">
-              <Link to="/contact" className="btn-primary w-full py-4 justify-center" onClick={closeMenu}>
-                Contact us <ArrowRight size={14} className="ml-2 inline" />
-              </Link>
+            <div className="p-8 border-t border-sand">
+              <RollButton to="/contact" variant="primary" className="w-full py-4 justify-center" onClick={closeMenu}>
+                Contact us <ArrowRight size={15} />
+              </RollButton>
             </div>
           </Motion.div>
         )}

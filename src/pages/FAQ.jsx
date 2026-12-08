@@ -5,6 +5,7 @@ import Section from '../components/Section';
 import SEOHead from '../seo/SEOHead';
 import { generateFaqSchema } from '../seo/seoConfig';
 import FAQItem from '../components/FAQItem';
+import RevealText from '../components/RevealText';
 
 const faqCategories = [
   {
@@ -71,7 +72,7 @@ const FAQ = () => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: shouldReduceMotion ? 0 : 0.25 }}
-      className="bg-cream text-ink min-h-screen"
+      className="bg-cream text-navy min-h-screen"
     >
       <SEOHead
         title="FAQ — MRINJOY Partners"
@@ -80,12 +81,19 @@ const FAQ = () => {
         jsonLd={[generateFaqSchema(faqCategories.flatMap((c) => c.questions))]}
       />
 
-      <Section className="min-h-[55vh] flex flex-col justify-center relative !pt-36 !pb-20 border-b border-mist">
+      <Section className="min-h-[55vh] flex flex-col justify-center relative !pt-36 !pb-20 border-b border-sand">
         <div className="max-w-4xl mx-auto text-center">
-          <span className="label block mb-6">Knowledge Base</span>
-          <h1 className="font-display font-normal text-[clamp(48px,7vw,96px)] leading-[1.05] tracking-tight mb-10 text-ink">
-            Frequently Asked.
-          </h1>
+          <span className="type-eyebrow uppercase block mb-6 text-blue">Knowledge Base</span>
+          <RevealText
+            as="h1"
+            mode="mount"
+            className="type-display tracking-tight mb-10 text-navy"
+            lines={[
+              <span key="faq">
+                Frequently <span className="type-display-accent">Asked.</span>
+              </span>,
+            ]}
+          />
 
           <div className="relative max-w-2xl mx-auto">
             <input
@@ -94,9 +102,9 @@ const FAQ = () => {
               aria-label="Search frequently asked questions"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-sand border border-mist p-5 pl-14 text-ink font-body text-[17px] rounded-[2px] focus:outline-none focus:border-slate transition-colors"
+              className="w-full bg-sand border-b border-sand p-5 pl-14 text-navy placeholder:text-navy/70 type-body rounded-[2px] focus:outline-none focus:border-navy transition-colors duration-200"
             />
-            <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-slate" size={20} />
+            <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-navy" size={20} />
           </div>
         </div>
       </Section>
@@ -104,13 +112,13 @@ const FAQ = () => {
       <Section className="!py-24 bg-cream">
         <div className="max-w-4xl mx-auto space-y-16">
           {filteredCategories.length === 0 ? (
-            <div className="text-center text-slate font-body text-[17px]">No questions found matching your search.</div>
+            <div className="text-center text-blue type-body">No questions found matching your search.</div>
           ) : (
             filteredCategories.map((category, catIndex) => (
-              <div key={catIndex} className="bg-sand border-t border-mist rounded-[2px] p-8 md:p-12">
+              <div key={catIndex} className="bg-sand border-t border-navy rounded-[2px] p-8 md:p-12">
                 <div className="flex items-center gap-4 mb-8">
-                  <span className="w-8 h-px bg-mist" />
-                  <h2 className="font-display font-normal text-[28px] md:text-[32px] text-ink">
+                  <span className="w-8 h-px bg-navy" />
+                  <h2 className="type-h2 text-[28px] md:text-[34px] text-navy">
                     {category.category}
                   </h2>
                 </div>
@@ -122,12 +130,13 @@ const FAQ = () => {
                         key={qIndex}
                         faq={faq}
                         index={qIndex}
+                        onSand={true}
                         isOpen={openId === uniqueId}
                         onToggle={() => setOpenId(openId === uniqueId ? null : uniqueId)}
                       />
                     );
                   })}
-                  <div className="border-t border-mist w-full" />
+                  <div className="border-t border-navy/30 w-full" />
                 </div>
               </div>
             ))

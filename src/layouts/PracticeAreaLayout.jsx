@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { motion as Motion, useReducedMotion } from 'framer-motion';
-import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import Section from '../components/Section';
 import SEOHead from '../seo/SEOHead';
 import { SITE_URL, breadcrumbSchema } from '../seo/seoConfig';
 import EditorialIndexRow from '../components/EditorialIndexRow';
 import FAQItem from '../components/FAQItem';
+import RevealText from '../components/RevealText';
+import RollButton from '../components/RollButton';
+import LinkUnderline from '../components/LinkUnderline';
 
 const PracticeAreaLayout = ({
   slug,
@@ -51,49 +53,52 @@ const PracticeAreaLayout = ({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: shouldReduceMotion ? 0 : 0.25 }}
-      className="bg-cream min-h-screen text-ink"
+      className="bg-cream min-h-screen text-navy"
     >
       <SEOHead title={`${eyebrow} — MRINJOY Partners`} description={tagline} path={servicePath} jsonLd={[breadcrumbs, serviceSchema]} />
 
       {/* Hero Section */}
-      <Section className="min-h-[60vh] flex flex-col justify-center relative !pt-36 !pb-20 border-b border-mist">
+      <Section className="min-h-[60vh] flex flex-col justify-center relative !pt-36 !pb-20 border-b border-sand">
         <div className="mb-12">
-          <Link to="/practice-areas" className="inline-flex items-center gap-2 label hover:text-ink transition-colors">
-            <ArrowLeft size={14} />
+          <LinkUnderline to="/practice-areas" className="type-eyebrow uppercase text-blue hover:text-navy">
+            <ArrowLeft size={14} className="inline mr-1" />
             Services
-          </Link>
+          </LinkUnderline>
         </div>
 
         <div className="max-w-4xl">
-          <span className="label block mb-6">{eyebrow}</span>
-          <h1 className="font-display font-normal text-[clamp(44px,6vw,84px)] leading-[1.05] tracking-tight mb-8 text-ink whitespace-pre-line">
-            {headline}
-          </h1>
-          <p className="text-slate text-[18px] md:text-[20px] font-body leading-[1.6] max-w-[55ch] mb-10">{tagline}</p>
-          <Link to="/contact" className="btn-primary">
+          <span className="type-eyebrow uppercase block mb-6 text-blue">{eyebrow}</span>
+          <RevealText
+            as="h1"
+            mode="mount"
+            className="type-display tracking-tight mb-8 text-navy"
+            lines={headline.split('\n')}
+          />
+          <p className="type-lead text-blue max-w-[55ch] mb-10">{tagline}</p>
+          <RollButton to="/contact" variant="primary">
             Get Started <ArrowRight size={16} />
-          </Link>
+          </RollButton>
         </div>
       </Section>
 
-      {/* Main Content */}
+      {/* Main Content (bg-sand: navy text for AA contrast) */}
       <Section className="!py-24 md:!py-32 bg-sand">
         <div className="max-w-4xl mx-auto space-y-24">
           {overview && (
             <div>
-              <span className="label block mb-6">Overview</span>
-              <p className="text-[19px] md:text-[21px] font-body text-ink leading-[1.65]">{overview}</p>
+              <span className="type-eyebrow uppercase block mb-6 text-navy">Overview</span>
+              <p className="type-lead text-navy">{overview}</p>
             </div>
           )}
 
           {benefits && (
             <div>
-              <span className="label block mb-8">Why it matters</span>
+              <span className="type-eyebrow uppercase block mb-8 text-navy">Why it matters</span>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
                 {benefits.map((benefit, i) => (
-                  <div key={i} className="border-t border-mist pt-6">
-                    <h3 className="font-display font-normal text-[24px] text-ink mb-3">{benefit.title}</h3>
-                    <p className="text-slate text-[17px] font-body leading-[1.6]">{benefit.desc}</p>
+                  <div key={i} className="border-t border-navy/30 pt-6">
+                    <h3 className="type-h3 text-navy mb-3">{benefit.title}</h3>
+                    <p className="type-body text-navy">{benefit.desc}</p>
                   </div>
                 ))}
               </div>
@@ -102,39 +107,39 @@ const PracticeAreaLayout = ({
 
           {process && (
             <div>
-              <span className="label block mb-10">Our process</span>
+              <span className="type-eyebrow uppercase block mb-10 text-navy">Our process</span>
               <div>
                 {process.map((step, i) => (
                   <div
                     key={i}
-                    className="flex items-start gap-6 md:gap-10 border-t border-mist py-8 hover:border-slate transition-colors duration-200"
+                    className="flex items-start gap-6 md:gap-10 border-t border-navy/30 py-8 hover:border-navy transition-colors duration-200"
                   >
-                    <span className="font-display font-normal text-[36px] text-slate leading-none shrink-0 w-12">
+                    <span className="type-index text-navy leading-none shrink-0 w-12 pt-2">
                       0{i + 1}
                     </span>
                     <div>
-                      <h3 className="font-display font-normal text-[24px] text-ink mb-3">{step.title}</h3>
-                      <p className="text-slate text-[17px] font-body leading-[1.6]">{step.desc}</p>
+                      <h3 className="type-h3 text-navy mb-3">{step.title}</h3>
+                      <p className="type-body text-navy">{step.desc}</p>
                     </div>
                   </div>
                 ))}
-                <div className="border-t border-mist w-full" />
+                <div className="border-t border-navy/30 w-full" />
               </div>
             </div>
           )}
 
           {timelineCost && (
             <div>
-              <span className="label block mb-6">Timeline and cost</span>
-              <div className="bg-cream border-t border-mist rounded-[2px] p-8 md:p-12">
+              <span className="type-eyebrow uppercase block mb-6 text-navy">Timeline and cost</span>
+              <div className="bg-cream border-t border-navy rounded-[2px] p-8 md:p-12">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
                   <div>
-                    <h4 className="label mb-3">Estimated timeline</h4>
-                    <p className="font-display font-normal text-[28px] text-ink">{timelineCost.timeline}</p>
+                    <h4 className="type-eyebrow uppercase text-blue mb-3">Estimated timeline</h4>
+                    <p className="type-h3 text-navy">{timelineCost.timeline}</p>
                   </div>
                   <div>
-                    <h4 className="label mb-3">Pricing</h4>
-                    <p className="font-display font-normal text-[28px] text-ink">{timelineCost.cost}</p>
+                    <h4 className="type-eyebrow uppercase text-blue mb-3">Pricing</h4>
+                    <p className="type-h3 text-navy">{timelineCost.cost}</p>
                   </div>
                 </div>
               </div>
@@ -143,11 +148,11 @@ const PracticeAreaLayout = ({
 
           {documents && (
             <div>
-              <span className="label block mb-6">Required documents</span>
+              <span className="type-eyebrow uppercase block mb-6 text-navy">Required documents</span>
               <ul>
                 {documents.map((doc, i) => (
-                  <li key={i} className="flex items-center gap-4 text-[17px] text-ink font-body border-t border-mist py-4 last:border-b">
-                    <span className="w-1.5 h-1.5 bg-slate rounded-[2px] shrink-0" />
+                  <li key={i} className="flex items-center gap-4 type-body text-navy border-t border-navy/30 py-4 last:border-b">
+                    <span className="w-1.5 h-1.5 bg-navy rounded-[2px] shrink-0" />
                     <span>{doc}</span>
                   </li>
                 ))}
@@ -157,38 +162,37 @@ const PracticeAreaLayout = ({
 
           {faqs && (
             <div>
-              <span className="label block mb-6">FAQ</span>
+              <span className="type-eyebrow uppercase block mb-6 text-navy">FAQ</span>
               <div>
                 {faqs.map((faq, i) => (
                   <FAQItem
                     key={i}
                     faq={faq}
                     index={i}
+                    onSand={true}
                     isOpen={openFaq === i}
                     onToggle={() => setOpenFaq(openFaq === i ? null : i)}
                   />
                 ))}
-                <div className="border-t border-mist w-full" />
+                <div className="border-t border-navy/30 w-full" />
               </div>
             </div>
           )}
 
-          <div className="text-center bg-cream border-t border-mist rounded-[2px] p-10 md:p-14">
-            <span className="label block mb-4">Ready to Start?</span>
-            <h2 className="font-display font-normal text-[clamp(32px,4vw,44px)] leading-[1.15] mb-8 text-ink">
-              Secure Your {eyebrow}
-            </h2>
-            <Link to="/contact" className="btn-primary">
+          <div className="text-center bg-cream border-t border-navy rounded-[2px] p-10 md:p-14">
+            <span className="type-eyebrow uppercase block mb-4 text-blue">Ready to Start?</span>
+            <RevealText as="h2" className="type-h2 mb-8 text-navy" lines={[`Secure Your ${eyebrow}`]} />
+            <RollButton to="/contact" variant="primary">
               Schedule a Free Consultation <ArrowRight size={16} />
-            </Link>
+            </RollButton>
           </div>
         </div>
       </Section>
 
       {relatedServices.length > 0 && (
-        <Section className="bg-cream !py-24 border-t border-mist">
+        <Section className="bg-cream !py-24 border-t border-sand">
           <div className="max-w-5xl mx-auto">
-            <span className="label block mb-10">Related practice areas</span>
+            <span className="type-eyebrow uppercase block mb-10 text-blue">Related practice areas</span>
             <div className="flex flex-col">
               {relatedServices.map((svc, i) => (
                 <EditorialIndexRow
@@ -199,7 +203,7 @@ const PracticeAreaLayout = ({
                   to={`/${svc.slug}`}
                 />
               ))}
-              <div className="border-t border-mist w-full" />
+              <div className="border-t border-sand w-full" />
             </div>
           </div>
         </Section>

@@ -2,6 +2,7 @@ import { motion as Motion, useReducedMotion } from 'framer-motion';
 import Section from '../components/Section';
 import SEOHead from '../seo/SEOHead';
 import EditorialIndexRow from '../components/EditorialIndexRow';
+import RevealText from '../components/RevealText';
 
 const services = [
   {
@@ -45,7 +46,7 @@ const PracticeAreas = () => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: shouldReduceMotion ? 0 : 0.25 }}
-      className="bg-cream text-ink min-h-screen"
+      className="bg-cream text-navy min-h-screen"
     >
       <SEOHead
         title="Practice Areas — Intellectual Property Law Firm"
@@ -53,13 +54,20 @@ const PracticeAreas = () => {
         path="/practice-areas"
       />
 
-      <Section className="min-h-[55vh] flex flex-col justify-center relative !pt-36 !pb-20 border-b border-mist">
+      <Section className="min-h-[55vh] flex flex-col justify-center relative !pt-36 !pb-20 border-b border-sand">
         <div className="max-w-4xl mx-auto text-center">
-          <span className="label block mb-6">Our Practice</span>
-          <h1 className="font-display font-normal text-[clamp(48px,7vw,96px)] leading-[1.05] tracking-tight mb-8 text-ink">
-            Areas of Expertise.
-          </h1>
-          <p className="max-w-[60ch] text-slate text-[18px] md:text-[20px] font-body leading-[1.6] mx-auto">
+          <span className="type-eyebrow uppercase block mb-6 text-blue">Our Practice</span>
+          <RevealText
+            as="h1"
+            mode="mount"
+            className="type-display tracking-tight mb-8 text-navy"
+            lines={[
+              <span key="ae">
+                Areas of <span className="type-display-accent">Expertise.</span>
+              </span>,
+            ]}
+          />
+          <p className="max-w-[60ch] type-lead text-blue mx-auto">
             MRINJOY Partners offers expert counsel across all core sectors of IP law. We protect creative and industrial assets for startups, established corporations, and independent creators across India.
           </p>
         </div>
@@ -77,7 +85,7 @@ const PracticeAreas = () => {
                 to={`/${svc.slug}`}
               />
             ))}
-            <div className="border-t border-mist w-full" />
+            <div className="border-t border-sand w-full" />
           </div>
         </div>
       </Section>

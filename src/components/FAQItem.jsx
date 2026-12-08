@@ -1,32 +1,43 @@
 import { motion as Motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { ChevronDown } from 'lucide-react';
 
-const FAQItem = ({ faq, index, isOpen, onToggle }) => {
+const EASE = [0.22, 1, 0.36, 1];
+
+const FAQItem = ({ faq, index, isOpen, onToggle, onSand = false }) => {
   const shouldReduceMotion = useReducedMotion();
   const displayIndex = typeof index === 'number' ? (index + 1).toString().padStart(2, '0') : null;
+  const ruleClass = onSand ? 'border-navy/30 hover:border-navy' : 'border-sand hover:border-navy';
+  const secondaryTextClass = onSand ? 'text-navy' : 'text-blue';
 
   return (
-    <div className="border-t border-mist group hover:border-slate transition-colors duration-200 w-full text-left">
+    <div className={`border-t ${ruleClass} transition-colors duration-300 w-full text-left`}>
       <button
         type="button"
-        className="w-full flex items-start gap-4 sm:gap-10 py-7 cursor-pointer text-left"
+        className="w-full flex items-start gap-4 sm:gap-10 py-7 cursor-pointer text-left group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
         onClick={onToggle}
         aria-expanded={isOpen}
       >
         {displayIndex && (
-          <span className="font-body text-[14px] font-medium text-slate shrink-0 pt-1 w-8">
+          <span className={`type-index ${secondaryTextClass} shrink-0 pt-2 w-8`}>
             {displayIndex}
           </span>
         )}
         <div className="flex-1 flex flex-col">
           <div className="flex items-center justify-between gap-4 w-full">
-            <h3 className="font-display font-normal text-[21px] md:text-[24px] leading-[1.3] text-ink group-hover:text-slate transition-colors duration-200">
+            <h3 className="type-h3 text-navy group-hover:text-blue group-focus-visible:text-blue transition-colors duration-300">
               {faq.q}
             </h3>
-            <ChevronDown
-              size={18}
-              className={`shrink-0 text-slate transition-transform duration-200 ${isOpen ? 'rotate-180 text-ink' : ''}`}
-            />
+            {/* Plus turns to minus over 300ms */}
+            <span
+              aria-hidden="true"
+              className="relative w-4 h-4 shrink-0 flex items-center justify-center text-navy"
+            >
+              <span className="absolute w-4 h-[1.5px] bg-current" />
+              <span
+                className={`absolute h-4 w-[1.5px] bg-current transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  isOpen ? 'rotate-90 scale-y-0 opacity-0' : 'rotate-0 scale-y-100 opacity-100'
+                }`}
+              />
+            </span>
           </div>
           <AnimatePresence initial={false}>
             {isOpen && (
@@ -34,10 +45,10 @@ const FAQItem = ({ faq, index, isOpen, onToggle }) => {
                 initial={shouldReduceMotion ? { opacity: 1 } : { height: 0, opacity: 0 }}
                 animate={{ height: 'auto', opacity: 1 }}
                 exit={shouldReduceMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
-                transition={{ duration: shouldReduceMotion ? 0 : 0.25, ease: [0.4, 0, 0.2, 1] }}
+                transition={{ duration: shouldReduceMotion ? 0 : 0.3, ease: EASE }}
                 className="overflow-hidden"
               >
-                <p className="pt-4 pb-1 text-[17px] leading-[1.6] text-slate font-body max-w-[65ch]">
+                <p className={`pt-4 pb-1 type-body ${secondaryTextClass} max-w-[65ch]`}>
                   {faq.a}
                 </p>
               </Motion.div>

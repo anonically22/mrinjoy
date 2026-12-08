@@ -1,6 +1,6 @@
 const Monogram = ({ size = 48, className = '', inverted = false }) => {
-  const mainColor = inverted ? '#F4EBD3' : 'currentColor';
-  const accentColor = 'var(--color-mist)';
+  const mainColor = inverted ? '#F5EFE7' : 'currentColor';
+  const accentColor = 'var(--color-sand)';
 
   return (
     <svg
@@ -57,14 +57,14 @@ const LogoText = ({ horizontal, inverted, hideText }) => {
     >
       <span
         className={`font-display font-normal text-[1.25em] tracking-wide leading-none ${
-          inverted ? 'text-cream' : 'text-ink'
+          inverted ? 'text-cream' : 'text-navy'
         }`}
       >
         MRINJOY
       </span>
       <span
-        className={`font-body font-medium text-[0.7em] tracking-[0.22em] uppercase leading-none mt-1 ${
-          inverted ? 'text-cream' : 'text-slate'
+        className={`type-eyebrow uppercase text-[0.65em] tracking-[0.2em] leading-none mt-1 ${
+          inverted ? 'text-sand' : 'text-blue'
         }`}
       >
         PARTNERS
@@ -81,8 +81,8 @@ export const Logo = ({ variant = 'primary', size = 48, className = '', inverted 
   if (variant === 'horizontal') {
     return (
       <div className={`flex items-center ${className}`}>
-        <Monogram size={size} className={inverted ? 'text-cream' : 'text-ink'} inverted={inverted} />
-        {!hideText && <div className="w-px h-8 bg-mist ml-4" />}
+        <Monogram size={size} className={inverted ? 'text-cream' : 'text-navy'} inverted={inverted} />
+        {!hideText && <div className="w-px h-8 bg-sand ml-4" />}
         <LogoText horizontal={true} inverted={inverted} hideText={hideText} />
       </div>
     );
@@ -90,7 +90,7 @@ export const Logo = ({ variant = 'primary', size = 48, className = '', inverted 
 
   return (
     <div className={`flex flex-col items-center ${className}`}>
-      <Monogram size={size} className={inverted ? 'text-cream' : 'text-ink'} inverted={inverted} />
+      <Monogram size={size} className={inverted ? 'text-cream' : 'text-navy'} inverted={inverted} />
       <LogoText horizontal={false} inverted={inverted} hideText={hideText} />
     </div>
   );

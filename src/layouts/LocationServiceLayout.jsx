@@ -1,9 +1,10 @@
 import { motion as Motion, useReducedMotion } from 'framer-motion';
-import { Link } from 'react-router-dom';
 import { MapPin } from 'lucide-react';
 import Section from '../components/Section';
 import SEOHead from '../seo/SEOHead';
 import { SITE_URL, breadcrumbSchema } from '../seo/seoConfig';
+import RevealText from '../components/RevealText';
+import RollButton from '../components/RollButton';
 
 const LocationServiceLayout = ({
   slug,
@@ -42,7 +43,7 @@ const LocationServiceLayout = ({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: shouldReduceMotion ? 0 : 0.25 }}
-      className="bg-cream min-h-screen text-ink"
+      className="bg-cream min-h-screen text-navy"
     >
       <SEOHead
         title={`${serviceName} in ${locationName} | MRINJOY Partners`}
@@ -51,35 +52,42 @@ const LocationServiceLayout = ({
         jsonLd={[breadcrumbs, serviceSchema]}
       />
 
-      <Section className="min-h-[60vh] flex flex-col justify-center relative !pt-36 !pb-20 border-b border-mist">
+      <Section className="min-h-[60vh] flex flex-col justify-center relative !pt-36 !pb-20 border-b border-sand">
         <div className="max-w-4xl">
-          <span className="inline-flex items-center gap-2 label mb-6">
+          <span className="inline-flex items-center gap-2 type-eyebrow uppercase mb-6 text-blue">
             <MapPin size={14} /> Local Expertise
           </span>
-          <h1 className="font-display font-normal text-[clamp(44px,6vw,84px)] leading-[1.05] tracking-tight mb-8 text-ink whitespace-pre-line">
-            {serviceName} in {locationName}
-          </h1>
-          <p className="text-slate text-[18px] md:text-[20px] font-body leading-[1.6] max-w-[55ch] mb-10">{tagline}</p>
-          <Link to="/contact" className="btn-primary">
+          <RevealText
+            as="h1"
+            mode="mount"
+            className="type-display tracking-tight mb-8 text-navy"
+            lines={[
+              <span key="loc">
+                {serviceName} in <span className="type-display-accent">{locationName}</span>
+              </span>,
+            ]}
+          />
+          <p className="type-lead text-blue max-w-[55ch] mb-10">{tagline}</p>
+          <RollButton to="/contact" variant="primary">
             Book a Local Consultation
-          </Link>
+          </RollButton>
         </div>
       </Section>
 
       <Section className="!py-24 bg-sand">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           <div className="lg:col-span-7">
-            <span className="label block mb-6">Overview</span>
-            <p className="text-slate text-[17px] font-body leading-[1.65]">{description}</p>
+            <span className="type-eyebrow uppercase block mb-6 text-navy">Overview</span>
+            <p className="type-body text-navy">{description}</p>
           </div>
 
           <div className="lg:col-span-5">
-            <div className="bg-cream border-t border-mist rounded-[2px] p-8 md:p-10">
-              <span className="label block mb-6">Key Benefits in {locationName}</span>
+            <div className="bg-cream border-t border-navy rounded-[2px] p-8 md:p-10">
+              <span className="type-eyebrow uppercase block mb-6 text-blue">Key Benefits in {locationName}</span>
               <ul className="space-y-4">
                 {benefits.map((item, i) => (
-                  <li key={i} className="flex items-start gap-4 border-l-2 border-mist pl-5 py-1">
-                    <span className="font-display font-normal text-[20px] text-ink">{item}</span>
+                  <li key={i} className="flex items-start gap-4 border-l-2 border-sand pl-5 py-1">
+                    <span className="type-h3 text-navy">{item}</span>
                   </li>
                 ))}
               </ul>

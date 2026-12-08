@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import RollButton from './RollButton';
+import LinkUnderline from './LinkUnderline';
 
 const STORAGE_KEY = 'mrinjoy_disclaimer_accepted';
 
@@ -27,7 +28,6 @@ const DisclaimerGate = ({ onAccept }) => {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    // Focus the primary action or dialog container on mount
     const focusTimer = setTimeout(() => {
       firstFocusRef.current?.focus();
     }, 20);
@@ -81,17 +81,17 @@ const DisclaimerGate = ({ onAccept }) => {
       role="dialog"
       aria-modal="true"
       aria-labelledby="disclaimer-heading"
-      className="fixed inset-0 z-[200] overflow-y-auto overflow-x-hidden bg-cream text-slate"
+      className="fixed inset-0 z-[200] overflow-y-auto overflow-x-hidden bg-cream text-blue"
     >
       <main className="grid grid-cols-1 md:grid-cols-[2fr_3fr] min-h-screen w-full">
         {/* Left identity panel */}
-        <aside className="bg-slate text-cream p-6 md:p-14 flex flex-col justify-between min-w-0">
-          <div className="font-display font-normal text-[clamp(32px,4vw,56px)] leading-[1.05] text-cream">
+        <aside className="bg-navy text-cream p-6 md:p-14 flex flex-col justify-between min-w-0">
+          <div className="font-display font-light text-[clamp(32px,4vw,56px)] leading-[1.05] text-cream">
             MRINJOY
             <br />
             Partners
           </div>
-          <span className="hidden md:block text-[17px] text-cream">
+          <span className="hidden md:block type-body text-sand">
             Intellectual property law
           </span>
         </aside>
@@ -101,16 +101,16 @@ const DisclaimerGate = ({ onAccept }) => {
           <div className="max-w-[560px] text-left">
             <h1
               id="disclaimer-heading"
-              className="font-display font-normal text-[clamp(36px,4vw,52px)] leading-[1.1] text-ink mb-6"
+              className="type-h2 text-navy mb-6"
             >
               Before you continue
             </h1>
 
-            <p className="text-[17px] leading-[1.6] text-slate">
+            <p className="type-body text-blue">
               The Bar Council of India does not permit advocates to solicit work or advertise. This website is for information only.
             </p>
 
-            <p className="mt-6 text-[17px] leading-[1.6] text-ink">
+            <p className="mt-6 type-body text-navy">
               By continuing, you confirm that:
             </p>
 
@@ -118,43 +118,43 @@ const DisclaimerGate = ({ onAccept }) => {
               {confirmationItems.map((item, i) => (
                 <li
                   key={i}
-                  className={`flex items-start gap-5 py-[14px] border-t border-mist text-[17px] leading-[1.6] text-slate ${
-                    i === confirmationItems.length - 1 ? 'border-b border-mist' : ''
+                  className={`flex items-start gap-5 py-[14px] border-t border-sand type-body text-blue ${
+                    i === confirmationItems.length - 1 ? 'border-b border-sand' : ''
                   }`}
                 >
-                  <span className="font-medium text-ink shrink-0">{i + 1}</span>
+                  <span className="type-index text-navy shrink-0 pt-1">{i + 1}</span>
                   <span>{item}</span>
                 </li>
               ))}
             </ol>
 
-            <p className="text-[17px] leading-[1.6] text-slate">
+            <p className="type-body text-blue">
               Read our{' '}
-              <Link
+              <LinkUnderline
                 to="/privacy-policy"
-                className="underline text-slate hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                className="text-navy font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
               >
                 Privacy Policy
-              </Link>
+              </LinkUnderline>
               .
             </p>
 
             <div className="flex flex-wrap gap-4 mt-8">
-              <button
+              <RollButton
                 ref={firstFocusRef}
-                type="button"
+                variant="primary"
                 onClick={handleAgree}
-                className="btn-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
               >
                 I agree and continue
-              </button>
-              <button
-                type="button"
+              </RollButton>
+              <RollButton
+                variant="outline"
                 onClick={handleDisagree}
-                className="btn-outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
               >
                 Leave site
-              </button>
+              </RollButton>
             </div>
           </div>
         </section>

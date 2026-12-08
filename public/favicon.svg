@@ -1,9 +1,9 @@
 <svg width="512" height="512" viewBox="20 20 160 230" fill="none" xmlns="http://www.w3.org/2000/svg">
     <style>
-        .primary-stroke { stroke: #555879; }
-        .accent-fill { fill: #98A1BC; }
+        .primary-stroke { stroke: #213555; }
+        .accent-fill { fill: #D8C4B6; }
         @media (prefers-color-scheme: dark) {
-            .primary-stroke { stroke: #F4EBD3; }
+            .primary-stroke { stroke: #F5EFE7; }
         }
     </style>
     <g>

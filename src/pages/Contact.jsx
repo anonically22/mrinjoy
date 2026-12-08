@@ -5,6 +5,8 @@ import Section from '../components/Section';
 import SEOHead from '../seo/SEOHead';
 import { checkRateLimit } from '../utils/rateLimiter';
 import ProtectedMailto from '../components/ProtectedMailto';
+import RevealText from '../components/RevealText';
+import RollButton from '../components/RollButton';
 
 const MSG_MIN_LENGTH = 20;
 const MSG_MAX_LENGTH = 2000;
@@ -129,9 +131,10 @@ const Contact = () => {
     setFormState('idle');
   };
 
+  // Form field rule darkens to navy on focus (200ms)
   const inputBaseClass =
-    'w-full bg-cream border-b border-mist px-4 py-3.5 text-ink focus:outline-none focus:border-slate transition-colors duration-200 rounded-[2px] font-body text-[17px]';
-  const errorClass = 'text-ink text-[14px] font-medium mt-2 block underline underline-offset-2';
+    'w-full bg-cream border-b border-sand px-4 py-3.5 text-navy focus:outline-none focus:border-navy transition-colors duration-200 rounded-[2px] type-body';
+  const errorClass = 'text-navy text-[14px] font-medium mt-2 block underline underline-offset-2';
 
   return (
     <Motion.main
@@ -139,7 +142,7 @@ const Contact = () => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: shouldReduceMotion ? 0 : 0.25 }}
-      className="bg-cream text-ink min-h-screen"
+      className="bg-cream text-navy min-h-screen"
     >
       <SEOHead
         title="Contact Us — MRINJOY Partners"
@@ -152,62 +155,69 @@ const Contact = () => {
           {/* Left Column: Contact Info */}
           <div className="space-y-12">
             <div>
-              <span className="label block mb-6">Contact</span>
-              <h1 className="font-display font-normal text-[clamp(48px,7vw,84px)] leading-[1.05] tracking-tight mb-6 text-ink">
-                Get in Touch.
-              </h1>
-              <p className="text-slate text-[18px] md:text-[20px] font-body leading-[1.6] max-w-[45ch]">
+              <span className="type-eyebrow uppercase block mb-6 text-blue">Contact</span>
+              <RevealText
+                as="h1"
+                mode="mount"
+                className="type-display tracking-tight mb-6 text-navy"
+                lines={[
+                  <span key="touch">
+                    Get in <span className="type-display-accent">Touch.</span>
+                  </span>,
+                ]}
+              />
+              <p className="type-lead text-blue max-w-[45ch]">
                 Whether you need immediate infringement enforcement or long-term portfolio strategy, our team is ready to secure your assets.
               </p>
             </div>
 
             <div className="space-y-10">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-                <div className="relative pl-6 border-l border-mist">
-                  <span className="label block mb-3">Contact Details</span>
-                  <p className="font-body text-[17px] text-ink mb-2">+91 89106 40567</p>
-                  <ProtectedMailto email="mrinjoypartners@gmail.com" className="font-body text-[17px] text-slate hover:text-ink underline underline-offset-4 mb-2 block" />
-                  <ProtectedMailto email="anirbaandsarkar@gmail.com" className="font-body text-[17px] text-slate hover:text-ink underline underline-offset-4 block" />
+                <div className="relative pl-6 border-l border-sand">
+                  <span className="type-eyebrow uppercase block mb-3 text-blue">Contact Details</span>
+                  <p className="type-body text-navy mb-2">+91 89106 40567</p>
+                  <ProtectedMailto email="mrinjoypartners@gmail.com" className="type-body text-blue hover:text-navy underline underline-offset-4 mb-2 block" />
+                  <ProtectedMailto email="anirbaandsarkar@gmail.com" className="type-body text-blue hover:text-navy underline underline-offset-4 block" />
                 </div>
 
-                <div className="relative pl-6 border-l border-mist">
-                  <span className="label block mb-3">Working Hours</span>
-                  <p className="font-body text-[17px] text-ink">Mon–Fri, 10AM–6PM IST</p>
+                <div className="relative pl-6 border-l border-sand">
+                  <span className="type-eyebrow uppercase block mb-3 text-blue">Working Hours</span>
+                  <p className="type-body text-navy">Mon–Fri, 10AM–6PM IST</p>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Contact Form */}
+          {/* Right Column: Contact Form (bg-sand: navy text only for AA contrast) */}
           <div>
-            <div className="bg-sand border-t border-mist rounded-[2px] p-8 md:p-12">
+            <div className="bg-sand border-t border-navy rounded-[2px] p-8 md:p-12">
               {formState === 'success' && (
                 <div className="flex flex-col items-center justify-center text-center py-14">
-                  <div className="w-14 h-14 rounded-[2px] bg-cream border border-mist flex items-center justify-center mb-6">
-                    <CheckCircle size={28} className="text-slate" />
+                  <div className="w-14 h-14 rounded-[2px] bg-cream border border-navy flex items-center justify-center mb-6">
+                    <CheckCircle size={28} className="text-navy" />
                   </div>
-                  <h3 className="font-display font-normal text-[28px] text-ink mb-4">Thank You</h3>
-                  <p className="text-slate text-[17px] font-body leading-[1.6] max-w-[40ch] mb-8">
+                  <h3 className="type-h3 text-navy mb-4">Thank You</h3>
+                  <p className="type-body text-navy max-w-[40ch] mb-8">
                     Thank you. Your inquiry has been prepared successfully.
                   </p>
-                  <button type="button" onClick={resetForm} className="btn-primary">
+                  <RollButton variant="primary" onClick={resetForm}>
                     Send Another Message <ArrowRight size={16} />
-                  </button>
+                  </RollButton>
                 </div>
               )}
 
               {formState === 'error' && (
                 <div className="flex flex-col items-center justify-center text-center py-14">
-                  <div className="w-14 h-14 rounded-[2px] bg-cream border border-mist flex items-center justify-center mb-6">
-                    <AlertCircle size={28} className="text-ink" />
+                  <div className="w-14 h-14 rounded-[2px] bg-cream border border-navy flex items-center justify-center mb-6">
+                    <AlertCircle size={28} className="text-navy" />
                   </div>
-                  <h3 className="font-display font-normal text-[28px] text-ink mb-4">Something Went Wrong</h3>
-                  <p className="text-slate text-[17px] font-body leading-[1.6] max-w-[40ch] mb-8">
+                  <h3 className="type-h3 text-navy mb-4">Something Went Wrong</h3>
+                  <p className="type-body text-navy max-w-[40ch] mb-8">
                     Something went wrong. Please try again or contact us directly.
                   </p>
-                  <button type="button" onClick={resetForm} className="btn-primary">
+                  <RollButton variant="primary" onClick={resetForm}>
                     Try Again <ArrowRight size={16} />
-                  </button>
+                  </RollButton>
                 </div>
               )}
 
@@ -227,7 +237,7 @@ const Contact = () => {
                   </div>
 
                   <div>
-                    <label htmlFor="contact-name" className="block label mb-2">
+                    <label htmlFor="contact-name" className="block type-eyebrow uppercase text-navy mb-2">
                       Full Name *
                     </label>
                     <input
@@ -240,7 +250,7 @@ const Contact = () => {
                       aria-required="true"
                       aria-invalid={!!errors.name}
                       aria-describedby={errors.name ? 'error-name' : undefined}
-                      className={`${inputBaseClass} ${errors.name ? 'border-ink' : ''}`}
+                      className={`${inputBaseClass} ${errors.name ? 'border-navy' : ''}`}
                     />
                     {errors.name && (
                       <span id="error-name" className={errorClass} role="alert">
@@ -251,7 +261,7 @@ const Contact = () => {
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
-                      <label htmlFor="contact-email" className="block label mb-2">
+                      <label htmlFor="contact-email" className="block type-eyebrow uppercase text-navy mb-2">
                         Email Address *
                       </label>
                       <input
@@ -264,7 +274,7 @@ const Contact = () => {
                         aria-required="true"
                         aria-invalid={!!errors.email}
                         aria-describedby={errors.email ? 'error-email' : undefined}
-                        className={`${inputBaseClass} ${errors.email ? 'border-ink' : ''}`}
+                        className={`${inputBaseClass} ${errors.email ? 'border-navy' : ''}`}
                       />
                       {errors.email && (
                         <span id="error-email" className={errorClass} role="alert">
@@ -273,7 +283,7 @@ const Contact = () => {
                       )}
                     </div>
                     <div>
-                      <label htmlFor="contact-phone" className="block label mb-2">
+                      <label htmlFor="contact-phone" className="block type-eyebrow uppercase text-navy mb-2">
                         Phone (Optional)
                       </label>
                       <input
@@ -288,7 +298,7 @@ const Contact = () => {
                   </div>
 
                   <div>
-                    <label htmlFor="contact-subject" className="block label mb-2">
+                    <label htmlFor="contact-subject" className="block type-eyebrow uppercase text-navy mb-2">
                       Subject *
                     </label>
                     <select
@@ -298,7 +308,7 @@ const Contact = () => {
                       onChange={handleChange}
                       required
                       aria-required="true"
-                      className={`${inputBaseClass} cursor-pointer ${errors.subject ? 'border-ink' : ''}`}
+                      className={`${inputBaseClass} cursor-pointer ${errors.subject ? 'border-navy' : ''}`}
                     >
                       <option value="Trademark">Trademark Registration</option>
                       <option value="Patent">Patent Filing</option>
@@ -315,7 +325,7 @@ const Contact = () => {
                   </div>
 
                   <div>
-                    <label htmlFor="contact-message" className="block label mb-2">
+                    <label htmlFor="contact-message" className="block type-eyebrow uppercase text-navy mb-2">
                       Message *
                     </label>
                     <textarea
@@ -330,9 +340,9 @@ const Contact = () => {
                       aria-describedby={errors.message ? 'error-message' : 'message-hint'}
                       minLength={MSG_MIN_LENGTH}
                       maxLength={MSG_MAX_LENGTH}
-                      className={`${inputBaseClass} resize-none ${errors.message ? 'border-ink' : ''}`}
+                      className={`${inputBaseClass} resize-none ${errors.message ? 'border-navy' : ''}`}
                     />
-                    <span id="message-hint" className="text-[14px] text-slate font-body mt-2 block">
+                    <span id="message-hint" className="text-[14px] text-navy font-body mt-2 block">
                       {formData.message.length}/{MSG_MAX_LENGTH} characters (minimum {MSG_MIN_LENGTH})
                     </span>
                     {errors.message && (
@@ -342,7 +352,7 @@ const Contact = () => {
                     )}
                   </div>
 
-                  <div className="border-t border-mist pt-5">
+                  <div className="border-t border-navy/30 pt-5">
                     <label htmlFor="contact-consent" className="flex items-start gap-3 cursor-pointer">
                       <div className="relative shrink-0 mt-1">
                         <input
@@ -357,11 +367,7 @@ const Contact = () => {
                           aria-describedby={errors.consent ? 'error-consent' : undefined}
                           className="peer sr-only"
                         />
-                        <div
-                          className={`w-5 h-5 border rounded-[2px] ${
-                            errors.consent ? 'border-ink' : 'border-slate'
-                          } bg-cream peer-checked:bg-slate peer-checked:border-slate transition-colors duration-200 flex items-center justify-center peer-focus-visible:ring-2 peer-focus-visible:ring-ink peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-sand`}
-                        >
+                        <div className="w-5 h-5 border border-navy rounded-[2px] bg-cream peer-checked:bg-navy peer-checked:border-navy transition-colors duration-200 flex items-center justify-center peer-focus-visible:ring-2 peer-focus-visible:ring-navy peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-sand">
                           {formData.consent && (
                             <svg width="12" height="10" viewBox="0 0 12 10" fill="none" className="text-cream">
                               <path d="M1 5L4.5 8.5L11 1.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -369,7 +375,7 @@ const Contact = () => {
                           )}
                         </div>
                       </div>
-                      <span className="text-[15px] text-slate font-body leading-[1.5]">
+                      <span className="text-[15px] text-navy font-body leading-[1.5]">
                         I consent to MRINJOY Partners using my information to respond to my inquiry. *
                       </span>
                     </label>
@@ -381,21 +387,22 @@ const Contact = () => {
                   </div>
 
                   {errors.form && (
-                    <div className="text-ink text-[15px] font-medium text-center" role="alert">
+                    <div className="text-navy text-[15px] font-medium text-center" role="alert">
                       {errors.form}
                     </div>
                   )}
 
-                  <button
-                    type="submit"
-                    disabled={formState === 'loading'}
-                    className="btn-primary w-full !py-4 disabled:opacity-60 disabled:cursor-not-allowed"
-                  >
-                    {formState === 'loading' ? 'Sending...' : 'Send Message'}
-                    {formState !== 'loading' && <ArrowRight size={16} />}
-                  </button>
+                  <RollButton type="submit" variant="primary" disabled={formState === 'loading'} className="w-full !py-4">
+                    {formState === 'loading' ? (
+                      'Sending...'
+                    ) : (
+                      <>
+                        Send Message <ArrowRight size={16} />
+                      </>
+                    )}
+                  </RollButton>
 
-                  <p className="text-[14px] text-slate font-body text-center leading-relaxed pt-1">
+                  <p className="text-[14px] text-navy font-body text-center leading-relaxed pt-1">
                     Your information is collected solely for responding to your inquiry and providing requested services.
                   </p>
                 </form>

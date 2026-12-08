@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUp, Linkedin, Mail, Phone, MapPin, Code } from 'lucide-react';
 import { Logo } from './Logo';
 import ProtectedMailto from './ProtectedMailto';
+import LinkUnderline from './LinkUnderline';
 
 const Footer = () => {
   const scrollToTop = () => {
@@ -9,7 +10,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-slate text-cream pt-20 pb-12 font-body border-t border-mist">
+    <footer className="bg-navy text-cream pt-20 pb-12 font-body border-t border-sand">
       <div className="max-w-[1400px] mx-auto px-6 md:px-10 lg:px-16 w-full flex flex-col justify-between">
         {/* Top: Columns */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-10 lg:gap-8 pb-16">
@@ -25,7 +26,7 @@ const Footer = () => {
 
           {/* Services */}
           <div className="space-y-5">
-            <h4 className="font-body text-[14px] text-cream font-medium">Services</h4>
+            <h4 className="type-eyebrow text-sand">Services</h4>
             <ul className="space-y-3">
               {[
                 { label: 'Trademark', href: '/trademark' },
@@ -36,9 +37,9 @@ const Footer = () => {
                 { label: 'Web Design & Development', href: '/web-development' },
               ].map((link) => (
                 <li key={link.label}>
-                  <Link to={link.href} className="text-[15px] text-cream hover:underline underline-offset-4">
+                  <LinkUnderline to={link.href} className="type-ui text-cream">
                     {link.label}
-                  </Link>
+                  </LinkUnderline>
                 </li>
               ))}
             </ul>
@@ -46,7 +47,7 @@ const Footer = () => {
 
           {/* Company */}
           <div className="space-y-5">
-            <h4 className="font-body text-[14px] text-cream font-medium">Company</h4>
+            <h4 className="type-eyebrow text-sand">Company</h4>
             <ul className="space-y-3">
               {[
                 { label: 'About Us', href: '/about' },
@@ -56,20 +57,9 @@ const Footer = () => {
                 { label: 'Contact', href: '/contact' },
               ].map((link) => (
                 <li key={link.label}>
-                  {link.external ? (
-                    <a
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[15px] text-cream hover:underline underline-offset-4"
-                    >
-                      {link.label}
-                    </a>
-                  ) : (
-                    <Link to={link.href} className="text-[15px] text-cream hover:underline underline-offset-4">
-                      {link.label}
-                    </Link>
-                  )}
+                  <LinkUnderline to={link.external ? undefined : link.href} href={link.external ? link.href : undefined} external={link.external} className="type-ui text-cream">
+                    {link.label}
+                  </LinkUnderline>
                 </li>
               ))}
             </ul>
@@ -77,7 +67,7 @@ const Footer = () => {
 
           {/* Legal */}
           <div className="space-y-5">
-            <h4 className="font-body text-[14px] text-cream font-medium">Legal</h4>
+            <h4 className="type-eyebrow text-sand">Legal</h4>
             <ul className="space-y-3">
               {[
                 { label: 'Privacy Policy', href: '/privacy-policy' },
@@ -85,9 +75,9 @@ const Footer = () => {
                 { label: 'Disclaimer', href: '/disclaimer' },
               ].map((link) => (
                 <li key={link.label}>
-                  <Link to={link.href} className="text-[15px] text-cream hover:underline underline-offset-4">
+                  <LinkUnderline to={link.href} className="type-ui text-cream">
                     {link.label}
-                  </Link>
+                  </LinkUnderline>
                 </li>
               ))}
             </ul>
@@ -95,30 +85,30 @@ const Footer = () => {
 
           {/* Connect */}
           <div className="space-y-5">
-            <h4 className="font-body text-[14px] text-cream font-medium">Connect</h4>
+            <h4 className="type-eyebrow text-sand">Connect</h4>
             <ul className="space-y-4">
               <li className="flex items-start gap-3 min-w-0">
-                <Mail size={16} className="text-cream mt-1 shrink-0" />
+                <Mail size={16} className="text-sand mt-1 shrink-0" />
                 <div className="min-w-0">
                   <ProtectedMailto email="mrinjoypartners@gmail.com" className="text-[15px] text-cream hover:underline underline-offset-4 block mb-1 break-all" />
                   <ProtectedMailto email="anirbaandsarkar@gmail.com" className="text-[15px] text-cream hover:underline underline-offset-4 block break-all" />
                 </div>
               </li>
               <li className="flex items-center gap-3">
-                <Phone size={16} className="text-cream shrink-0" />
-                <a href="tel:+918910640567" className="text-[15px] text-cream hover:underline underline-offset-4">
+                <Phone size={16} className="text-sand shrink-0" />
+                <LinkUnderline href="tel:+918910640567" className="text-[15px] text-cream">
                   +91 89106 40567
-                </a>
+                </LinkUnderline>
               </li>
               <li className="flex items-start gap-3">
-                <MapPin size={16} className="text-cream mt-1 shrink-0" />
+                <MapPin size={16} className="text-sand mt-1 shrink-0" />
                 <span className="text-[15px] text-cream">Vadodara, Gujarat, India</span>
               </li>
               <li className="flex items-center gap-3">
-                <Code size={16} className="text-cream shrink-0" />
-                <Link to="/web-development" className="text-[15px] text-cream hover:underline underline-offset-4">
+                <Code size={16} className="text-sand shrink-0" />
+                <LinkUnderline to="/web-development" className="text-[15px] text-cream">
                   Development Assistance
-                </Link>
+                </LinkUnderline>
               </li>
               <li className="pt-2">
                 <a
@@ -126,7 +116,7 @@ const Footer = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
-                  className="inline-flex items-center justify-center w-9 h-9 rounded-[2px] border border-mist text-cream hover:bg-ink transition-colors duration-200"
+                  className="inline-flex items-center justify-center w-9 h-9 rounded-[2px] border border-sand text-cream hover:bg-blue hover:border-blue transition-colors duration-300"
                 >
                   <Linkedin size={15} />
                 </a>
@@ -140,7 +130,7 @@ const Footer = () => {
           <button
             type="button"
             onClick={scrollToTop}
-            className="w-10 h-10 rounded-[2px] border border-mist flex items-center justify-center text-cream hover:bg-ink transition-colors duration-200 cursor-pointer"
+            className="w-10 h-10 rounded-[2px] border border-sand flex items-center justify-center text-cream hover:bg-blue hover:border-blue transition-colors duration-300 cursor-pointer"
             aria-label="Scroll to top"
           >
             <ArrowUp size={18} strokeWidth={1.5} />
@@ -148,21 +138,21 @@ const Footer = () => {
         </div>
 
         {/* Copyright info */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center text-[14px] text-cream pt-8 border-t border-mist">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center text-[14px] text-cream pt-8 border-t border-sand/40">
           <p className="text-[14px]">© {new Date().getFullYear()} MRINJOY Partners. All rights reserved.</p>
           <div className="flex flex-col sm:flex-row gap-2 sm:gap-4 mt-4 sm:mt-0 sm:items-center">
             <span>
               Designed by{' '}
-              <a href="https://anonical.vercel.app" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+              <LinkUnderline href="https://anonical.vercel.app" external className="text-[14px] text-cream">
                 anonically22
-              </a>
+              </LinkUnderline>
             </span>
-            <span className="hidden sm:inline text-cream" aria-hidden="true">|</span>
+            <span className="hidden sm:inline text-sand" aria-hidden="true">|</span>
             <span>
               Developed by{' '}
-              <a href="https://anirbaansarkar.vercel.app" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+              <LinkUnderline href="https://anirbaansarkar.vercel.app" external className="text-[14px] text-cream">
                 Anirbaan Sarkar
-              </a>
+              </LinkUnderline>
             </span>
           </div>
         </div>

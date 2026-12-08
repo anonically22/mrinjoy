@@ -3,6 +3,7 @@ import { motion as Motion, useScroll, useTransform, useReducedMotion } from 'fra
 import Section from '../components/Section';
 import SEOHead from '../seo/SEOHead';
 import FAQItem from '../components/FAQItem';
+import RevealText from '../components/RevealText';
 
 const steps = [
   {
@@ -70,7 +71,7 @@ const Process = () => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: shouldReduceMotion ? 0 : 0.25 }}
-      className="bg-cream text-ink min-h-screen"
+      className="bg-cream text-navy min-h-screen"
     >
       <SEOHead
         title="Our Process — MRINJOY Partners"
@@ -78,13 +79,11 @@ const Process = () => {
         path="/process"
       />
 
-      <Section className="min-h-[60vh] flex flex-col justify-center relative !pt-36 !pb-20 border-b border-mist">
+      <Section className="min-h-[60vh] flex flex-col justify-center relative !pt-36 !pb-20 border-b border-sand">
         <div className="max-w-4xl">
-          <span className="label block mb-6">Methodology</span>
-          <h1 className="font-display font-normal text-[clamp(48px,7vw,96px)] leading-[1.05] tracking-tight mb-8 text-ink">
-            Our process.
-          </h1>
-          <p className="text-slate text-[18px] md:text-[20px] font-body leading-[1.6] max-w-[55ch]">
+          <span className="type-eyebrow uppercase block mb-6 text-blue">Methodology</span>
+          <RevealText as="h1" mode="mount" className="type-display tracking-tight mb-8 text-navy" lines={['Our process.']} />
+          <p className="type-lead text-blue max-w-[55ch]">
             A transparent, rigorous, and highly systematic approach to intellectual property protection.
           </p>
         </div>
@@ -93,8 +92,8 @@ const Process = () => {
       {/* ── Timeline ── */}
       <Section className="!py-24 md:!py-32 bg-sand relative">
         <div ref={processRef} className="max-w-5xl mx-auto relative">
-          <div className="absolute top-[40px] bottom-[40px] left-[24px] lg:left-1/2 lg:-translate-x-1/2 w-[1px] bg-mist">
-            <Motion.div className="w-full bg-slate origin-top" style={{ scaleY: shouldReduceMotion ? 1 : lineHeight }} />
+          <div className="absolute top-[40px] bottom-[40px] left-[24px] lg:left-1/2 lg:-translate-x-1/2 w-[1px] bg-navy/30">
+            <Motion.div className="w-full bg-navy origin-top" style={{ scaleY: shouldReduceMotion ? 1 : lineHeight }} />
           </div>
 
           <div className="space-y-12 lg:space-y-24 relative z-10">
@@ -106,22 +105,18 @@ const Process = () => {
                 }`}
               >
                 <div className={`lg:w-1/2 pl-16 lg:pl-0 ${i % 2 !== 0 ? 'lg:pl-16' : 'lg:pr-16 lg:text-right'}`}>
-                  <div className="bg-cream border-t border-mist rounded-[2px] p-8">
-                    <span className="font-display font-normal text-[36px] text-slate leading-none block mb-4">
-                      0{i + 1}
-                    </span>
-                    <h3 className="font-display font-normal text-[24px] text-ink mb-3">{step.title}</h3>
-                    <p className="text-slate text-[17px] font-body leading-[1.6] mb-5">{step.desc}</p>
-                    <div className="inline-flex border border-mist px-3 py-1.5 bg-sand rounded-[2px]">
-                      <span className="font-body text-[14px] font-medium text-ink">
-                        Timeline: {step.timeline}
-                      </span>
+                  <div className="bg-cream border-t border-navy rounded-[2px] p-8">
+                    <span className="type-index text-blue block mb-4">0{i + 1}</span>
+                    <h3 className="type-h3 text-navy mb-3">{step.title}</h3>
+                    <p className="type-body text-blue mb-5">{step.desc}</p>
+                    <div className="inline-flex border border-navy/30 px-3 py-1.5 bg-sand rounded-[2px]">
+                      <span className="type-eyebrow text-navy">Timeline: {step.timeline}</span>
                     </div>
                   </div>
                 </div>
 
-                <div className="absolute left-[24px] lg:left-1/2 -translate-x-1/2 w-10 h-10 rounded-[2px] bg-cream border border-mist flex items-center justify-center z-20">
-                  <div className="w-2.5 h-2.5 bg-slate rounded-[2px]" />
+                <div className="absolute left-[24px] lg:left-1/2 -translate-x-1/2 w-10 h-10 rounded-[2px] bg-cream border border-navy flex items-center justify-center z-20">
+                  <div className="w-2.5 h-2.5 bg-navy rounded-[2px]" />
                 </div>
               </div>
             ))}
@@ -130,14 +125,12 @@ const Process = () => {
       </Section>
 
       {/* ── FAQ Block ── */}
-      <Section className="!py-24 md:!py-32 bg-cream border-t border-mist">
+      <Section className="!py-24 md:!py-32 bg-cream border-t border-sand">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <span className="label block mb-6">What to Expect</span>
-            <h2 className="font-display font-normal text-[clamp(32px,4vw,52px)] leading-[1.1] mb-6 text-ink">
-              Process FAQs
-            </h2>
-            <p className="text-slate text-[17px] font-body leading-[1.6] max-w-[40ch]">
+            <span className="type-eyebrow uppercase block mb-6 text-blue">What to Expect</span>
+            <RevealText as="h2" className="type-h2 mb-6 text-navy" lines={['Process FAQs']} />
+            <p className="type-body text-blue max-w-[40ch]">
               Common questions about our timelines, examination reports, and registry communications.
             </p>
           </div>
@@ -145,7 +138,7 @@ const Process = () => {
             {faqs.map((faq, i) => (
               <FAQItem key={i} faq={faq} index={i} isOpen={openFaq === i} onToggle={() => toggleFaq(i)} />
             ))}
-            <div className="border-t border-mist w-full" />
+            <div className="border-t border-sand w-full" />
           </div>
         </div>
       </Section>

@@ -5,6 +5,7 @@ import Section from '../components/Section';
 import SEOHead from '../seo/SEOHead';
 import { blogPosts } from '../data/blogPosts';
 import { SITE_URL, breadcrumbSchema } from '../seo/seoConfig';
+import RevealText from '../components/RevealText';
 
 const BlogIndex = () => {
   const shouldReduceMotion = useReducedMotion();
@@ -20,7 +21,7 @@ const BlogIndex = () => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: shouldReduceMotion ? 0 : 0.25 }}
-      className="bg-cream min-h-screen text-ink"
+      className="bg-cream min-h-screen text-navy"
     >
       <SEOHead
         title="Intellectual Property Blog & Legal Insights | MRINJOY Partners"
@@ -29,13 +30,20 @@ const BlogIndex = () => {
         jsonLd={[breadcrumbs]}
       />
 
-      <Section className="min-h-[50vh] flex flex-col justify-end relative !pt-36 !pb-20 border-b border-mist">
+      <Section className="min-h-[50vh] flex flex-col justify-end relative !pt-36 !pb-20 border-b border-sand">
         <div className="max-w-4xl">
-          <span className="label block mb-6">IP Insights</span>
-          <h1 className="font-display font-normal text-[clamp(48px,7vw,96px)] leading-[1.05] tracking-tight mb-8 text-ink">
-            Legal Strategy. <span className="italic">Distilled.</span>
-          </h1>
-          <p className="text-slate text-[18px] md:text-[20px] font-body leading-[1.6] max-w-[55ch]">
+          <span className="type-eyebrow uppercase block mb-6 text-blue">IP Insights</span>
+          <RevealText
+            as="h1"
+            mode="mount"
+            className="type-display tracking-tight mb-8 text-navy"
+            lines={[
+              <span key="dist">
+                Legal Strategy. <span className="type-display-accent">Distilled.</span>
+              </span>,
+            ]}
+          />
+          <p className="type-lead text-blue max-w-[55ch]">
             Insights and updates on Trademark Registration, Patent Prosecution, and IP Litigation across India.
           </p>
         </div>
@@ -47,9 +55,9 @@ const BlogIndex = () => {
             <Link
               key={post.id}
               to={`/blog/${post.slug}`}
-              className="group block h-full bg-cream border-t border-mist rounded-[2px] p-8 md:p-10 hover:border-slate transition-colors duration-200"
+              className="group block h-full bg-cream border-t border-navy rounded-[2px] p-8 md:p-10 hover:border-blue transition-colors duration-300"
             >
-              <div className="flex items-center gap-4 text-slate font-body text-[14px] mb-5">
+              <div className="flex items-center gap-4 text-blue type-index mb-5">
                 <span className="flex items-center gap-2">
                   <Calendar size={14} /> {post.publishDate}
                 </span>
@@ -59,15 +67,15 @@ const BlogIndex = () => {
                 </span>
               </div>
 
-              <h2 className="font-display font-normal text-[28px] md:text-[32px] text-ink leading-[1.2] mb-4 group-hover:text-slate transition-colors duration-200">
+              <h2 className="type-h2 text-[28px] md:text-[32px] text-navy leading-[1.2] mb-4 group-hover:text-blue transition-colors duration-300">
                 {post.title}
               </h2>
 
-              <p className="text-slate text-[17px] font-body leading-[1.6] mb-6 line-clamp-3">
+              <p className="type-body text-blue mb-6 line-clamp-3">
                 {post.excerpt}
               </p>
 
-              <div className="flex items-center gap-2 text-[14px] font-medium font-body text-ink">
+              <div className="flex items-center gap-2 type-ui text-navy">
                 Read Article <ChevronRight size={14} />
               </div>
             </Link>

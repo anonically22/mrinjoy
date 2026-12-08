@@ -1,11 +1,13 @@
 import { useMemo } from 'react';
-import { useParams, Navigate, Link } from 'react-router-dom';
+import { useParams, Navigate } from 'react-router-dom';
 import { motion as Motion, useReducedMotion } from 'framer-motion';
 import { Calendar, Clock, User, ArrowLeft } from 'lucide-react';
 import Section from '../components/Section';
 import SEOHead from '../seo/SEOHead';
 import { blogPosts } from '../data/blogPosts';
 import { SITE_URL, breadcrumbSchema, organizationSchema } from '../seo/seoConfig';
+import RevealText from '../components/RevealText';
+import LinkUnderline from '../components/LinkUnderline';
 
 const BlogPost = () => {
   const { slug } = useParams();
@@ -48,17 +50,17 @@ const BlogPost = () => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: shouldReduceMotion ? 0 : 0.25 }}
-      className="bg-cream min-h-screen text-ink"
+      className="bg-cream min-h-screen text-navy"
     >
       <SEOHead title={`${post.title} | MRINJOY Partners`} description={post.excerpt} path={`/blog/${post.slug}`} jsonLd={[breadcrumbs, articleSchema]} />
 
-      <Section className="!pt-36 !pb-12 border-b border-mist">
+      <Section className="!pt-36 !pb-12 border-b border-sand">
         <div className="max-w-3xl mx-auto">
-          <Link to="/blog" className="inline-flex items-center gap-2 label hover:text-ink transition-colors mb-10">
-            <ArrowLeft size={14} /> Back to Insights
-          </Link>
+          <LinkUnderline to="/blog" className="type-eyebrow uppercase text-blue hover:text-navy mb-10">
+            <ArrowLeft size={14} className="inline mr-1" /> Back to Insights
+          </LinkUnderline>
 
-          <div className="flex flex-wrap items-center gap-4 text-slate font-body text-[14px] mb-6">
+          <div className="flex flex-wrap items-center gap-4 text-blue type-index mb-6">
             <span className="flex items-center gap-2">
               <Calendar size={14} /> {post.publishDate}
             </span>
@@ -72,20 +74,23 @@ const BlogPost = () => {
             </span>
           </div>
 
-          <h1 className="font-display font-normal text-[clamp(36px,5vw,56px)] leading-[1.1] tracking-tight mb-8 text-ink">
-            {post.title}
-          </h1>
+          <RevealText
+            as="h1"
+            mode="mount"
+            className="type-h2 text-[clamp(36px,5vw,56px)] tracking-tight mb-8 text-navy"
+            lines={[post.title]}
+          />
         </div>
       </Section>
 
       <Section className="!py-16 bg-sand">
         <div className="max-w-3xl mx-auto">
           <div
-            className="prose max-w-none font-body text-slate leading-[1.7] text-[17px]
-              prose-headings:font-display prose-headings:text-ink prose-headings:font-normal prose-h2:text-[32px] prose-h2:mt-12 prose-h2:mb-6
+            className="prose max-w-none font-body text-navy leading-[1.7] text-[17px]
+              prose-headings:font-display prose-headings:text-navy prose-headings:font-normal prose-h2:text-[32px] prose-h2:mt-12 prose-h2:mb-6
               prose-p:mb-6 prose-li:mb-2 prose-ul:mb-6 prose-ol:mb-6
-              prose-strong:text-ink prose-strong:font-medium
-              prose-blockquote:border-l-2 prose-blockquote:border-mist prose-blockquote:pl-6 prose-blockquote:italic prose-blockquote:text-ink"
+              prose-strong:text-navy prose-strong:font-medium
+              prose-blockquote:border-l-2 prose-blockquote:border-navy prose-blockquote:pl-6 prose-blockquote:italic prose-blockquote:text-navy"
             dangerouslySetInnerHTML={{
               __html: post.content
                 .replace(/\n/g, '<br />')
@@ -94,10 +99,10 @@ const BlogPost = () => {
             }}
           />
 
-          <div className="mt-16 pt-10 border-t border-mist flex items-center justify-between">
+          <div className="mt-16 pt-10 border-t border-navy/30 flex items-center justify-between">
             <div className="flex flex-wrap gap-2">
               {post.tags.map((tag) => (
-                <span key={tag} className="px-3 py-1 bg-cream border border-mist rounded-[2px] text-slate font-body text-[14px]">
+                <span key={tag} className="px-3 py-1 bg-cream border border-navy/30 rounded-[2px] text-navy type-index">
                   {tag}
                 </span>
               ))}

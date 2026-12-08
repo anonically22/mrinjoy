@@ -3,28 +3,28 @@ import { ArrowRight } from 'lucide-react';
 
 const EditorialIndexRow = ({ number, title, description, to, onClick }) => {
   const content = (
-    <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 border-t border-mist py-8 group hover:border-slate transition-colors duration-200 w-full text-left items-start">
-      <div className="md:col-span-1 flex items-start">
-        <span className="font-body text-[14px] font-medium text-slate">
+    <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 border-t border-sand py-8 px-4 -mx-4 rounded-[2px] group hover:bg-sand group-focus-visible:bg-sand transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] w-full text-left items-start">
+      <div className="md:col-span-1 flex items-start pt-1.5">
+        <span className="type-index text-blue group-hover:text-navy group-focus-visible:text-navy transition-colors duration-300">
           {number}
         </span>
       </div>
 
       <div className="md:col-span-4">
-        <h3 className="font-display font-normal text-[24px] text-ink mb-2 md:mb-0 group-hover:text-slate transition-colors duration-200">
+        <h3 className="type-h3 text-navy mb-2 md:mb-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-2 group-focus-visible:translate-x-2">
           {title}
         </h3>
       </div>
 
       <div className="md:col-span-6">
-        <p className="text-slate text-[17px] font-body leading-[1.6]">
+        <p className="type-body text-blue group-hover:text-navy group-focus-visible:text-navy transition-colors duration-300">
           {description}
         </p>
       </div>
 
-      <div className="md:col-span-1 flex md:justify-end mt-2 md:mt-0">
-        <div className="flex items-center gap-2 text-slate group-hover:text-ink transition-colors duration-200">
-          <span className="md:hidden font-body text-[14px] font-medium">Explore</span>
+      <div className="md:col-span-1 flex md:justify-end mt-2 md:mt-1.5">
+        <div className="flex items-center gap-2 text-navy md:opacity-0 md:-translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
+          <span className="md:hidden type-ui">Explore</span>
           <ArrowRight size={18} />
         </div>
       </div>
@@ -33,7 +33,7 @@ const EditorialIndexRow = ({ number, title, description, to, onClick }) => {
 
   if (to) {
     return (
-      <Link to={to} className="block w-full">
+      <Link to={to} className="block w-full group focus-visible:outline-none">
         {content}
       </Link>
     );
@@ -41,7 +41,7 @@ const EditorialIndexRow = ({ number, title, description, to, onClick }) => {
 
   if (onClick) {
     return (
-      <button type="button" onClick={onClick} className="block w-full cursor-pointer">
+      <button type="button" onClick={onClick} className="block w-full cursor-pointer group focus-visible:outline-none">
         {content}
       </button>
     );
