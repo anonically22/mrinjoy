@@ -69,41 +69,43 @@ const AppContent = () => {
       )}
 
       {showContent && (
-        <div className="flex flex-col min-h-screen relative overflow-x-hidden">
-          <Navbar />
-          <AnimatePresence mode="wait">
-            <Suspense
-              fallback={
-                <div className="min-h-screen bg-cream flex items-center justify-center">
-                  <div className="w-6 h-6 border-2 border-blue/25 border-t-navy rounded-none animate-spin" />
-                </div>
-              }
-            >
-              <Routes location={location} key={location.pathname}>
-                <Route path="/" element={<Home start={entered} />} />
-                <Route path="/practice-areas" element={<PracticeAreas />} />
-                <Route path="/trademark" element={<Trademark />} />
-                <Route path="/patent" element={<Patent />} />
-                <Route path="/copyright" element={<Copyright />} />
-                <Route path="/design" element={<Design />} />
-                <Route path="/ip-consultation" element={<IPConsultation />} />
-                <Route path="/about" element={<About />} />
-                <Route path="/process" element={<Process />} />
-                <Route path="/faq" element={<FAQ />} />
-                <Route path="/contact" element={<Contact />} />
-                <Route path="/developer" element={<Developer />} />
-                <Route path="/web-development" element={<WebDevelopment />} />
-                <Route path="/trademark-registration-kolkata" element={<TrademarkKolkata />} />
-                <Route path="/blog" element={<BlogIndex />} />
-                <Route path="/blog/:slug" element={<BlogPost />} />
-                <Route path="/privacy-policy" element={<LegalPrivacy />} />
-                <Route path="/cookie-policy" element={<CookiePolicy />} />
-                <Route path="/terms-of-service" element={<TermsOfUse />} />
-                <Route path="/disclaimer" element={<Disclaimer />} />
-                <Route path="/sitemap" element={<Sitemap />} />
-              </Routes>
-            </Suspense>
-          </AnimatePresence>
+        <div className="flex flex-col min-h-screen relative overflow-x-clip">
+          <div className="flex-1 flex flex-col">
+            <Navbar />
+            <AnimatePresence mode="wait">
+              <Suspense
+                fallback={
+                  <div className="min-h-screen bg-cream flex items-center justify-center">
+                    <div className="w-6 h-6 border-2 border-blue/25 border-t-navy rounded-none animate-spin" />
+                  </div>
+                }
+              >
+                <Routes location={location} key={location.pathname}>
+                  <Route path="/" element={<Home start={entered} />} />
+                  <Route path="/practice-areas" element={<PracticeAreas />} />
+                  <Route path="/trademark" element={<Trademark />} />
+                  <Route path="/patent" element={<Patent />} />
+                  <Route path="/copyright" element={<Copyright />} />
+                  <Route path="/design" element={<Design />} />
+                  <Route path="/ip-consultation" element={<IPConsultation />} />
+                  <Route path="/about" element={<About />} />
+                  <Route path="/process" element={<Process />} />
+                  <Route path="/faq" element={<FAQ />} />
+                  <Route path="/contact" element={<Contact />} />
+                  <Route path="/developer" element={<Developer />} />
+                  <Route path="/web-development" element={<WebDevelopment />} />
+                  <Route path="/trademark-registration-kolkata" element={<TrademarkKolkata />} />
+                  <Route path="/blog" element={<BlogIndex />} />
+                  <Route path="/blog/:slug" element={<BlogPost />} />
+                  <Route path="/privacy-policy" element={<LegalPrivacy />} />
+                  <Route path="/cookie-policy" element={<CookiePolicy />} />
+                  <Route path="/terms-of-service" element={<TermsOfUse />} />
+                  <Route path="/disclaimer" element={<Disclaimer />} />
+                  <Route path="/sitemap" element={<Sitemap />} />
+                </Routes>
+              </Suspense>
+            </AnimatePresence>
+          </div>
           <Footer />
           <NoticeBanner ready={!isHomePage || entered} />
         </div>
